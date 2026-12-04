@@ -79,7 +79,7 @@ def make_handler(ws: Workspace, dry: bool):
                 s, sec = ws.settings(), ws.secrets()
                 return self.send(200, {"dry": dry, "workspace": str(ws.root), "projects": ws.projects(), "presets": PRESETS,
                                        "llm": s["llm"], "concurrency": s["concurrency"],
-                                       "has": {"ashby": bool(sec.get("ashby")), "llm": bool(sec.get("llm"))}})
+                                       "has": {"ashby": bool(sec.get("ashby")), "llm": ws.llm_ready()}})
             if path == "/api/settings" and method == "POST":
                 b = self.body()
                 res = {}
@@ -97,7 +97,7 @@ def make_handler(ws: Workspace, dry: bool):
                     sec = ws.secrets()
                     res["ashby"] = Ashby(sec["ashby"]).check() if sec.get("ashby") else None
                     try:
-                        reply = ws.llm().chat("Reply with the single word OK.", "ping", max_tokens=400) if sec.get("llm") or "localhost" in ws.settings()["llm"]["base_url"] else None
+                        reply = ws.llm().chat("Reply with the single word OK.", "ping", max_tokens=400) if ws.llm_ready() else None
                         res["llm"] = {"ok": reply is not None, "detail": (reply or "no key")[:80]}
                     except LLMError as e:
                         res["llm"] = {"ok": False, "detail": str(e)[:300]}
@@ -152,6 +152,8 @@ def make_handler(ws: Workspace, dry: bool):
             if action == "sync" and method == "POST":
                 if is_demo:
                     return self.send(400, {"error": "The demo project has no Ashby data to sync."})
+                if p.cfg.get("writeback") == "claude":
+                    return self.send(400, {"error": "This project was screened by Claude through the Ashby connector. Ask Claude to refresh it (/shortlist-desk:screen)."})
                 b = self.body()
                 return self.send(200, p.start_sync(limit=b.get("limit"), re_extract=bool(b.get("re_extract"))))
             if action == "progress":
@@ -160,7 +162,8 @@ def make_handler(ws: Workspace, dry: bool):
                 cfg = p.cfg
                 return self.send(200, {"candidates": p.board(), "decisions": p.decisions(), "rubric": cfg["rubric"],
                                        "jobs": cfg["jobs"], "name": cfg["name"], "advance_stage": cfg.get("advance_stage"),
-                                       "criteria": cfg.get("criteria", ""), "demo": is_demo, "dry": dry or is_demo})
+                                       "criteria": cfg.get("criteria", ""), "demo": is_demo, "dry": dry or is_demo,
+                                       "writeback": cfg.get("writeback", "api"), "pending": len(p.pending())})
             if action == "filter" and method == "POST":
                 return self.send(200, {"results": p.filter(self.body().get("spec") or {})})
             if action == "interpret" and method == "POST":
@@ -175,7 +178,7 @@ def make_handler(ws: Workspace, dry: bool):
                     return self.send(400, {"error": "bad decision"})
                 d, log = p.decide(b["id"], b.get("decision"), b.get("note", ""), b.get("by", ""), dry=dry or is_demo)
                 cand = next((c for c in p.board() if c["id"] == b["id"]), None)
-                return self.send(200, {"decisions": d, "ashby": log, "apps": cand["apps"] if cand else []})
+                return self.send(200, {"decisions": d, "ashby": log, "apps": cand["apps"] if cand else [], "pending": len(p.pending())})
             if action == "export.csv":
                 dec = p.decisions()
                 esc = lambda s: '"' + str(s).replace('"', '""') + '"'

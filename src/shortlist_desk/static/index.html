@@ -151,7 +151,7 @@ tr.rrow{cursor:pointer}tr.rrow:hover td{background:var(--bg)}td.nm{font-weight:6
  <span id="pnav" class="row hide"><span class="mute">/</span><span class="pname" id="pname"></span>
   <span class="tabs"><a id="t-review">Review <kbd>R</kbd></a><a id="t-find">Find <kbd>F</kbd></a><a id="t-setup">Setup</a></span></span>
  <div class="grow"></div>
- <span id="drybadge" class="badge hide"></span>
+ <span id="drybadge" class="badge hide"></span><span id="qbadge" class="badge hide" title="Ask Claude to apply them: /shortlist-desk:sync"></span>
  <div class="meter" id="meter"></div>
  <input id="who" placeholder="Your name" title="Saved with each decision">
  <a href="#/settings" title="Settings"><button>Settings</button></a>
@@ -189,6 +189,7 @@ async function route(){
   if(v==="setup")return viewSetup();
   const board=await api(`/api/p/${slug}/board`);if(my!==routeSeq)return;P=board;$("#pname").textContent=P.name;
   if(P.dry){$("#drybadge").textContent=P.demo?"DEMO · Ashby not touched":"DRY RUN · Ashby not touched";$("#drybadge").classList.remove("hide")}
+  showQueued(P.pending);
   if(!P.candidates.length){location.hash=`#/p/${slug}/setup`;return}
   loadQueue();return v==="review"?viewReview():viewFind()}
  if(h.startsWith("#/settings"))return viewSettings();
@@ -197,15 +198,17 @@ async function route(){
 }
 window.addEventListener("hashchange",route);
 $("#who").onchange=e=>LS.set("sd_who",e.target.value.trim());
+function showQueued(n){const b=$("#qbadge");if(!P||P.writeback!=="claude"){b.classList.add("hide");return}
+ b.textContent=n?`${n} Ashby update${n>1?"s":""} queued · ask Claude to sync`:"Ashby in sync";b.style.background=n?"var(--accent-soft)":"var(--yes-soft)";b.style.color=n?"var(--accent)":"var(--yes)";b.classList.remove("hide")}
 
 /* ---------------- home ---------------- */
 function viewHome(){
- const s1=ST.has.ashby,s2=ST.has.llm||/localhost/.test(ST.llm.base_url),s3=ST.projects.some(p=>!p.slug.startsWith("demo"));
+ const s1=ST.has.ashby,s2=ST.has.llm,s3=ST.projects.some(p=>!p.slug.startsWith("demo"));
  $("#main").innerHTML=`<div class="page">
   <h1>Shortlist Desk</h1><p class="lead">Describe who you want in plain language. Shortlist Desk turns that into a rubric, reads every resume in your Ashby pipeline against it, ranks the applicants, and lets you review them one by one: the resume on the left, the evidence on the right. Advancing a candidate moves them in Ashby; rejecting one adds your comment to their Ashby notes.</p>
   <div class="steps">
    <a class="step ${s1?"done":""}" href="#/settings"><b>1 · Connect Ashby ${s1?"✓":""}</b><span class="mute">An API key from Ashby Admin → API Keys.</span></a>
-   <a class="step ${s2?"done":""}" href="#/settings"><b>2 · Pick an LLM ${s2?"✓":""}</b><span class="mute">Any OpenAI-compatible endpoint: OpenAI, Anthropic, OpenRouter, Sarvam or local Ollama.</span></a>
+   <a class="step ${s2?"done":""}" href="#/settings"><b>2 · Pick an LLM ${s2?"✓":""}</b><span class="mute">Your Claude subscription (no key), or any OpenAI-compatible endpoint: OpenAI, Anthropic, OpenRouter, Sarvam, Ollama.</span></a>
    <a class="step ${s3?"done":""}" href="${s1&&s2?"#/new":"#/settings"}"><b>3 · Create a project</b><span class="mute">Choose jobs, describe your criteria, sync, then review.</span></a>
   </div>
   <div class="row" style="margin-bottom:12px"><h2 style="margin:0">Projects</h2><span class="grow"></span>
@@ -227,15 +230,17 @@ function viewSettings(){
   <div class="field"><label>Provider</label><div class="row">${ST.presets.map(p=>`<button class="pre ${l.preset===p.id?"primary":""}" data-id="${p.id}">${esc(p.label)}</button>`).join("")}</div></div>
   <div class="field"><label>Base URL</label><input id="lb" value="${esc(l.base_url)}"></div>
   <div class="field"><label>Model</label><input id="lm" value="${esc(l.model)}"></div>
-  <div class="field"><label>API key ${ST.has.llm?'<span class="ok">✓ saved</span>':""}</label><input id="lk" type="password" placeholder="${ST.has.llm?"•••••••• (leave blank to keep)":"Paste your LLM API key"}"></div>
+  <div class="field" id="lkrow"><label>API key ${ST.has.llm&&l.base_url!=="claude-cli"?'<span class="ok">✓ saved</span>':""}</label><input id="lk" type="password" placeholder="Paste your LLM API key (leave blank to keep a saved one)"></div>
+  <div class="field" id="cchint"><label></label><div class="hint" style="margin:0">Uses your own Claude login through Claude Code (<code>claude -p</code>), so no API key is needed. Requires <a href="https://code.claude.com" target="_blank">Claude Code</a> to be installed and signed in. Haiku is fast and plenty for screening; use <code>sonnet</code> for harder rubrics.</div></div>
   <details><summary>Advanced</summary>
    <div class="field"><label>Key header</label><select id="lh"><option>Authorization</option><option>api-subscription-key</option><option>x-api-key</option></select></div>
    <div class="field"><label>Extra request JSON</label><input id="le" value='${esc(JSON.stringify(l.extra_body||{}))}'></div>
    <div class="field"><label>Parallel requests</label><input id="lc" type="number" min="1" max="16" value="${ST.concurrency}"></div></details></div>
  <div class="row"><button class="primary" id="save">Save & test connections</button><span id="res"></span></div><div id="checks" class="checks"></div></div>`;
  $("#lh").value=l.key_header||"Authorization";
+ const cc=()=>{const on=$("#lb").value.trim()==="claude-cli";$("#lkrow").style.display=on?"none":"";$("#cchint").style.display=on?"":"none"};cc();$("#lb").oninput=cc;
  document.querySelectorAll(".pre").forEach(b=>b.onclick=()=>{const p=ST.presets.find(x=>x.id===b.dataset.id);$("#lb").value=p.base_url;$("#lm").value=p.model;$("#lh").value=p.key_header;$("#le").value=JSON.stringify(p.extra_body||{});
-  document.querySelectorAll(".pre").forEach(x=>x.classList.toggle("primary",x===b));l.preset=p.id});
+  document.querySelectorAll(".pre").forEach(x=>x.classList.toggle("primary",x===b));l.preset=p.id;cc()});
  $("#save").onclick=async()=>{let extra={};try{extra=JSON.parse($("#le").value||"{}")}catch(e){return toast("Extra request JSON is not valid JSON")}
   $("#res").innerHTML='<span class="spin"></span> Testing…';
   try{const r=await api("/api/settings",{ashby_key:$("#ak").value,llm_key:$("#lk").value,concurrency:$("#lc").value,test:true,
@@ -376,7 +381,7 @@ async function renderCand(){
 function renderAll(){renderQueue();renderCand()}
 async function send(kind,note){const id=Q.ids[cur];if(!id||busy)return false;const prev=P.decisions[id]||null;busy=true;$("#act").classList.add("busy");
  if(kind==="advance"&&P.advance_stage&&!P.dry)toast(`Moving to ${P.advance_stage.title} in Ashby…`);
- try{const r=await api(`/api/p/${slug}/decide`,{id,decision:kind,note,by:$("#who").value.trim()});P.decisions=r.decisions;byId(id).apps=r.apps;undo.push({id,prev});
+ try{const r=await api(`/api/p/${slug}/decide`,{id,decision:kind,note,by:$("#who").value.trim()});P.decisions=r.decisions;byId(id).apps=r.apps;undo.push({id,prev});showQueued(r.pending);
   const fail=r.ashby.some(l=>/FAILED|could not/.test(l));toast(`${kind?DL[kind]:"Cleared"}: ${byId(id).name}${r.ashby.length?"  ·  "+r.ashby.join(" · "):""}${fail?"":"  ·  U to undo"}`,fail?6000:3000);return true}
  catch(e){toast("Save failed: "+e.message,6000);return false}finally{busy=false;$("#act").classList.remove("busy")}}
 async function decide(kind){if(kind==="reject")return openComposer();if(await send(kind,"")){cur=nextUndecided(cur);saveQ();renderAll();$("#paper").focus()}}
@@ -384,7 +389,7 @@ function openComposer(){if(!Q.ids[cur])return;$("#composer").classList.remove("h
 function closeComposer(silent){$("#composer")?.classList.add("hide");$("#btns")?.classList.remove("hide");if(!silent)$("#paper")?.focus()}
 async function confirmReject(){if(await send("reject",$("#note").value)){closeComposer(true);cur=nextUndecided(cur);saveQ();renderAll();$("#paper").focus()}}
 async function doUndo(){const u=undo.pop();if(!u)return toast("Nothing to undo");const i=Q.ids.indexOf(u.id);if(i>=0)cur=i;busy=true;
- try{const r=await api(`/api/p/${slug}/decide`,{id:u.id,decision:u.prev?.decision??null,note:u.prev?.note||"",by:u.prev?.by||""});P.decisions=r.decisions;byId(u.id).apps=r.apps;
+ try{const r=await api(`/api/p/${slug}/decide`,{id:u.id,decision:u.prev?.decision??null,note:u.prev?.note||"",by:u.prev?.by||""});P.decisions=r.decisions;byId(u.id).apps=r.apps;showQueued(r.pending);
   toast("Undone: "+byId(u.id).name+(r.ashby.length?"  ·  "+r.ashby.join(" · "):""),4000)}catch(e){toast(e.message,5000)}finally{busy=false}saveQ();renderAll()}
 function move(k){cur=Math.max(0,Math.min(Q.ids.length-1,cur+k));saveQ();renderAll()}
 

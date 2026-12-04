@@ -3,6 +3,11 @@
   shortlist-desk                 start on http://127.0.0.1:8770 and open the browser
   shortlist-desk --demo          also seed a fictional demo project (no keys needed)
   shortlist-desk --dry-run       never write to Ashby (decisions stay local)
+
+  shortlist-desk import DIR      load a project that Claude screened through the Ashby MCP (see plugin/)
+  shortlist-desk pending SLUG    list Ashby updates queued for Claude to apply
+  shortlist-desk applied SLUG ID...  mark queued updates as applied
+  shortlist-desk projects | workspace
 """
 from __future__ import annotations
 
@@ -17,7 +22,28 @@ from .core import Workspace
 from .server import serve
 
 
+def tool(argv):
+    """Sub-commands used by the Claude plugin (and handy for scripting)."""
+    import json
+    ws = Workspace(pathlib.Path(os.environ.get("SHORTLIST_DESK_HOME", str(pathlib.Path.home() / ".shortlist-desk"))).expanduser())
+    cmd, args = argv[0], argv[1:]
+    if cmd == "import":
+        slug, stats = ws.import_dir(pathlib.Path(args[0]).expanduser())
+        print(json.dumps({"project": slug, **stats}, indent=1))
+    elif cmd == "pending":
+        print(json.dumps(ws.project(args[0]).pending(), indent=1))
+    elif cmd == "applied":
+        print(json.dumps({"marked_applied": ws.project(args[0]).mark_applied(args[1:])}))
+    elif cmd == "projects":
+        print(json.dumps(ws.projects(), indent=1))
+    elif cmd == "workspace":
+        print(ws.root)
+
+
 def main():
+    import sys
+    if len(sys.argv) > 1 and sys.argv[1] in ("import", "pending", "applied", "projects", "workspace"):
+        return tool(sys.argv[1:])
     ap = argparse.ArgumentParser(prog="shortlist-desk", description="Rank and review Ashby applicants against your own criteria.")
     ap.add_argument("--port", type=int, default=int(os.environ.get("SHORTLIST_DESK_PORT", 8770)))
     ap.add_argument("--workspace", default=os.environ.get("SHORTLIST_DESK_HOME", str(pathlib.Path.home() / ".shortlist-desk")),

@@ -1,0 +1,14 @@
+{
+  "name": "shortlist-desk",
+  "owner": { "name": "Prince Sharma", "url": "https://github.com/Prince-sharma" },
+  "description": "Screen and review Ashby applicants against criteria you describe in plain language.",
+  "plugins": [
+    {
+      "name": "shortlist-desk",
+      "source": "./plugin",
+      "description": "Screen your Ashby pipeline with Claude (Haiku subagents, no API keys) through the official Ashby MCP, then review candidates one by one in a local desk and sync decisions back to Ashby.",
+      "category": "productivity",
+      "tags": ["ashby", "recruiting", "hiring", "resume-screening"]
+    }
+  ]
+}

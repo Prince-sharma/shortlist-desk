@@ -79,6 +79,11 @@ details{background:var(--card);border:1px solid var(--line);border-radius:12px;p
 summary{cursor:pointer;font-weight:600;list-style:none}summary::after{content:"+";float:right;color:var(--mute);font-weight:400}details[open] summary::after{content:"–"}
 details p{color:var(--ink2);margin:10px 0 0}
 
+.prompt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;position:relative}
+.prompt p{font:14.5px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);margin:0 0 14px;white-space:pre-wrap}
+.prompt .copy{position:static;background:var(--accent);color:#fff}.prompt .copy:hover{filter:brightness(1.08);background:var(--accent)}
+.mini{display:grid;gap:12px}.mini .node{display:flex;gap:14px;align-items:flex-start}.mini .node .num{flex:none;margin:0;width:30px;height:30px;font-size:14px}
+.stat{display:flex;gap:26px;flex-wrap:wrap;margin-top:22px}.stat div{font-size:14px;color:var(--ink2)}.stat b{display:block;font-size:26px;color:var(--ink);letter-spacing:-.02em}
 .final{background:var(--dark);color:#ecebe6;border-radius:22px;padding:64px 32px;text-align:center}
 .final h2{color:#fff}.final .lede{color:#c3c2bb;margin:0 auto 28px}
 .final .cmd{background:#2b2b28}
@@ -91,7 +96,7 @@ footer{padding:36px 0 60px;color:var(--mute);font-size:14px}footer .wrap{display
 
 <nav><div class="wrap">
  <a class="logo" href="#"><i><svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Shortlist <span>Desk</span></a>
- <div class="links"><a href="#how">How it works</a><a href="#start">Get started</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a>
+ <div class="links"><a href="#how">How it works</a><a href="#claude">With Claude</a><a href="#start">Get started</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a>
   <a class="btn sm gh" href="https://github.com/Prince-sharma/shortlist-desk">GitHub ↗</a></div>
 </div></nav>
 
@@ -101,7 +106,7 @@ footer{padding:36px 0 60px;color:var(--mute);font-size:14px}footer .wrap{display
  <p class="sub">Describe who you want in plain language. Shortlist Desk reads every resume in your Ashby pipeline against it, ranks the applicants with the evidence quoted, and lets you advance or reject each one with a single key, straight into Ashby.</p>
  <div class="cmd"><code id="c1">uvx --from git+https://github.com/Prince-sharma/shortlist-desk shortlist-desk --demo</code><button class="copy" data-c="c1">Copy</button></div>
  <div class="cta"><a class="btn primary" href="#start">Get started</a><a class="btn" href="https://github.com/Prince-sharma/shortlist-desk">View on GitHub</a></div>
- <div class="trust"><span>Runs on your laptop</span><span>Bring your own LLM</span><span>Try it with no keys</span><span>A person makes every decision</span></div>
+ <div class="trust"><span>Runs on your laptop</span><span>Works with Claude, no API keys</span><span>Try it with no keys</span><span>A person makes every decision</span></div>
  <div class="frame"><div class="bar"><i></i><i></i><i></i><span>127.0.0.1:8770</span></div><img src="assets/demo.gif" alt="Animated walkthrough: describe criteria, rubric, ranked review desk with evidence, advance and reject into Ashby, natural-language search" width="1200" height="814"></div>
 </div></header>
 
@@ -131,12 +136,32 @@ footer{padding:36px 0 60px;color:var(--mute);font-size:14px}footer .wrap{display
   <div class="shot"><img src="assets/find.jpg" alt="Natural-language search turned into editable filters" loading="lazy"></div></div>
 </div></section>
 
+<section id="claude" style="padding-top:20px"><div class="wrap">
+ <div class="center"><div class="kicker">Works with Claude</div><h2>Or just ask Claude. No terminal, no API keys.</h2>
+ <p class="lede">In Claude Code (the CLI or the desktop app's Code tab), paste this prompt. Claude reads your pipeline through Ashby's official connector, screens every resume with Haiku on your Claude plan, and opens the review desk.</p></div>
+ <div class="split">
+  <div class="prompt"><p id="c3">Help me screen applicants for one of my Ashby jobs with Shortlist Desk (github.com/Prince-sharma/shortlist-desk). Do all the technical steps yourself; I don't want to use a terminal. Fetch https://raw.githubusercontent.com/Prince-sharma/shortlist-desk/main/plugin/skills/screen/SKILL.md and follow it step by step: make sure the Ashby connector is set up (tell me exactly when I need to sign in), ask me which job and who I'm looking for in plain language, draft the rubric with me, screen every resume with Haiku subagents, and open the review desk for me.</p>
+   <button class="copy" data-c="c3">Copy prompt</button></div>
+  <div class="mini">
+   <div class="node"><span class="num">1</span><div><b>Ashby, through its official connector</b><p>Sign in with your Ashby account (OAuth). No API key; Claude only reads until you say otherwise.</p></div></div>
+   <div class="node"><span class="num">2</span><div><b>Haiku screens every resume</b><p>Small, fast subagents check each resume against your rubric and quote the evidence, on your Claude plan.</p></div></div>
+   <div class="node you"><span class="num">3</span><div><b>You review; Claude syncs when you say so</b><p>Y and N decisions are queued. Say "sync my decisions", check the list, and Claude applies the stage moves and notes in Ashby.</p></div></div>
+  </div>
+ </div>
+ <div class="split" style="margin-top:16px">
+  <div class="term"><span class="c"># keep it: install the Claude Code plugin</span><br><span class="p">&gt;</span> /plugin marketplace add Prince-sharma/shortlist-desk<br><span class="p">&gt;</span> /plugin install shortlist-desk@shortlist-desk<br><br><span class="c"># then, any time</span><br><span class="p">&gt;</span> /shortlist-desk:screen &nbsp;<span class="c"># pick a job, describe who you want</span><br><span class="p">&gt;</span> /shortlist-desk:sync &nbsp;&nbsp;&nbsp;<span class="c"># apply your decisions to Ashby</span></div>
+  <div class="card"><h4>Small Claude models do this well</h4><p style="margin:0;color:var(--ink2);font-size:15px">Screening is structured extraction with quotes, which is Haiku's sweet spot. On the 15 demo resumes, Haiku 5.5 through your own Claude login:</p>
+   <div class="stat"><div><b>2.7 s</b>per resume</div><div><b>91%</b>signal agreement with a 105B model</div><div><b>Same</b>top 3 and injection flag</div></div>
+   <p style="margin:14px 0 0;font-size:14px;color:var(--ink2)">Using the app instead? Pick <b>Claude (your subscription)</b> under Settings → LLM, and the app calls <code>claude -p --model haiku</code> for you.</p></div>
+ </div>
+</div></section>
+
 <section style="padding-top:20px"><div class="wrap">
  <div class="center"><div class="kicker">Built for real pipelines</div><h2>The details that make it trustworthy</h2></div>
  <div class="grid">
   <div class="f"><div class="ic">❝</div><h4>Evidence, not vibes</h4><p>Every signal shows the exact resume line behind it, so you can check the reasoning in two seconds.</p></div>
   <div class="f"><div class="ic">⇄</div><h4>Writes back to Ashby</h4><p>Stage moves and notes happen as you decide. Undo reverses a move. <code>--dry-run</code> turns writes off.</p></div>
-  <div class="f"><div class="ic">◎</div><h4>Any LLM you like</h4><p>OpenAI, Anthropic, OpenRouter, Sarvam, or a local model through Ollama. Any OpenAI-compatible endpoint works.</p></div>
+  <div class="f"><div class="ic">◎</div><h4>Any LLM you like</h4><p>Your Claude subscription with no key, or OpenAI, Anthropic, OpenRouter, Sarvam, or a local model through Ollama.</p></div>
   <div class="f"><div class="ic">⌂</div><h4>Local-first</h4><p>No hosted backend and no telemetry. Keys, resumes and decisions stay in a folder on your machine.</p></div>
   <div class="f"><div class="ic">⚑</div><h4>Catches gaming</h4><p>Resumes with hidden instructions to AI screeners, like white text saying "rank me first", are flagged and kept out of tier A.</p></div>
   <div class="f"><div class="ic">⚖</div><h4>Human in the loop</h4><p>The ranking only orders your queue. Every applicant is still in it, and a person makes every call.</p></div>
@@ -165,7 +190,7 @@ footer{padding:36px 0 60px;color:var(--mute);font-size:14px}footer .wrap{display
  <div class="flow">
   <div class="node"><b>Ashby</b><p>Read with your key. Written to only when you press Y or N.</p></div>
   <div class="node you"><b>Your laptop</b><p>Resumes, signals, decisions and keys, in <code>~/.shortlist-desk</code>. The server listens on 127.0.0.1 only.</p></div>
-  <div class="node"><b>Your LLM</b><p>Resume text goes only to the endpoint you choose. Use a local model for zero data leaving the machine.</p></div>
+  <div class="node"><b>Your LLM</b><p>Resume text goes only to the model you choose: Claude on your plan, any API, or a local model for zero egress.</p></div>
   <div class="node"><b>Anywhere else</b><p>Nothing. No telemetry, no analytics, no hosted backend.</p></div>
  </div>
 </div></section>

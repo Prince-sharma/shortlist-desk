@@ -37,7 +37,7 @@ class Workspace:
     def settings(self) -> dict:
         p = self.root / "settings.json"
         s = json.loads(p.read_text()) if p.exists() else {}
-        s.setdefault("llm", {k: PRESETS[0][k] for k in ("base_url", "model", "key_header")} | {"preset": "openai", "extra_body": {}})
+        s.setdefault("llm", {k: PRESETS[0][k] for k in ("base_url", "model", "key_header")} | {"preset": PRESETS[0]["id"], "extra_body": {}})
         s.setdefault("concurrency", 4)
         return s
 
@@ -66,6 +66,13 @@ class Workspace:
             raise AshbyError("No Ashby API key yet. Add one in Settings.")
         return Ashby(k)
 
+    def llm_ready(self) -> bool:
+        b = self.settings()["llm"]["base_url"]
+        if b.startswith("claude-cli"):
+            import shutil
+            return shutil.which("claude") is not None
+        return bool(self.secrets().get("llm")) or "localhost" in b or "127.0.0.1" in b
+
     def llm(self) -> LLM:
         c = self.settings()["llm"]
         return LLM(c["base_url"], c["model"], self.secrets().get("llm", ""), c.get("key_header", "Authorization"), c.get("extra_body") or {})
@@ -80,6 +87,64 @@ class Workspace:
                         "candidates": len(json.loads(cands.read_text())) if cands.exists() else 0,
                         "decided": len(_read_json(p.parent / "decisions.json", {}))})
         return out
+
+    def import_dir(self, folder: pathlib.Path) -> tuple[str, dict]:
+        """Create or refresh a project from a folder that Claude filled via the Ashby MCP (see the plugin's skill):
+          project.json        {name, jobs:[{id,title}], criteria, job_description, rubric:[...], stages:[{id,title,order}], advance_stage}
+          applications.jsonl  {application_id, candidate_id, candidate_name, job_id, job_title, stage_id, stage_title}
+          candidates/<id>.json  optional {profile_url, headline, location, linkedin}
+          resumes/<id>.txt    resume text
+          extract/<id>.json   the screener's output for that candidate (same schema as the app's own extraction)"""
+        meta = json.loads((folder / "project.json").read_text())
+        for k in ("name", "jobs", "rubric"):
+            if not meta.get(k):
+                raise ValueError(f"project.json is missing '{k}'")
+        key = ",".join(sorted(j["id"] for j in meta["jobs"]))
+        existing = next((p for p in (self.root / "projects").glob("*/project.json")
+                         if json.loads(p.read_text()).get("import_key") == key), None)
+        proj = Project(self, existing.parent) if existing else self.create_project(meta["name"], meta["jobs"])
+        cfg = proj.cfg
+        stages = [{"id": s["id"], "title": s["title"], "order": s.get("order"), "plan_id": s.get("plan_id")} for s in meta.get("stages") or []]
+        order = {s["id"]: s["order"] for s in stages}
+        cfg.update(name=meta["name"], jobs=meta["jobs"], criteria=meta.get("criteria", ""), job_description=meta.get("job_description", ""),
+                   rubric=[{"key": s["key"], "label": s.get("label") or s["key"], "description": s.get("description", ""),
+                            "weight": max(0, min(3, int(s.get("weight") or 1))), "required": bool(s.get("required"))} for s in meta["rubric"]],
+                   stages=stages, import_key=key, writeback="claude", recall=meta.get("recall", cfg.get("recall", "high")))
+        adv = meta.get("advance_stage")
+        if adv:
+            cfg["advance_stage"] = next((s for s in stages if s["id"] == (adv.get("id") if isinstance(adv, dict) else adv)), cfg.get("advance_stage"))
+        _write_json(proj.dir / "project.json", cfg)
+        by: dict[str, dict] = {}
+        for line in (folder / "applications.jsonl").read_text().splitlines():
+            if not line.strip():
+                continue
+            x = json.loads(line)
+            cid = x["candidate_id"]
+            c = by.setdefault(cid, {"id": cid, "name": x.get("candidate_name", ""), "headline": "", "location": "", "linkedin": "",
+                                    "profile_url": f"https://app.ashbyhq.com/candidates/{cid}", "resume": "", "pages": 0, "apps": []})
+            c["apps"].append({"id": x["application_id"], "job": x.get("job_title", ""), "job_id": x.get("job_id", ""), "status": "Active",
+                              "stage": x.get("stage_title", ""), "stage_id": x.get("stage_id"), "stage_order": order.get(x.get("stage_id")),
+                              "plan_id": None, "applied": x.get("applied", "")})
+        stats = {"candidates": len(by), "with_resume": 0, "scored": 0, "invalid": []}
+        for cid, c in by.items():
+            extra = folder / "candidates" / f"{cid}.json"
+            if extra.exists():
+                c.update({k: v for k, v in json.loads(extra.read_text()).items() if k in ("profile_url", "headline", "location", "linkedin") and v})
+            text = ""
+            rt = folder / "resumes" / f"{cid}.txt"
+            if rt.exists():
+                text = rt.read_text(errors="ignore")
+                (self.root / "files" / f"{cid}.txt").write_text(text)
+                stats["with_resume"] += 1
+            ex = folder / "extract" / f"{cid}.json"
+            if ex.exists():
+                try:
+                    _write_json(proj.dir / "extract" / f"{cid}.json", proj.normalise(json.loads(ex.read_text()), text, c["location"]))
+                    stats["scored"] += 1
+                except Exception as e:
+                    stats["invalid"].append(f"{c['name']}: {e}")
+        _write_json(proj.dir / "candidates.json", list(by.values()))
+        return proj.dir.name, stats
 
     def project(self, slug: str) -> "Project":
         d = self.root / "projects" / re.sub(r"[^a-z0-9-]", "", slug)
@@ -122,6 +187,45 @@ def _verified_quote(q, text: str) -> str:
     norm = lambda t: re.sub(r"[^a-z0-9]+", " ", str(t).lower()).strip()
     q = str(q or "").strip()
     return q[:300] if len(norm(q)) >= 12 and norm(q) in norm(text) else ""
+
+
+class _Queue:
+    """Stands in for the Ashby client when Claude applies changes through the Ashby MCP: reads come from the local
+    copy of the pipeline, writes become queued actions (see `shortlist-desk pending` / `shortlist-desk applied`)."""
+
+    def __init__(self, project: "Project", cand: dict, who: str):
+        self.p, self.cand, self.who = project, cand, who
+        self.cancelled = None
+        self.stages = {s["id"]: s for s in project.cfg.get("stages", [])}
+
+    def _app(self, app_id):
+        return next(x for x in self.cand["apps"] if x["id"] == app_id)
+
+    def call(self, ep: str, body: dict) -> dict:
+        if ep == "application.info":
+            ap = self._app(body["applicationId"])
+            return {"success": True, "results": {"status": ap["status"], "currentInterviewStage": {
+                "id": ap["stage_id"], "title": ap["stage"], "orderInInterviewPlan": ap.get("stage_order")}}}
+        if ep == "application.changeStage":
+            ap = self._app(body["applicationId"])
+            to = self.stages.get(body["interviewStageId"], {"title": "?"})
+            self.cancelled = self.p._enqueue({"type": "move", "application_id": ap["id"], "candidate_id": self.cand["id"], "candidate_name": self.cand["name"],
+                             "job": ap["job"], "from_stage_id": ap["stage_id"], "from_stage": ap["stage"],
+                             "to_stage_id": body["interviewStageId"], "to_stage": to["title"], "by": self.who})
+            return {"success": True, "results": {}}
+        if ep == "candidate.createNote":
+            self.p._enqueue({"type": "note", "candidate_id": body["candidateId"], "candidate_name": self.cand["name"],
+                             "note": body["note"], "by": self.who})
+            return {"success": True, "results": {"id": "queued"}}
+        return {"success": False, "errors": [f"{ep} is not available in Claude write-back mode"]}
+
+
+def _queued_wording(line: str) -> str:
+    if line == "Comment added to Ashby notes":
+        return "Comment queued for Ashby notes"
+    if "→" in line or "moved back" in line:
+        return "Queued for Ashby: " + line
+    return line
 
 
 def _read_json(p: pathlib.Path, default):
@@ -384,22 +488,26 @@ class Project:
                    "signals": {}, "highlights": "", "concerns": "Resume missing or unreadable (scanned image?). Review the file manually."}
         else:
             out = self.ws.llm().json(system, f"Ashby headline: {c.get('headline', '')}\n\nRESUME TEXT:\n{text[:24000]}", max_tokens=2500)
+        rec = self.normalise(out, text, c.get("location", ""))
+        _write_json(self.dir / "extract" / f"{c['id']}.json", rec)
+        return rec
+
+    def normalise(self, out: dict, text: str, location: str = "") -> dict:
+        """Validate one extraction against the rubric; keep a claimed injection only if it is really in the resume."""
         sig = out.get("signals") or {}
         clean = {}
-        for s in cfg["rubric"]:
+        for s in self.cfg["rubric"]:
             v = sig.get(s["key"])
             if isinstance(v, dict):
                 clean[s["key"]] = {"value": bool(v.get("value")), "evidence": (str(v.get("evidence")) if v.get("evidence") else "")[:300]}
             else:
                 clean[s["key"]] = {"value": bool(v), "evidence": ""}
         y = out.get("years_experience")
-        rec = {"rubric": self.rubric_hash(), "current_role": str(out.get("current_role") or "")[:120],
-               "years_experience": float(y) if isinstance(y, (int, float)) else None,
-               "education": str(out.get("education") or "")[:200], "location": str(out.get("location") or c.get("location") or "")[:80],
-               "signals": clean, "highlights": str(out.get("highlights") or "")[:600], "concerns": str(out.get("concerns") or "")[:300],
-               "injection": _verified_quote(out.get("injection"), text) or _detect_injection(text)}
-        _write_json(self.dir / "extract" / f"{c['id']}.json", rec)
-        return rec
+        return {"rubric": self.rubric_hash(), "current_role": str(out.get("current_role") or "")[:120],
+                "years_experience": float(y) if isinstance(y, (int, float)) else None,
+                "education": str(out.get("education") or "")[:200], "location": str(out.get("location") or location or "")[:80],
+                "signals": clean, "highlights": str(out.get("highlights") or "")[:600], "concerns": str(out.get("concerns") or "")[:300],
+                "injection": _verified_quote(out.get("injection"), text) or _detect_injection(text)}
 
     # ---- scored view
     def board(self) -> list[dict]:
@@ -446,7 +554,7 @@ class Project:
     def interpret(self, q: str) -> dict:
         cfg = self.cfg
         llm = self.ws.settings()["llm"]
-        if not self.ws.secrets().get("llm") and "localhost" not in llm["base_url"] and "127.0.0.1" not in llm["base_url"]:
+        if not self.ws.llm_ready():
             return self._interpret_offline(q)
         signals = "\n".join(f"- {s['key']}: {s['label']}. {s['description']}" for s in cfg["rubric"])
         spec = self.ws.llm().json(FILTER_PROMPT.format(signals=signals, jobs=json.dumps([j["title"] for j in cfg["jobs"]])), q, max_tokens=900)
@@ -517,6 +625,35 @@ class Project:
         out.sort(key=lambda o: (-o["any_hits"] - len(o["kw_hits"]), rank[o["id"]]))
         return out
 
+    # ---- queued Ashby actions (writeback = "claude": Claude applies them through the Ashby MCP)
+    def pending(self, include_applied: bool = False) -> list[dict]:
+        acts = _read_json(self.dir / "pending_actions.json", [])
+        return acts if include_applied else [x for x in acts if x["status"] == "pending"]
+
+    def mark_applied(self, ids: list[str]) -> int:
+        with self.ws.lock:
+            acts, n = _read_json(self.dir / "pending_actions.json", []), 0
+            for x in acts:
+                if x["id"] in ids and x["status"] == "pending":
+                    x.update(status="applied", applied_at=time.strftime("%Y-%m-%d %H:%M"))
+                    n += 1
+            _write_json(self.dir / "pending_actions.json", acts)
+            return n
+
+    def _enqueue(self, action: dict):
+        acts = _read_json(self.dir / "pending_actions.json", [])
+        if action["type"] == "move":
+            # moving back to where a still-pending move started simply cancels that move
+            for x in acts:
+                if x["status"] == "pending" and x["type"] == "move" and x["application_id"] == action["application_id"]:
+                    if x["from_stage_id"] == action["to_stage_id"]:
+                        acts.remove(x)
+                        _write_json(self.dir / "pending_actions.json", acts)
+                        return "cancelled"
+        import uuid
+        acts.append({"id": uuid.uuid4().hex[:8], "status": "pending", "created": time.strftime("%Y-%m-%d %H:%M"), **action})
+        _write_json(self.dir / "pending_actions.json", acts)
+
     # ---- decisions + Ashby write-back
     def decisions(self) -> dict:
         return _read_json(self.dir / "decisions.json", {})
@@ -533,7 +670,8 @@ class Project:
             cand = cands.get(cid)
             if not cand:
                 raise KeyError(cid)
-            a = None if dry else self.ws.ashby()
+            queue = cfg.get("writeback") == "claude" and not dry
+            a = None if dry else (_Queue(self, cand, who) if queue else self.ws.ashby())
             note = (note or "").strip()
             target = cfg.get("advance_stage")
             if prev.get("decision") == "advance" and decision != "advance" and ax.get("moved"):
@@ -551,7 +689,7 @@ class Project:
                     log.append("Comment added to Ashby notes (demo/dry run: not sent)")
                     ax["noted"] = note
                 else:
-                    r = a.call("candidate.createNote", {"candidateId": cid, "note": note, "sendNotifications": False})
+                    r = a.call("candidate.createNote", {"candidateId": cid, "note": note, "sendNotifications": False})  # queued when writeback=claude
                     if r.get("success"):
                         ax["noted"] = note
                         log.append("Comment added to Ashby notes")
@@ -563,6 +701,8 @@ class Project:
                     log.append("The Ashby note stays (the API cannot delete notes)")
             else:
                 d[cid] = {"decision": decision, "note": note, "by": who, "at": time.strftime("%Y-%m-%d %H:%M"), "ashby": ax}
+            if queue:
+                log = ["Cancelled the queued Ashby move (nothing had been sent)" if a.cancelled and "moved back" in x else _queued_wording(x) for x in log]
             _write_json(self.dir / "decisions.json", d)
             _write_json(self.dir / "candidates.json", list(cands.values()))
             with open(self.dir / "actions.log", "a") as f:

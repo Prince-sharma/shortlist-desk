@@ -21,6 +21,48 @@ You write what you'd tell a sharp recruiter ("ex-consultants with banking client
 
 There's a guided `--demo` with fictional candidates, so you can try it without any keys.
 
+## Use it with Claude: no terminal, no API keys
+
+If you use **Claude Code** (the CLI, or the Code tab in the Claude desktop app), paste this prompt and Claude does the rest:
+
+```text
+Help me screen applicants for one of my Ashby jobs with Shortlist Desk (github.com/Prince-sharma/shortlist-desk). Do all the technical steps yourself; I don't want to use a terminal. Fetch https://raw.githubusercontent.com/Prince-sharma/shortlist-desk/main/plugin/skills/screen/SKILL.md and follow it step by step: make sure the Ashby connector is set up (tell me exactly when I need to sign in), ask me which job and who I'm looking for in plain language, draft the rubric with me, screen every resume with Haiku subagents, and open the review desk for me.
+```
+
+What happens:
+
+- **Reading Ashby.** Claude reads your pipeline through Ashby's official MCP server (`https://mcp.ashbyhq.com/mcp/v1`), and you sign in with your Ashby account. There's no API key. An Ashby admin may first need to enable the MCP beta under *Admin → Organization Setup → Opt In Features*.
+- **Screening.** Haiku subagents screen the resumes against your rubric, using your Claude plan. There's no LLM API key.
+- **Reviewing.** The local review desk opens on the results. **Y** and **N** decisions are *queued*.
+- **Syncing.** When you're done, say *"sync my decisions"*. Claude shows the queued stage moves and notes, and applies them through the Ashby connector only after you confirm.
+
+### Install it as a plugin
+
+To keep it around, install the plugin in Claude Code:
+
+```text
+/plugin marketplace add Prince-sharma/shortlist-desk
+/plugin install shortlist-desk@shortlist-desk
+```
+
+| Plugin part | What it does |
+|---|---|
+| `/shortlist-desk:screen` | Pick a job, describe who you want, screen and rank everyone, open the desk |
+| `/shortlist-desk:review` | Reopen the review desk (or the demo) |
+| `/shortlist-desk:sync` | Apply your queued decisions to Ashby, after you confirm |
+| `resume-screener` agent | Runs on Haiku: fetches resumes through the Ashby MCP and records evidence for each rubric signal |
+| `ashby` MCP server | Ashby's official MCP. Run `/mcp` once to sign in |
+
+### Or use your Claude subscription as the model in the app
+
+In the app's **Settings → LLM**, choose **Claude (your subscription)**. Screening then runs through `claude -p --model haiku` on your own Claude login, so you don't need an API key.
+
+On the 15 demo resumes, Haiku:
+- took 2.7 s per resume (5 in parallel);
+- agreed with sarvam-105b on 91% of signals;
+- ranked the same top three;
+- caught the same planted prompt injection.
+
 ## Quick start
 
 You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which is a one-line install. Then:
@@ -32,7 +74,7 @@ uvx --from git+https://github.com/Prince-sharma/shortlist-desk shortlist-desk
 That opens `http://127.0.0.1:8770`. The home screen walks you through three steps:
 
 1. **Connect Ashby:** paste an API key (see [docs/ashby-setup.md](docs/ashby-setup.md) for the exact permissions).
-2. **Pick an LLM:** OpenAI, Anthropic, OpenRouter, Sarvam, a local Ollama, or any other OpenAI-compatible endpoint.
+2. **Pick an LLM:** your Claude subscription (through Claude Code, no key), OpenAI, Anthropic, OpenRouter, Sarvam, a local Ollama, or any other OpenAI-compatible endpoint.
 3. **Create a project:** choose jobs, write your criteria, generate the rubric, then sync and score.
 
 Try it without keys:
@@ -62,7 +104,7 @@ uvx --from git+https://github.com/Prince-sharma/shortlist-desk shortlist-desk --
 ## Where your data goes
 
 - **Your machine.** Keys, resumes, extracted signals and decisions are stored in `~/.shortlist-desk`. Change it with `--workspace` or `SHORTLIST_DESK_HOME`. Keys sit in `secrets.json` with owner-only permissions, or you can set them as the environment variables `ASHBY_API_KEY` / `LLM_API_KEY`.
-- **Your LLM provider.** Resume text is sent only to the endpoint you configure. For zero data egress, use a local model through Ollama or vLLM.
+- **Your LLM provider.** Resume text is sent only to the model you configure. With the Claude options, that's Anthropic under your Claude plan's terms. For zero data egress, use a local model through Ollama or vLLM.
 - **Ashby.** Data is read with your key. The only writes are the stage changes and notes you trigger. `--dry-run` turns writes off.
 - **Nowhere else.** There is no telemetry and no hosted backend. The server binds to `127.0.0.1` only and refuses cross-origin requests.
 
