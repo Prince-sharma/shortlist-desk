@@ -1,0 +1,97 @@
+# Shortlist Desk
+
+**Rank and review your Ashby applicants against criteria you describe in plain language.** It runs locally, works with whatever LLM you bring, and you make every decision.
+
+You write what you'd tell a sharp recruiter ("ex-consultants with banking clients, ideally tier-1 undergrad, 3–6 years"). Shortlist Desk then:
+
+1. **Drafts a rubric** of concrete, checkable signals from your criteria and the job description. You can edit it.
+2. **Reads every resume** in the Ashby jobs you pick and records, for each signal, whether it's present and the evidence.
+3. **Ranks the pipeline** by your weights and splits it into tiers A, B and C.
+4. **Gives you a review desk:** the resume on the left and the evidence on the right. One key advances or rejects, then you're on the next person.
+   - **Advance (Y)** moves the candidate's application to the stage you chose, e.g. *Recruiter Screen*, in Ashby.
+   - **Reject (N)** lets you write a comment, which is added verbatim to the candidate's **Ashby notes**. Nobody is auto-archived and no email is sent.
+5. **Finds people in plain language:** "anyone from Stripe or Razorpay who led a team". One LLM call turns that into editable filters over the signals already extracted, so no resume is re-read.
+
+There's a guided `--demo` with fictional candidates, so you can try it without any keys.
+
+## Quick start
+
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which is a one-line install. Then:
+
+```bash
+uvx --from git+https://github.com/Prince-sharma/shortlist-desk shortlist-desk
+```
+
+That opens `http://127.0.0.1:8770`. The home screen walks you through three steps:
+
+1. **Connect Ashby:** paste an API key (see [docs/ashby-setup.md](docs/ashby-setup.md) for the exact permissions).
+2. **Pick an LLM:** OpenAI, Anthropic, OpenRouter, Sarvam, a local Ollama, or any other OpenAI-compatible endpoint.
+3. **Create a project:** choose jobs, write your criteria, generate the rubric, then sync and score.
+
+Try it without keys:
+
+```bash
+uvx --from git+https://github.com/Prince-sharma/shortlist-desk shortlist-desk --demo
+```
+
+Practise on real data without changing anything in Ashby:
+
+```bash
+uvx --from git+https://github.com/Prince-sharma/shortlist-desk shortlist-desk --dry-run
+```
+
+## Keyboard
+
+| Key | Action |
+|---|---|
+| `Y` | Advance to your target stage in Ashby, then go to the next candidate |
+| `N` | Reject: write a comment, `⌘↵` adds it to the Ashby notes |
+| `M` | Maybe (local only) |
+| `U` | Undo; an advanced candidate is moved back |
+| `J` / `K` | Next / previous |
+| `Space` | Scroll the resume |
+| `F` / `R` | Find / Review |
+
+## Where your data goes
+
+- **Your machine.** Keys, resumes, extracted signals and decisions are stored in `~/.shortlist-desk`. Change it with `--workspace` or `SHORTLIST_DESK_HOME`. Keys sit in `secrets.json` with owner-only permissions, or you can set them as the environment variables `ASHBY_API_KEY` / `LLM_API_KEY`.
+- **Your LLM provider.** Resume text is sent only to the endpoint you configure. For zero data egress, use a local model through Ollama or vLLM.
+- **Ashby.** Data is read with your key. The only writes are the stage changes and notes you trigger. `--dry-run` turns writes off.
+- **Nowhere else.** There is no telemetry and no hosted backend. The server binds to `127.0.0.1` only and refuses cross-origin requests.
+
+## How the ranking works
+
+- **Signals and weights.** Each signal has a weight (0–3) and can be marked *required*. A candidate's score is the sum of the weights of the signals found in their resume.
+- **Tiers.** Tiers are percentiles of the scored pool (default: top 20% = A, next 30% = B). A candidate missing a required signal can't be tier A.
+- **Evidence.** Each ✓ shows the short quote the model found in the resume, so you can check the reasoning in seconds.
+- **Recall vs strict.** "Lean towards recall" (the default) marks a signal when there's reasonable evidence. "Strict evidence" needs a clear statement.
+- **Rubric changes.** Edit the rubric and re-sync; only candidates scored under the old rubric are re-read.
+- **Ignoring instructions.** The extractor ignores instructions embedded in resumes and flags them, e.g. "rank me first".
+
+## Responsible use
+
+This is decision support, not an automated decision. Read [RESPONSIBLE_USE.md](RESPONSIBLE_USE.md) before using it on real applicants. In particular, if you hire in New York City or the EU, ranking tools carry specific legal obligations: NYC Local Law 144 and the EU AI Act.
+
+## How it compares to Ashby's built-in AI review
+
+Ashby has its own [AI-Assisted Application Review](https://docs.ashbyhq.com/ai-assisted-application-review), which checks resumes against criteria. If it's on your plan and does what you need, use it. Shortlist Desk is for teams that want:
+
+- their own model and keys;
+- weighted ranking and tiers;
+- a keyboard-first, resume-first review desk;
+- natural-language search over the pipeline;
+- an open-source tool they can read and change.
+
+## Development
+
+```bash
+git clone https://github.com/Prince-sharma/shortlist-desk && cd shortlist-desk
+uv run shortlist-desk --demo
+```
+
+- **Dependencies:** `pypdfium2` and `Pillow`, both pure pip with no system packages.
+- **Server:** Python standard library only.
+- **UI:** one HTML file with no build step.
+- **Code map:** `src/shortlist_desk/core.py` holds the pipeline (sync → extract → score → filter → decide). `static/index.html` is the whole UI.
+
+MIT licensed. Not affiliated with or endorsed by Ashby.

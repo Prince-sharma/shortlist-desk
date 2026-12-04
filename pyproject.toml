@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "shortlist-desk"
+version = "0.1.0"
+description = "Rank and review Ashby applicants against criteria you describe in plain language. Local-first, bring your own LLM."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["pypdfium2>=4.30", "pillow>=10.0"]
+keywords = ["ashby", "ats", "recruiting", "resume screening", "hiring", "llm"]
+classifiers = ["Programming Language :: Python :: 3", "Operating System :: OS Independent", "Environment :: Web Environment"]
+
+[project.urls]
+Homepage = "https://github.com/Prince-sharma/shortlist-desk"
+
+[project.scripts]
+shortlist-desk = "shortlist_desk.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/shortlist_desk"]

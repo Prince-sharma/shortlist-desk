@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+dist/
+.env
+secrets.json
+.shortlist-desk/
+.DS_Store
