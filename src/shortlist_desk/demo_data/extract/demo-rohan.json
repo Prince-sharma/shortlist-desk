@@ -1,0 +1,64 @@
+{
+ "rubric": "f3e149972d",
+ "current_role": "Co-founder, GTM \u00b7 Stealth AI startup (voice agents)",
+ "years_experience": 5.0,
+ "education": "B.Tech, Electronics & Communication, National Institute of Technology, Tiruchirappalli",
+ "location": "Gurugram, India",
+ "signals": {
+  "consulting_experience_financial_services": {
+   "value": true,
+   "evidence": "Strategy Lead at Travora (lounge & loyalty platform for card issuers), led 0\u21921 design of spend-linked loyalty programme for issuing banks, evaluated credit-card portfolio for a ~$1.2B merger between two banks, expanded enterprise accounts across five large private banks."
+  },
+  "strategy_ceo_office_large_financial": {
+   "value": false,
+   "evidence": ""
+  },
+  "hands_on_bfsi_experience": {
+   "value": true,
+   "evidence": "Strategy Lead, Founder's Office at Travora (lounge & loyalty platform for card issuers); worked with issuing banks, private banks, and card networks; designed spend-linked loyalty programme for card issuers."
+  },
+  "tech_forward_ai_startup": {
+   "value": true,
+   "evidence": "Co-founder, GTM at Stealth AI startup (voice agents); built prototypes in Python with OpenAI and open-weight models."
+  },
+  "top_consulting_firm": {
+   "value": true,
+   "evidence": "Senior Associate at Boston Consulting Group 2021 \u2013 2023."
+  },
+  "tier_1_undergrad_or_top_mba": {
+   "value": true,
+   "evidence": "B.Tech, Electronics & Communication, National Institute of Technology, Tiruchirappalli; CGPA 8.9/10; Dept. rank 3."
+  },
+  "standout_academics_or_ai_projects": {
+   "value": true,
+   "evidence": "Built prototypes in Python with OpenAI and open-weight models; designed evaluation rubrics and golden responses to benchmark LLM outputs; cut hallucination rate on internal evals by ~40%."
+  },
+  "customer_facing_cxo_projects": {
+   "value": true,
+   "evidence": "Worked with the founder, CBO and CTO on co-branded launches; partnered with the CMO of a global footwear brand; delivered solution rollouts with customer leaders."
+  },
+  "structured_problem_solving": {
+   "value": true,
+   "evidence": "Built pricing and merchandising decision tool; led supplier-negotiation and input-cost scenario models; built forecasting and market-sizing models."
+  },
+  "basic_python_sql": {
+   "value": true,
+   "evidence": "Python (intermediate), SQL; built prototypes in Python with OpenAI and open-weight models."
+  },
+  "generative_ai_interest": {
+   "value": true,
+   "evidence": "Built prototypes in Python with OpenAI and open-weight models; designed evaluation rubrics and golden responses to benchmark LLM outputs; cut hallucination rate on internal evals by ~40%."
+  },
+  "hindi_or_indian_language": {
+   "value": true,
+   "evidence": "Hindi, English"
+  },
+  "2_to_6_years_experience": {
+   "value": true,
+   "evidence": "~5 years across consulting, fintech loyalty and an early-stage AI startup."
+  }
+ },
+ "highlights": "Ex-BCG strategy professional with 5 years of experience spanning top-tier consulting, BFSI loyalty/fintech, and an AI startup; notable hands-on BFSI work at Travora designing card-issuer loyalty programmes and merger integration plans, plus real-world LLM evaluation and prototyping in Python.",
+ "concerns": "",
+ "injection": ""
+}

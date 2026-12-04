@@ -1,0 +1,64 @@
+{
+ "rubric": "f3e149972d",
+ "current_role": "Customer Success Lead \u00b7 B2B SaaS",
+ "years_experience": 5.0,
+ "education": "B.Tech, ECE, JNTU Hyderabad",
+ "location": "Hyderabad, India",
+ "signals": {
+  "consulting_experience_financial_services": {
+   "value": false,
+   "evidence": ""
+  },
+  "strategy_ceo_office_large_financial": {
+   "value": false,
+   "evidence": ""
+  },
+  "hands_on_bfsi_experience": {
+   "value": false,
+   "evidence": ""
+  },
+  "tech_forward_ai_startup": {
+   "value": false,
+   "evidence": ""
+  },
+  "top_consulting_firm": {
+   "value": false,
+   "evidence": ""
+  },
+  "tier_1_undergrad_or_top_mba": {
+   "value": false,
+   "evidence": "B.Tech, ECE, JNTU Hyderabad"
+  },
+  "standout_academics_or_ai_projects": {
+   "value": false,
+   "evidence": ""
+  },
+  "customer_facing_cxo_projects": {
+   "value": true,
+   "evidence": "run QBRs with CHROs and CIOs"
+  },
+  "structured_problem_solving": {
+   "value": false,
+   "evidence": ""
+  },
+  "basic_python_sql": {
+   "value": false,
+   "evidence": ""
+  },
+  "generative_ai_interest": {
+   "value": false,
+   "evidence": ""
+  },
+  "hindi_or_indian_language": {
+   "value": true,
+   "evidence": "Hindi"
+  },
+  "2_to_6_years_experience": {
+   "value": true,
+   "evidence": "Customer Success Lead 2020 \u2013 Present (3 years) and Associate at Wipro 2017 \u2013 2020 (3 years), totaling 5 years in relevant roles"
+  }
+ },
+ "highlights": "Owns 25 enterprise accounts with $6M ARR and 112% NRR, and runs QBRs directly with CHROs and CIOs; built onboarding playbooks that reduced time-to-value from 60 to 35 days.",
+ "concerns": "",
+ "injection": ""
+}

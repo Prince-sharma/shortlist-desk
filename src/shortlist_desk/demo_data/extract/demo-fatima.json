@@ -1,0 +1,64 @@
+{
+ "rubric": "f3e149972d",
+ "current_role": "Product Manager, Claims \u00b7 Coverly",
+ "years_experience": 5.0,
+ "education": "B.Tech, Computer Science, National Institute of Technology, Warangal",
+ "location": "Hyderabad, India",
+ "signals": {
+  "consulting_experience_financial_services": {
+   "value": false,
+   "evidence": ""
+  },
+  "strategy_ceo_office_large_financial": {
+   "value": false,
+   "evidence": ""
+  },
+  "hands_on_bfsi_experience": {
+   "value": true,
+   "evidence": "Product Manager, Claims at Coverly (insurtech); Business Analyst at TCS working on requirements for a policy-admin system for a UK insurer."
+  },
+  "tech_forward_ai_startup": {
+   "value": true,
+   "evidence": "Product Manager shipping GenAI features for insurance claims at Coverly (insurtech GenAI); launched a GenAI claims copilot."
+  },
+  "top_consulting_firm": {
+   "value": false,
+   "evidence": ""
+  },
+  "tier_1_undergrad_or_top_mba": {
+   "value": true,
+   "evidence": "B.Tech, Computer Science, National Institute of Technology, Warangal"
+  },
+  "standout_academics_or_ai_projects": {
+   "value": true,
+   "evidence": "Launched a GenAI claims copilot (summaries + fraud cues) used by 400 adjusters; cut cycle time 22%."
+  },
+  "customer_facing_cxo_projects": {
+   "value": false,
+   "evidence": "Ran discovery with insurer partners' heads of claims; defined success metrics and rollout plans."
+  },
+  "structured_problem_solving": {
+   "value": false,
+   "evidence": ""
+  },
+  "basic_python_sql": {
+   "value": true,
+   "evidence": "Skills: SQL, Python (basic)"
+  },
+  "generative_ai_interest": {
+   "value": true,
+   "evidence": "Product manager shipping GenAI features for insurance claims; launched a GenAI claims copilot; skills include LLM prompt design."
+  },
+  "hindi_or_indian_language": {
+   "value": true,
+   "evidence": "Skills & Languages: Urdu, Hindi, Telugu, English"
+  },
+  "2_to_6_years_experience": {
+   "value": true,
+   "evidence": "2022 \u2013 Present (3 years) as Product Manager; 2019 \u2013 2022 (3 years) as Business Analyst; total ~5 years."
+  }
+ },
+ "highlights": "Product Manager at an insurtech GenAI company shipping a GenAI claims copilot used by 400 adjusters, reducing cycle time 22%. Holds a B.Tech from NIT Warangal and has BFSI product/analyst experience at an insurtech and a UK insurer project.",
+ "concerns": "",
+ "injection": ""
+}

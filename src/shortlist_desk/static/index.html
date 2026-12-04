@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shortlist Desk</title>
+<title>Shortlist Desk</title><link rel="icon" href="data:,">
 <style>
 :root{color-scheme:light;
  --bg:#f4f3ef;--panel:#fbfbf9;--card:#fff;--ink:#1c1c1a;--ink2:#4a4a46;--mute:#85847d;--line:#e3e1da;--line2:#d2d0c7;
@@ -31,8 +31,6 @@ kbd{font:11px ui-monospace,Menlo,monospace;border:1px solid var(--line2);border-
 .tabs a{padding:4px 12px;border-radius:6px;color:var(--ink2);white-space:nowrap}.tabs a:hover{text-decoration:none}
 .tabs a.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow);font-weight:600}
 .pname{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
-#qlabel{display:flex;align-items:center;gap:6px;min-width:0;color:var(--ink2)}
-#qlabel b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:300px}
 .x{border:0;background:transparent;color:var(--mute);padding:0 4px}
 .meter{display:flex;align-items:center;gap:8px;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .bar{width:120px;height:6px;border-radius:3px;background:var(--line);overflow:hidden;display:flex}.bar i{display:block;height:100%}
@@ -65,11 +63,12 @@ table.rub input,table.rub textarea{width:100%}table.rub textarea{min-height:52px
 details summary{cursor:pointer;color:var(--ink2)}
 
 /* review */
-.view{height:calc(100% - 50px)}
-#review{display:grid;grid-template-columns:250px 1fr 390px}
+body.app #main{height:calc(100vh - 50px)}body.app .view{height:100%}
+#review{display:grid;grid-template-columns:250px 1fr 390px;grid-template-rows:minmax(0,1fr)}#review>*{min-height:0}
 #review.noq{grid-template-columns:0 1fr 390px}
 #queue{grid-column:1;border-right:1px solid var(--line);background:var(--panel);overflow:auto;min-width:0}
 #queue .qh{position:sticky;top:0;background:var(--panel);padding:10px 12px 8px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;z-index:1}
+#queue .ql{padding:8px 12px;background:var(--accent-soft);color:var(--accent);font-size:12.5px;display:flex;gap:6px;align-items:flex-start}#queue .ql b{flex:1;font-weight:600}
 #queue .sec{padding:10px 12px 4px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .qi{display:flex;align-items:center;gap:8px;padding:5px 12px;cursor:pointer;border-left:3px solid transparent;white-space:nowrap}
 .qi:hover{background:var(--bg)}.qi.cur{background:var(--accent-soft);border-left-color:var(--accent)}
@@ -142,15 +141,15 @@ tr.rrow{cursor:pointer}tr.rrow:hover td{background:var(--bg)}td.nm{font-weight:6
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.3);display:none;align-items:center;justify-content:center;z-index:8}.modal.show{display:flex}
 .mbox{background:var(--panel);border-radius:14px;padding:20px 22px;width:min(560px,92vw);box-shadow:0 20px 60px rgba(0,0,0,.25)}
 .kgrid{display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
-@media (max-width:1100px){#review{grid-template-columns:0 1fr 340px}#queue{display:none}.meter .mute,#who,#qlabel,.pname,#pnav>.mute{display:none}.tabs kbd{display:none}}
-@media (max-width:760px){body.app{overflow:auto}#review{display:block}#paper{height:70vh}.steps{grid-template-columns:1fr}.field{grid-template-columns:1fr}#qlabel,.meter{display:none}}
+@media (max-width:1440px){.meter .mute,.meter .bar{display:none}#who{width:90px}}
+@media (max-width:1100px){#review{grid-template-columns:0 1fr 340px}#queue{display:none}#who,.pname,#pnav>.mute{display:none}.tabs kbd{display:none}}
+@media (max-width:760px){body.app{overflow:auto}#review{display:block}#paper{height:70vh}.steps{grid-template-columns:1fr}.field{grid-template-columns:1fr}.meter{display:none}}
 </style></head><body>
 
 <div id="top">
  <a class="brand" href="#/">Shortlist <span>Desk</span></a>
  <span id="pnav" class="row hide"><span class="mute">/</span><span class="pname" id="pname"></span>
   <span class="tabs"><a id="t-review">Review <kbd>R</kbd></a><a id="t-find">Find <kbd>F</kbd></a><a id="t-setup">Setup</a></span></span>
- <div id="qlabel"></div>
  <div class="grow"></div>
  <span id="drybadge" class="badge hide"></span>
  <div class="meter" id="meter"></div>
@@ -179,15 +178,16 @@ let P=null;  // current project board
 let slug="",Q=null,cur=0,undo=[],busy=false,lastSpec=null,lastRes=[],pollT=null;
 
 /* ---------------- router ---------------- */
+let routeSeq=0;
 async function route(){
- clearInterval(pollT);document.body.classList.remove("app");
- const h=location.hash||"#/";ST=await api("/api/state");
+ const my=++routeSeq;clearInterval(pollT);document.body.classList.remove("app");
+ const h=location.hash||"#/";const st=await api("/api/state");if(my!==routeSeq)return;ST=st;
  $("#who").value=LS.get("sd_who","");
  const m=h.match(/^#\/p\/([a-z0-9-]+)\/(review|find|setup)/);
- $("#pnav").classList.toggle("hide",!m);$("#qlabel").innerHTML="";$("#meter").innerHTML="";$("#drybadge").classList.add("hide");
+ $("#pnav").classList.toggle("hide",!m);$("#toast").classList.remove("show");$("#meter").innerHTML="";$("#drybadge").classList.add("hide");
  if(m){slug=m[1];const v=m[2];["review","find","setup"].forEach(x=>{$("#t-"+x).classList.toggle("on",x===v);$("#t-"+x).href=`#/p/${slug}/${x}`});
   if(v==="setup")return viewSetup();
-  P=await api(`/api/p/${slug}/board`);$("#pname").textContent=P.name;
+  const board=await api(`/api/p/${slug}/board`);if(my!==routeSeq)return;P=board;$("#pname").textContent=P.name;
   if(P.dry){$("#drybadge").textContent=P.demo?"DEMO · Ashby not touched":"DRY RUN · Ashby not touched";$("#drybadge").classList.remove("hide")}
   if(!P.candidates.length){location.hash=`#/p/${slug}/setup`;return}
   loadQueue();return v==="review"?viewReview():viewFind()}
@@ -265,7 +265,7 @@ async function viewNew(){
 
 /* ---------------- project setup ---------------- */
 async function viewSetup(){
- let c=await api(`/api/p/${slug}/config`);$("#pname").textContent=c.name;
+ const my=routeSeq;let c=await api(`/api/p/${slug}/config`);if(my!==routeSeq)return;$("#pname").textContent=c.name;
  const stageOpts=()=>`<option value="">(not set: advancing stays local)</option>`+(c.stages||[]).map(s=>`<option value="${s.id}" ${c.advance_stage?.id===s.id?"selected":""}>${esc(s.title)}</option>`).join("");
  $("#main").innerHTML=`<div class="page"><h1>${esc(c.name)}</h1><p class="lead">${esc(c.jobs.map(j=>j.title).join(" · "))}</p>
  <div class="card"><h2>1 · Your criteria</h2><p class="mute" style="margin-top:-4px">Write what you'd tell a sharp recruiter: who you don't want to miss, what's a strong plus, what doesn't matter.</p>
@@ -323,8 +323,8 @@ function nextUndecided(f){const D=P.decisions;for(let i=f+1;i<Q.ids.length;i++)i
 function setQueue(label,ids,hits,at){Q={label,ids,hits};cur=at!=null?ids.indexOf(at):nextUndecided(-1);saveQ();location.hash=`#/p/${slug}/review`}
 function renderTop(){const n=Q.ids.length,D=P.decisions,d=Q.ids.filter(i=>D[i]),cnt=k=>d.filter(i=>D[i].decision===k).length,w=k=>n?(cnt(k)/n*100).toFixed(2)+"%":"0";
  $("#meter").innerHTML=`<span><b>${d.length}</b> / ${n} decided</span><span class="bar"><i style="width:${w("advance")};background:var(--yes)"></i><i style="width:${w("maybe")};background:var(--maybe)"></i><i style="width:${w("reject")};background:var(--no)"></i></span><span class="mute">${cnt("advance")} ✓ · ${cnt("maybe")} ? · ${cnt("reject")} ✕</span>`;
- const all=!Q.hits;$("#qlabel").innerHTML=`<span class="mute">Queue</span><b title="${esc(Q.label)}">${esc(Q.label)}</b>${all?"":`<button class="x" id="qreset" title="Back to all">✕</button>`}`;
- if(!all)$("#qreset").onclick=()=>{Q={label:"All candidates · review order",ids:P.candidates.map(c=>c.id),hits:null};cur=nextUndecided(-1);saveQ();viewReview()}}
+ }
+function resetQueue(){Q={label:"All candidates · review order",ids:P.candidates.map(c=>c.id),hits:null};cur=nextUndecided(-1);saveQ();viewReview()}
 
 /* ---------------- review ---------------- */
 let showQ=LS.get("sd_showq",true);
@@ -342,11 +342,11 @@ function viewReview(){document.body.classList.add("app");
  $("#c-cancel").onclick=()=>closeComposer();$("#c-ok").onclick=confirmReject;
  $("#note").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.metaKey||e.ctrlKey)){e.preventDefault();confirmReject()}if(e.key==="Escape"){e.preventDefault();e.stopPropagation();closeComposer()}});
  renderQueue();renderCand()}
-function renderQueue(){if(!showQ)return;let h=`<div class="qh"><b>${Q.ids.length}</b><span class="mute">in queue</span><span class="grow"></span><button class="x" id="qhide" title="Hide (Q)">⟨</button></div>`,last="";
+function renderQueue(){if(!showQ)return;let h=`<div class="qh"><b>${Q.ids.length}</b><span class="mute">in queue</span><span class="grow"></span><button class="x" id="qhide" title="Hide (Q)">⟨</button></div>${Q.hits?`<div class="ql"><b>${esc(Q.label)}</b><button class="x" id="qreset" title="Back to all candidates">✕</button></div>`:""}`,last="";
  Q.ids.forEach((id,i)=>{const c=byId(id),d=P.decisions[id];
   if(!Q.hits&&c.tier!==last){last=c.tier;h+=`<div class="sec">${last==="?"?"Not scored":"Tier "+last} · ${P.candidates.filter(x=>x.tier===last).length}</div>`}
   h+=`<div class="qi ${i===cur?"cur":""} ${d?"dec":""}" data-i="${i}"><span class="r">#${c.rank}</span><span class="tb t${c.tier}">${c.tier}</span><span class="n">${esc(c.name)}</span><span class="mark ${d?"m-"+d.decision:""}">${d?DM[d.decision]:""}</span></div>`});
- $("#queue").innerHTML=h;$("#qhide").onclick=toggleQ;
+ $("#queue").innerHTML=h;$("#qhide").onclick=toggleQ;$("#qreset")&&($("#qreset").onclick=resetQueue);
  $("#queue").querySelectorAll(".qi").forEach(e=>e.onclick=()=>{cur=+e.dataset.i;saveQ();renderQueue();renderCand()});
  $("#queue").querySelector(".qi.cur")?.scrollIntoView({block:"nearest"})}
 function toggleQ(){showQ=!showQ;LS.set("sd_showq",showQ);viewReview()}

@@ -1,0 +1,64 @@
+{
+ "rubric": "f3e149972d",
+ "current_role": "Manager, Strategy \u2013 CEO's Office \u00b7 Meridian Bank",
+ "years_experience": 3.0,
+ "education": "MBA (PGP), Indian Institute of Management, Lucknow; B.Com (Hons), Shri Ram College of Commerce, Delhi",
+ "location": "Mumbai, India",
+ "signals": {
+  "consulting_experience_financial_services": {
+   "value": false,
+   "evidence": ""
+  },
+  "strategy_ceo_office_large_financial": {
+   "value": true,
+   "evidence": ""
+  },
+  "hands_on_bfsi_experience": {
+   "value": true,
+   "evidence": ""
+  },
+  "tech_forward_ai_startup": {
+   "value": false,
+   "evidence": ""
+  },
+  "top_consulting_firm": {
+   "value": false,
+   "evidence": ""
+  },
+  "tier_1_undergrad_or_top_mba": {
+   "value": true,
+   "evidence": ""
+  },
+  "standout_academics_or_ai_projects": {
+   "value": false,
+   "evidence": ""
+  },
+  "customer_facing_cxo_projects": {
+   "value": true,
+   "evidence": ""
+  },
+  "structured_problem_solving": {
+   "value": false,
+   "evidence": ""
+  },
+  "basic_python_sql": {
+   "value": false,
+   "evidence": ""
+  },
+  "generative_ai_interest": {
+   "value": true,
+   "evidence": ""
+  },
+  "hindi_or_indian_language": {
+   "value": true,
+   "evidence": ""
+  },
+  "2_to_6_years_experience": {
+   "value": true,
+   "evidence": ""
+  }
+ },
+ "highlights": "Leads strategy from the CEO's office at a top-5 private bank, including GenAI steering committee work and a co-lending partnership scaling to \u20b91,800 Cr. Holds an MBA from IIM Lucknow and a B.Com (Hons) from SRCC, with proficiency in Hindi and Tamil.",
+ "concerns": "",
+ "injection": ""
+}

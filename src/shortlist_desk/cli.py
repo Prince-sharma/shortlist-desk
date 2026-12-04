@@ -33,7 +33,10 @@ def main():
     if a.demo:
         path = f"#/p/{demo.seed(ws)}/review"
     httpd = serve(ws, a.port, a.dry_run)
-    url = f"http://127.0.0.1:{a.port}/{path}"
+    port = httpd.server_address[1]
+    if port != a.port:
+        print(f"Port {a.port} is busy, using {port} instead.")
+    url = f"http://127.0.0.1:{port}/{path}"
     print(f"Shortlist Desk {__version__}{'  (dry run: Ashby is never written)' if a.dry_run else ''}\n"
           f"  workspace: {ws.root}\n  open:      {url}\n  stop:      Ctrl+C")
     if not a.no_browser:

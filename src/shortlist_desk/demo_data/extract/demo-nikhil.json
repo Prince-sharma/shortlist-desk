@@ -1,0 +1,64 @@
+{
+ "rubric": "f3e149972d",
+ "current_role": "Data Scientist \u00b7 Credit Risk @ Large NBFC",
+ "years_experience": 3.0,
+ "education": "M.Tech, B.Tech, Industrial Engineering, Indian Institute of Technology Kharagpur",
+ "location": "Bengaluru, India",
+ "signals": {
+  "consulting_experience_financial_services": {
+   "value": false,
+   "evidence": ""
+  },
+  "strategy_ceo_office_large_financial": {
+   "value": false,
+   "evidence": ""
+  },
+  "hands_on_bfsi_experience": {
+   "value": true,
+   "evidence": "Data Scientist \u00b7 Large NBFC (consumer durables & personal loans) building credit-risk and collections models"
+  },
+  "tech_forward_ai_startup": {
+   "value": false,
+   "evidence": ""
+  },
+  "top_consulting_firm": {
+   "value": false,
+   "evidence": ""
+  },
+  "tier_1_undergrad_or_top_mba": {
+   "value": true,
+   "evidence": "B.Tech + M.Tech, Industrial Engineering, Indian Institute of Technology Kharagpur"
+  },
+  "standout_academics_or_ai_projects": {
+   "value": true,
+   "evidence": "Inter-IIT data analytics gold 2017 \u2013 2022"
+  },
+  "customer_facing_cxo_projects": {
+   "value": false,
+   "evidence": ""
+  },
+  "structured_problem_solving": {
+   "value": false,
+   "evidence": ""
+  },
+  "basic_python_sql": {
+   "value": true,
+   "evidence": "Python, SQL listed in Skills & Languages"
+  },
+  "generative_ai_interest": {
+   "value": true,
+   "evidence": "Prototyped an LLM call-summary tool for collections agents"
+  },
+  "hindi_or_indian_language": {
+   "value": true,
+   "evidence": "Hindi listed in Skills & Languages"
+  },
+  "2_to_6_years_experience": {
+   "value": true,
+   "evidence": "2022 \u2013 Present, approximately 3 years"
+  }
+ },
+ "highlights": "Built gradient-boosted credit-risk and collections models across 8M accounts at a large NBFC, and prototyped an LLM call-summary tool for collections agents; holds a dual B.Tech/M.Tech from IIT Kharagpur with an Inter-IIT data analytics gold medal.",
+ "concerns": "",
+ "injection": ""
+}

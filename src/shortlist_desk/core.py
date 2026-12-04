@@ -140,7 +140,7 @@ def _write_json(p: pathlib.Path, obj):
 RUBRIC_PROMPT = """You design a resume-screening rubric for a recruiter. From the hiring manager's criteria (most important)
 and the job description, produce 8-16 concrete, checkable signals that can be judged from a resume alone.
 
-Return ONLY JSON: {"signals": [{"key": "snake_case", "label": "Short label (2-4 words)",
+Return ONLY JSON: {"signals": [{"key": "snake_case", "label": "Short label, 2-4 words, max 30 characters",
  "description": "What counts, with examples of employers/schools/achievements that qualify. One or two sentences.",
  "weight": 1|2|3, "required": false}]}
 
@@ -260,7 +260,10 @@ class Project:
             if not k or k in seen:
                 continue
             seen.add(k)
-            sig.append({"key": k, "label": str(s.get("label") or k)[:40], "description": str(s.get("description") or "")[:400],
+            lab = str(s.get("label") or k).strip()
+            if len(lab) > 34:
+                lab = lab[:34].rsplit(" ", 1)[0].rstrip(",;:/(") + "…"
+            sig.append({"key": k, "label": lab, "description": str(s.get("description") or "")[:400],
                         "weight": max(0, min(3, int(s.get("weight") or 1))), "required": bool(s.get("required"))})
         return sig
 
@@ -442,6 +445,9 @@ class Project:
     # ---- natural-language filter
     def interpret(self, q: str) -> dict:
         cfg = self.cfg
+        llm = self.ws.settings()["llm"]
+        if not self.ws.secrets().get("llm") and "localhost" not in llm["base_url"] and "127.0.0.1" not in llm["base_url"]:
+            return self._interpret_offline(q)
         signals = "\n".join(f"- {s['key']}: {s['label']}. {s['description']}" for s in cfg["rubric"])
         spec = self.ws.llm().json(FILTER_PROMPT.format(signals=signals, jobs=json.dumps([j["title"] for j in cfg["jobs"]])), q, max_tokens=900)
         keys = {s["key"] for s in cfg["rubric"]}
@@ -455,6 +461,21 @@ class Project:
             clean[k] = [str(x).strip() for x in (spec.get(k) or []) if str(x).strip()][:12]
         clean["explanation"] = str(spec.get("explanation") or "")
         return clean
+
+    def _interpret_offline(self, q: str) -> dict:
+        """Keyword fallback when no LLM is configured (demo mode): match words in the query to signal labels."""
+        words = set(re.findall(r"[a-z0-9]+", q.lower())) - {"and", "or", "with", "the", "a", "an", "of", "in", "who", "people", "candidates", "experience", "ideally"}
+        must = []
+        for s in self.cfg["rubric"]:
+            lw = set(re.findall(r"[a-z0-9]+", s["label"].lower())) - {"and", "or", "with", "the", "a", "of", "experience"}
+            if lw and len(lw & words) >= max(1, len(lw) // 2):
+                must.append(s["key"])
+        m = re.search(r"(\d+)\s*(?:-|to|–)\s*(\d+)\s*(?:years|yrs)", q.lower())
+        tiers = [t for t in ("A", "B", "C") if re.search(rf"\btier\s*{t.lower()}\b", q.lower())]
+        return {"must": must, "any": [], "exclude": [], "tiers": tiers, "jobs": [], "yoe_min": float(m.group(1)) if m else None,
+                "yoe_max": float(m.group(2)) if m else None, "keywords": [] if must or m or tiers else [w for w in words if len(w) > 3][:4],
+                "exclude_keywords": [], "location": [],
+                "explanation": "Offline keyword match (no LLM configured). Connect an LLM in Settings for full natural-language search."}
 
     def filter(self, spec: dict, board: list[dict] | None = None) -> list[dict]:
         board = board if board is not None else self.board()
@@ -527,7 +548,7 @@ class Project:
                         ax["moved"] = moved
             if decision == "reject" and note and note != ax.get("noted"):
                 if dry:
-                    log.append("(dry run) note would be added to Ashby")
+                    log.append("Comment added to Ashby notes (demo/dry run: not sent)")
                     ax["noted"] = note
                 else:
                     r = a.call("candidate.createNote", {"candidateId": cid, "note": note, "sendNotifications": False})
@@ -555,7 +576,7 @@ class Project:
             if a is None:  # dry run
                 if (ap.get("stage_order") or 0) < (target.get("order") or 99) and ap["status"] == "Active":
                     moved[ap["id"]] = ap["stage_id"]
-                    log.append(f"(dry run) {ap['job']}: {ap['stage']} → {target['title']}")
+                    log.append(f"Ashby: {ap['stage']} → {target['title']} (demo/dry run: not sent)")
                     ap.update(stage=target["title"], stage_id=target["id"], stage_order=target.get("order"))
                 continue
             if target.get("plan_id") and ap.get("plan_id") and target["plan_id"] != ap["plan_id"]:
@@ -592,7 +613,7 @@ class Project:
                 continue
             ps = stages.get(prev, {"title": "previous stage", "order": None})
             if a is None:
-                log.append(f"(dry run) {ap['job']}: back to {ps['title']}")
+                log.append(f"Ashby: back to {ps['title']} (demo/dry run: not sent)")
                 ap.update(stage=ps["title"], stage_id=prev, stage_order=ps.get("order"))
                 continue
             cur = ((a.call("application.info", {"applicationId": app_id}).get("results") or {}).get("currentInterviewStage") or {})

@@ -1,6 +1,13 @@
-# Shortlist Desk
+<h1 align="center">Shortlist Desk</h1>
 
-**Rank and review your Ashby applicants against criteria you describe in plain language.** It runs locally, works with whatever LLM you bring, and you make every decision.
+<p align="center"><b>Review 800 applicants like you'd review eight.</b><br>
+Rank and review your Ashby applicants against criteria you describe in plain language. Local-first, bring your own LLM, and you make every decision.</p>
+
+<p align="center"><a href="https://prince-sharma.github.io/shortlist-desk/">Website</a> · <a href="#quick-start">Quick start</a> · <a href="docs/ashby-setup.md">Ashby setup</a> · <a href="RESPONSIBLE_USE.md">Responsible use</a></p>
+
+<p align="center"><img src="docs/assets/demo.gif" alt="Shortlist Desk walkthrough: describe criteria, get a rubric, review ranked resumes with evidence, advance or reject into Ashby, search in plain language" width="100%"></p>
+
+<p align="center"><sub>The demo uses fictional applicants; their scoring and evidence are real model output.</sub></p>
 
 You write what you'd tell a sharp recruiter ("ex-consultants with banking clients, ideally tier-1 undergrad, 3–6 years"). Shortlist Desk then:
 
@@ -82,6 +89,14 @@ Ashby has its own [AI-Assisted Application Review](https://docs.ashbyhq.com/ai-a
 - natural-language search over the pipeline;
 - an open-source tool they can read and change.
 
+## Screenshots
+
+| Ranked review with evidence | Plain-language search |
+|---|---|
+| ![Review desk](docs/assets/evidence.jpg) | ![Find](docs/assets/find.jpg) |
+| **Reject with a comment → Ashby note** | **Resumes that try to game AI screeners get flagged** |
+| ![Reject](docs/assets/reject.jpg) | ![Injection flag](docs/assets/flag.jpg) |
+
 ## Development
 
 ```bash
@@ -93,5 +108,7 @@ uv run shortlist-desk --demo
 - **Server:** Python standard library only.
 - **UI:** one HTML file with no build step.
 - **Code map:** `src/shortlist_desk/core.py` holds the pipeline (sync → extract → score → filter → decide). `static/index.html` is the whole UI.
+- **Demo data:** `dev/build_demo.py` typesets the fictional resumes in `dev/demo_resumes.py` and scores them with a real LLM. `dev/record_gif.py` records the GIF and screenshots (needs Playwright + Chrome).
+- **Ports:** the app starts on 8770 and moves to the next free port if that one is busy.
 
 MIT licensed. Not affiliated with or endorsed by Ashby.

@@ -1,0 +1,64 @@
+{
+ "rubric": "f3e149972d",
+ "current_role": "Systems Engineer @ Infosys",
+ "years_experience": 3.0,
+ "education": "B.E., Information Technology, Pune Institute of Computer Technology",
+ "location": "Pune, India",
+ "signals": {
+  "consulting_experience_financial_services": {
+   "value": false,
+   "evidence": ""
+  },
+  "strategy_ceo_office_large_financial": {
+   "value": false,
+   "evidence": ""
+  },
+  "hands_on_bfsi_experience": {
+   "value": true,
+   "evidence": "Maintain batch jobs and SQL reports for a European bank's core banking platform"
+  },
+  "tech_forward_ai_startup": {
+   "value": false,
+   "evidence": ""
+  },
+  "top_consulting_firm": {
+   "value": false,
+   "evidence": ""
+  },
+  "tier_1_undergrad_or_top_mba": {
+   "value": false,
+   "evidence": ""
+  },
+  "standout_academics_or_ai_projects": {
+   "value": false,
+   "evidence": ""
+  },
+  "customer_facing_cxo_projects": {
+   "value": false,
+   "evidence": ""
+  },
+  "structured_problem_solving": {
+   "value": false,
+   "evidence": ""
+  },
+  "basic_python_sql": {
+   "value": false,
+   "evidence": "Skills listed include SQL, but no evidence of Python usage in the experience or skills sections"
+  },
+  "generative_ai_interest": {
+   "value": false,
+   "evidence": ""
+  },
+  "hindi_or_indian_language": {
+   "value": false,
+   "evidence": ""
+  },
+  "2_to_6_years_experience": {
+   "value": true,
+   "evidence": "Systems Engineer at Infosys from 2022 \u2013 Present (3 years as of 2025)"
+  }
+ },
+ "highlights": "Supports a European bank's core banking platform with batch jobs and SQL reports, and has automated manual reconciliation reports using shell scripts.",
+ "concerns": "",
+ "injection": ""
+}

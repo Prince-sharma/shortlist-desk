@@ -191,5 +191,11 @@ def make_handler(ws: Workspace, dry: bool):
 
 
 def serve(ws: Workspace, port: int, dry: bool):
-    httpd = ThreadingHTTPServer(("127.0.0.1", port), make_handler(ws, dry))
-    return httpd
+    """Bind to `port`; if it is taken, try the next 20 ports, then let the OS pick a free one."""
+    handler = make_handler(ws, dry)
+    for p in [*range(port, port + 21), 0]:
+        try:
+            return ThreadingHTTPServer(("127.0.0.1", p), handler)
+        except OSError:
+            continue
+    raise OSError("no free port found")

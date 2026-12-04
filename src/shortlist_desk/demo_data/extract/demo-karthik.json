@@ -1,0 +1,64 @@
+{
+ "rubric": "f3e149972d",
+ "current_role": "AI Engineer \u00b7 Lumio AI",
+ "years_experience": 3.0,
+ "education": "B.Tech, Computer Science, Indian Institute of Technology Madras",
+ "location": "Bengaluru, India",
+ "signals": {
+  "consulting_experience_financial_services": {
+   "value": false,
+   "evidence": ""
+  },
+  "strategy_ceo_office_large_financial": {
+   "value": false,
+   "evidence": ""
+  },
+  "hands_on_bfsi_experience": {
+   "value": false,
+   "evidence": ""
+  },
+  "tech_forward_ai_startup": {
+   "value": true,
+   "evidence": "AI Engineer at Lumio AI (Series A, enterprise agents); built RAG pipeline and tool-calling agents"
+  },
+  "top_consulting_firm": {
+   "value": false,
+   "evidence": ""
+  },
+  "tier_1_undergrad_or_top_mba": {
+   "value": true,
+   "evidence": "B.Tech, Computer Science, Indian Institute of Technology Madras; JEE Advanced AIR 1,204"
+  },
+  "standout_academics_or_ai_projects": {
+   "value": true,
+   "evidence": "CGPA 9.1/10; JEE Advanced AIR 1,204; maintainer of a small open-source eval library"
+  },
+  "customer_facing_cxo_projects": {
+   "value": false,
+   "evidence": ""
+  },
+  "structured_problem_solving": {
+   "value": false,
+   "evidence": ""
+  },
+  "basic_python_sql": {
+   "value": true,
+   "evidence": "Backend services in Go and Python; skills include Python"
+  },
+  "generative_ai_interest": {
+   "value": true,
+   "evidence": "Building retrieval-augmented agents for enterprise customers; shipped tool-calling agents for claims triage"
+  },
+  "hindi_or_indian_language": {
+   "value": false,
+   "evidence": ""
+  },
+  "2_to_6_years_experience": {
+   "value": true,
+   "evidence": "2021 \u2013 Present total experience spanning Software Engineer at Freshworks (2021\u20132023) and AI Engineer at Lumio AI (2023\u2013Present), approximately 3 years"
+  }
+ },
+ "highlights": "Strong academic pedigree (IIT Madras, AIR 1,204) combined with hands-on AI engineering at a Series A startup, including building RAG pipelines and tool-calling agents that reduced claims handling time by 31%.",
+ "concerns": "",
+ "injection": ""
+}

@@ -1,0 +1,64 @@
+{
+ "rubric": "f3e149972d",
+ "current_role": "Solutions Lead \u00b7 Conversational AI @ Voxa AI",
+ "years_experience": 6.0,
+ "education": "B.E., Electrical & Electronics, BITS Pilani, Goa Campus",
+ "location": "Bengaluru, India",
+ "signals": {
+  "consulting_experience_financial_services": {
+   "value": true,
+   "evidence": "Associate, Technology Consulting \u00b7 Accenture 2019 \u2013 2022; CRM implementation for a general insurer"
+  },
+  "strategy_ceo_office_large_financial": {
+   "value": false,
+   "evidence": ""
+  },
+  "hands_on_bfsi_experience": {
+   "value": true,
+   "evidence": "Pre-sales and deployment lead for voice and chat AI at banks and insurers; collections voice bot handling 1.2M calls/month for a bank"
+  },
+  "tech_forward_ai_startup": {
+   "value": true,
+   "evidence": "Solutions Lead \u00b7 Voxa AI (conversational AI startup)"
+  },
+  "top_consulting_firm": {
+   "value": false,
+   "evidence": ""
+  },
+  "tier_1_undergrad_or_top_mba": {
+   "value": true,
+   "evidence": "B.E., Electrical & Electronics, BITS Pilani, Goa Campus"
+  },
+  "standout_academics_or_ai_projects": {
+   "value": false,
+   "evidence": ""
+  },
+  "customer_facing_cxo_projects": {
+   "value": true,
+   "evidence": "ran discovery workshops with CXOs and heads of contact centres; leading client workshops with a bank's CTO implied by CXO workshops"
+  },
+  "structured_problem_solving": {
+   "value": false,
+   "evidence": ""
+  },
+  "basic_python_sql": {
+   "value": true,
+   "evidence": "Wrote Python scripts and prompt flows for proofs of concept; Skills & Languages list Python, SQL"
+  },
+  "generative_ai_interest": {
+   "value": true,
+   "evidence": "Conversational AI startup; LLM prompt design; wrote prompt flows for proofs of concept"
+  },
+  "hindi_or_indian_language": {
+   "value": true,
+   "evidence": "Hindi, Marathi, English"
+  },
+  "2_to_6_years_experience": {
+   "value": false,
+   "evidence": "6 years of full-time experience (2019\u2013Present)"
+  }
+ },
+ "highlights": "Solutions Lead at a conversational AI startup with direct pre-sales and deployment experience at banks and insurers, including running discovery workshops with CXOs and launching a Hindi/English collections voice bot handling 1.2M calls/month. Holds a B.E. from BITS Pilani and prior consulting experience at Accenture on CRM implementation for a general insurer.",
+ "concerns": "",
+ "injection": ""
+}
