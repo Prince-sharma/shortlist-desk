@@ -5,6 +5,10 @@ Rank and review your Ashby applicants against criteria you describe in plain lan
 
 <p align="center"><a href="https://prince-sharma.github.io/shortlist-desk/">Website</a> · <a href="#get-started">Get started</a> · <a href="#which-route-should-i-use">Which route?</a> · <a href="docs/ashby-setup.md">Ashby setup</a> · <a href="RESPONSIBLE_USE.md">Responsible use</a></p>
 
+<p align="center"><img src="docs/assets/demo.gif" alt="Shortlist Desk walkthrough: describe criteria, get a rubric, review ranked resumes with evidence, advance or reject into Ashby, search in plain language" width="100%"></p>
+
+<p align="center"><sub>The demo uses fictional applicants; their scoring and evidence are real model output.</sub></p>
+
 ## Get started
 
 ### With Claude: recommended, no terminal, no API keys
@@ -51,10 +55,6 @@ To try it with fictional candidates and no keys at all, add `--demo`.
 | Decisions (Y / N) | Straight into Ashby | Straight into Ashby |
 
 You can mix the two. Sign in with Ashby and use an LLM API key, or the other way round, all under **Settings**.
-
-<p align="center"><img src="docs/assets/demo.gif" alt="Shortlist Desk walkthrough: describe criteria, get a rubric, review ranked resumes with evidence, advance or reject into Ashby, search in plain language" width="100%"></p>
-
-<p align="center"><sub>The demo uses fictional applicants; their scoring and evidence are real model output.</sub></p>
 
 ## What it does
 
