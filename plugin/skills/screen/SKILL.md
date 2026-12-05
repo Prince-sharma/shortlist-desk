@@ -1,89 +1,77 @@
 ---
 name: screen
-description: Screen applicants for an Ashby job against criteria the user describes in plain language, then open a local review desk to go through them one by one. Uses the Ashby MCP to read the pipeline and Haiku subagents to screen resumes; no API keys needed. Use when the user wants to shortlist, screen, rank or triage applicants or resumes for a job in Ashby.
+description: Screen applicants for an Ashby job against criteria the user describes in plain language, then open a local review desk to go through them one by one. The desk signs in to Ashby itself (no API key) and screens with the user's Claude subscription; decisions go straight to Ashby. Use when the user wants to shortlist, screen, rank or triage applicants or resumes for a job in Ashby.
 ---
 
 # Screen an Ashby job with Shortlist Desk
 
-You will read one or more Ashby jobs' applicants through the **Ashby MCP**, screen every resume against a rubric built from the user's criteria using **Haiku subagents**, and load the results into **Shortlist Desk**, a local review app. The user then reviews candidates one by one. Their decisions are queued and applied to Ashby only through the `sync` skill, after they confirm.
+You set up **Shortlist Desk**, a local review app, and run the conversation; the user makes every decision.
 
-The user makes every hiring decision. You order and explain; you never advance, reject or archive anyone yourself.
+- **Reading Ashby.** The desk signs in to Ashby's official MCP server as the user: one browser login, no API key.
+- **Screening.** The desk screens resumes with the user's Claude subscription (Haiku). If the `claude` CLI isn't available, you screen with Haiku subagents instead.
+- **Decisions.** In the desk, the user's **Y** (advance) and **N** (reject with a comment) go straight to Ashby.
 
-Throughout, `SD` means this command (requires [uv](https://docs.astral.sh/uv/)):
+Never advance, reject or archive anyone yourself, and never paste resume contents into the chat.
 
-```bash
-uvx --from git+https://github.com/Prince-sharma/shortlist-desk shortlist-desk
-```
+`SD` means: `uvx --from git+https://github.com/Prince-sharma/shortlist-desk shortlist-desk` (needs [uv](https://docs.astral.sh/uv/)).
 
-## 0. Preflight
+## 0. Start the desk and connect Ashby
 
-1. **Ashby MCP.** You need Ashby tools named like `get_candidate`, `filter_records`, `get_record_details` and `get_interview_plan` (any server prefix). If they're missing:
-   - Claude Code with this plugin: the plugin bundles a server called `ashby`. Ask the user to run `/mcp`, pick **ashby** and sign in with their Ashby account.
-   - Claude desktop / claude.ai: ask them to add the **Ashby** connector (Settings → Connectors, or https://claude.com/connectors/ashby).
-   - Otherwise: `claude mcp add --transport http ashby https://mcp.ashbyhq.com/mcp/v1`, then `/mcp` to sign in.
-   - If sign-in says the MCP isn't enabled, an Ashby admin must turn on the MCP server beta under **Admin → Organization Setup → Opt In Features**.
-   Stop until the tools are available.
-2. **uv.** Run `command -v uvx`. If it's missing, ask the user before installing it: `curl -LsSf https://astral.sh/uv/install.sh | sh` (macOS/Linux) or `powershell -c "irm https://astral.sh/uv/install.ps1 | iex"` (Windows).
-3. **Workspace.** Run `SD workspace` to get the workspace folder (default `~/.shortlist-desk`). The working folder for this job is `<workspace>/inbox/<job-slug>/`, with subfolders `resumes/`, `candidates/` and `extract/`.
+1. **Check for uv.** Run `command -v uvx`. If it's missing, ask before installing it: `curl -LsSf https://astral.sh/uv/install.sh | sh` (macOS/Linux) or `powershell -c "irm https://astral.sh/uv/install.ps1 | iex"` (Windows).
+2. **Start the desk** in the background: `SD --no-browser`. Read the `open:` line for the URL; it picks a free port if 8770 is taken. Call its origin `BASE`, e.g. `http://127.0.0.1:8770`. Keep it running.
+3. **Connect Ashby.** Run `SD status`. If `"ashby"` is `"not connected"`:
+   - Open `BASE/#/settings` for the user (`open` on macOS, `xdg-open` on Linux, `start` on Windows).
+   - Ask them to click **Sign in with Ashby**, then **Approve** on Ashby's page. That's a one-time step.
+   - If Ashby says the MCP isn't enabled, an Ashby admin turns on the MCP server beta under **Admin → Organization Setup → Opt In Features**.
+   - Re-run `SD status` until it shows `"mcp"`. It shows `"api"` if they chose to paste an API key, which also brings the original resume files.
+4. **Check the screening model.** `"llm_ready": true` with `"llm": "claude-code"` means the desk can screen with their Claude subscription. If `llm_ready` is false (no `claude` CLI on PATH), you'll use Haiku subagents in step 4.
+
+All further calls go to the desk's local API with `curl -s` and `-H 'Content-Type: application/json'` for POSTs.
 
 ## 1. Pick the job
 
-Call `filter_records` with `objectType: "job"`, filter `{"operator":"equals","field":"status","value":"Open"}` and `resultMode: "summary"`. Show the titles and let the user choose. They may choose several jobs that share the same criteria.
+`GET BASE/api/jobs` returns the user's open jobs. Let them choose; several jobs with the same criteria can share one project. Then create the project:
 
-## 2. Get the criteria and the job description
+`POST BASE/api/projects` with `{"name": "<title>", "jobs": [{"id": "…", "title": "…"}]}`
 
-- Ask the user who they don't want to miss, in their own words: must-haves, strong pluses, what doesn't matter. Don't ask again if they've already said.
-- For the job description: `filter_records` with `objectType: "job_posting"` and a filter on the job id, then `get_record_details` with `entityType: "job_posting"`. Use the description text.
+This returns `slug` and the `job_description` pulled from Ashby.
 
-## 3. Draft the rubric with the user
+## 2. Criteria → rubric
 
-Turn the criteria and job description into **8–16 concrete signals that can be judged from a resume alone**:
+1. **Get the criteria.** Ask the user who they don't want to miss, in their own words: must-haves, strong pluses, what doesn't matter.
+2. **Draft the rubric.** `POST BASE/api/p/<slug>/rubric` with `{"criteria": "<their words>"}`. It returns `{"rubric": [...]}`, and each signal has a `label`, `description`, `weight` (0–3) and `required`.
+3. **Edit it together.** Show it as a compact table and change it with them. Keep their criteria as the highest weights. Never use protected characteristics or proxies for them.
+4. **Save it.** `POST BASE/api/p/<slug>/config` with `{"rubric": [...], "criteria": "<their words>"}`.
 
-- Every criterion the user stated becomes at least one signal, phrased their way, weight 2–3, listed first. Add JD signals they didn't mention at weight 1–2.
-- Each signal has a `key` (snake_case), a `label` (2–4 words, ≤30 characters), a `description` (what counts, with example employers, schools or achievements), a `weight` (3 = core, 2 = strong plus, 1 = nice to have) and `required` (true only if the user says it's mandatory).
-- **Never** create signals about age, gender, ethnicity, religion, nationality, marital status, disability, photos, names or proxies for them.
+## 3. Sync
 
-Show the rubric as a table and let the user edit it before you continue.
+1. **Ask what to include:** every active applicant (the default) or a specific status.
+2. **Start the sync.** If the desk can screen (`llm_ready` true), `POST BASE/api/p/<slug>/sync` with `{}`. It fetches applicants, stages, resume text and scores everyone.
+3. **Report progress.** Poll `GET BASE/api/p/<slug>/progress` every ~10 seconds until `phase` is `done` or `error`, and report counts and problems. A first sync takes a few minutes for a few hundred applicants.
 
-## 4. Choose where "Advance" moves people
+## 4. If the desk can't screen: Haiku subagents
 
-Call `get_interview_plan` with the job id. Keep every stage's `id`, `title` and order. Suggest the stage right after the one most applicants sit in (usually after Application Review), and confirm it with the user.
+Do this only when `llm_ready` is false.
 
-## 5. List the applicants
+1. **Sync without scoring.** Save the rubric as `[]` first, run the sync (it then only fetches), and then save the real rubric again.
+2. **Find the files.** `SD workspace` gives the workspace folder `W`. Resume text sits at `W/files/<candidate id>.txt`, exactly as Ashby returned it, and the rubric is in `W/projects/<slug>/project.json`.
+3. **Get the candidate ids:** `GET BASE/api/p/<slug>/board` (field `candidates[].id`).
+4. **Screen in parallel.** Split the ids into batches of about 15 and run about 5 subagents at a time.
+   - With this plugin, use the **`shortlist-desk:resume-screener`** agent.
+   - Otherwise, use a general subagent on **model `haiku`** with the instructions from https://raw.githubusercontent.com/Prince-sharma/shortlist-desk/main/plugin/agents/resume-screener.md.
+   - Give each one the project.json path, the files folder, an output folder such as `W/inbox/<slug>/`, and its ids.
+5. **Load the results.** Run `SD ingest <slug> W/inbox/<slug>/`. Re-run any ids it reports as unscored.
 
-Call `filter_records` with `objectType: "application"`, filter `{"operator":"and","filters":[{"operator":"equals","field":"job_id","value":"<job id>"},{"operator":"equals","field":"status","value":"Active"}]}` and `resultMode: "summary"`. Follow `nextCursor` until `hasMore` is false. Ask first whether the user wants every active applicant or only one stage, such as Application Review; if one stage, add a filter on it.
+## 5. Where "Advance" moves people
 
-Write one line per application to `applications.jsonl`. Append each page with a shell heredoc so you don't rewrite the file:
+1. `GET BASE/api/p/<slug>/config` lists `stages` (id, title, order).
+2. Suggest the stage after the one most applicants sit in, and confirm it with the user.
+3. Save it: `POST BASE/api/p/<slug>/config` with `{"advance_stage": <that stage object>}`.
 
-```json
-{"application_id": "...", "candidate_id": "...", "candidate_name": "...", "job_id": "...", "job_title": "...", "stage_id": "...", "stage_title": "..."}
-```
+## 6. Hand over
 
-Then write `project.json`:
+Open `BASE/#/p/<slug>/review` for the user and explain in one or two lines:
 
-```json
-{"name": "<job title>", "jobs": [{"id": "...", "title": "..."}], "criteria": "<the user's words>",
- "job_description": "<text>", "rubric": [ ...signals... ], "recall": "high",
- "stages": [{"id": "...", "title": "...", "order": 3}], "advance_stage": {"id": "..."}}
-```
-
-## 6. Screen every resume with Haiku subagents
-
-Split the unique candidate ids into batches of about 15 and screen them in parallel, about 5 subagents at a time:
-
-- With this plugin installed, use the **`shortlist-desk:resume-screener`** agent.
-- Otherwise, spawn a general subagent with **model `haiku`** and give it the instructions from https://raw.githubusercontent.com/Prince-sharma/shortlist-desk/main/plugin/agents/resume-screener.md.
-
-Each prompt contains the absolute working-folder path and the batch's candidate ids, nothing else.
-
-When all batches finish, compare `ls extract | wc -l` with the number of candidates and re-run any missing ids once. Report how many have no resume on file.
-
-## 7. Load the desk and hand over
-
-1. Run `SD import <working folder>`. It validates everything, checks claimed prompt injections against the resume text, and prints the project slug and counts.
-2. Start the desk in the background with `SD --no-browser`. It prints the URL and picks a free port if 8770 is busy. Open the URL for the user with `open <url>` on macOS, `xdg-open` on Linux, or `start` on Windows, or give it to them.
-3. Tell them how to review:
-   - The queue is ranked by the rubric. Press **Y** to advance, **N** to reject with a comment, **M** for maybe, **U** to undo and **F** for plain-language search.
-   - Advances and comments are **queued**, not sent. When they're done, they say "sync my decisions", which runs the `sync` skill.
-
-Never paste resume contents into the chat. Refer to candidates by name and rank.
+- The queue is ranked by their rubric, with the evidence beside each resume.
+- **Y** advances the candidate in Ashby straight away. **N** adds their comment to the candidate's Ashby notes; nobody is archived. **M** is maybe, **U** undoes, and **F** finds people in plain language.
+- **About the resume view:** with Ashby sign-in, the desk shows the resume text exactly as Ashby extracted it, because Ashby's MCP doesn't share original files. "See the original in Ashby" opens the file. An Ashby API key in Settings shows the original PDF inside the desk.

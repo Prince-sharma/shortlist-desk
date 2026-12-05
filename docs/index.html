@@ -106,7 +106,7 @@ footer{padding:36px 0 60px;color:var(--mute);font-size:14px}footer .wrap{display
  <p class="sub">Describe who you want in plain language. Shortlist Desk reads every resume in your Ashby pipeline against it, ranks the applicants with the evidence quoted, and lets you advance or reject each one with a single key, straight into Ashby.</p>
  <div class="cmd"><code id="c1">uvx --from git+https://github.com/Prince-sharma/shortlist-desk shortlist-desk --demo</code><button class="copy" data-c="c1">Copy</button></div>
  <div class="cta"><a class="btn primary" href="#start">Get started</a><a class="btn" href="https://github.com/Prince-sharma/shortlist-desk">View on GitHub</a></div>
- <div class="trust"><span>Runs on your laptop</span><span>Works with Claude, no API keys</span><span>Try it with no keys</span><span>A person makes every decision</span></div>
+ <div class="trust"><span>Runs on your laptop</span><span>Sign in with Ashby, no API keys</span><span>Try it with no keys</span><span>A person makes every decision</span></div>
  <div class="frame"><div class="bar"><i></i><i></i><i></i><span>127.0.0.1:8770</span></div><img src="assets/demo.gif" alt="Animated walkthrough: describe criteria, rubric, ranked review desk with evidence, advance and reject into Ashby, natural-language search" width="1200" height="814"></div>
 </div></header>
 
@@ -138,18 +138,18 @@ footer{padding:36px 0 60px;color:var(--mute);font-size:14px}footer .wrap{display
 
 <section id="claude" style="padding-top:20px"><div class="wrap">
  <div class="center"><div class="kicker">Works with Claude</div><h2>Or just ask Claude. No terminal, no API keys.</h2>
- <p class="lede">In Claude Code (the CLI or the desktop app's Code tab), paste this prompt. Claude reads your pipeline through Ashby's official connector, screens every resume with Haiku on your Claude plan, and opens the review desk.</p></div>
+ <p class="lede">In Claude Code (the CLI or the desktop app's Code tab), paste this prompt. Claude starts the desk, you sign in with Ashby once, Claude screens every resume on your Claude plan, and your Y and N decisions go straight into Ashby.</p></div>
  <div class="split">
-  <div class="prompt"><p id="c3">Help me screen applicants for one of my Ashby jobs with Shortlist Desk (github.com/Prince-sharma/shortlist-desk). Do all the technical steps yourself; I don't want to use a terminal. Fetch https://raw.githubusercontent.com/Prince-sharma/shortlist-desk/main/plugin/skills/screen/SKILL.md and follow it step by step: make sure the Ashby connector is set up (tell me exactly when I need to sign in), ask me which job and who I'm looking for in plain language, draft the rubric with me, screen every resume with Haiku subagents, and open the review desk for me.</p>
+  <div class="prompt"><p id="c3">Help me screen applicants for one of my Ashby jobs with Shortlist Desk (github.com/Prince-sharma/shortlist-desk). Do all the technical steps yourself; I don't want to use a terminal or create API keys. Fetch https://raw.githubusercontent.com/Prince-sharma/shortlist-desk/main/plugin/skills/screen/SKILL.md and follow it step by step: start the desk, tell me exactly when to click "Sign in with Ashby", ask me which job and who I'm looking for in plain language, draft the rubric with me, screen every resume with Claude, and open the review desk for me.</p>
    <button class="copy" data-c="c3">Copy prompt</button></div>
   <div class="mini">
-   <div class="node"><span class="num">1</span><div><b>Ashby, through its official connector</b><p>Sign in with your Ashby account (OAuth). No API key; Claude only reads until you say otherwise.</p></div></div>
-   <div class="node"><span class="num">2</span><div><b>Haiku screens every resume</b><p>Small, fast subagents check each resume against your rubric and quote the evidence, on your Claude plan.</p></div></div>
-   <div class="node you"><span class="num">3</span><div><b>You review; Claude syncs when you say so</b><p>Y and N decisions are queued. Say "sync my decisions", check the list, and Claude applies the stage moves and notes in Ashby.</p></div></div>
+   <div class="node"><span class="num">1</span><div><b>Sign in with Ashby, once</b><p>The desk connects to Ashby's official MCP server as you. There's no API key, and it sees what your account can see.</p></div></div>
+   <div class="node"><span class="num">2</span><div><b>Claude screens every resume</b><p>Haiku checks each resume against your rubric and quotes the evidence, on your Claude plan, with no LLM key.</p></div></div>
+   <div class="node you"><span class="num">3</span><div><b>You review; Ashby updates as you go</b><p>Y moves the candidate to your next stage and N adds your comment to their notes, straight in Ashby. Nobody is archived.</p></div></div>
   </div>
  </div>
  <div class="split" style="margin-top:16px">
-  <div class="term"><span class="c"># keep it: install the Claude Code plugin</span><br><span class="p">&gt;</span> /plugin marketplace add Prince-sharma/shortlist-desk<br><span class="p">&gt;</span> /plugin install shortlist-desk@shortlist-desk<br><br><span class="c"># then, any time</span><br><span class="p">&gt;</span> /shortlist-desk:screen &nbsp;<span class="c"># pick a job, describe who you want</span><br><span class="p">&gt;</span> /shortlist-desk:sync &nbsp;&nbsp;&nbsp;<span class="c"># apply your decisions to Ashby</span></div>
+  <div class="term"><span class="c"># keep it: install the Claude Code plugin</span><br><span class="p">&gt;</span> /plugin marketplace add Prince-sharma/shortlist-desk<br><span class="p">&gt;</span> /plugin install shortlist-desk@shortlist-desk<br><br><span class="c"># then, any time</span><br><span class="p">&gt;</span> /shortlist-desk:screen &nbsp;<span class="c"># pick a job, describe who you want</span><br><span class="p">&gt;</span> /shortlist-desk:review &nbsp;<span class="c"># reopen the desk any time</span></div>
   <div class="card"><h4>Small Claude models do this well</h4><p style="margin:0;color:var(--ink2);font-size:15px">Screening is structured extraction with quotes, which is Haiku's sweet spot. On the 15 demo resumes, Haiku 5.5 through your own Claude login:</p>
    <div class="stat"><div><b>2.7 s</b>per resume</div><div><b>91%</b>signal agreement with a 105B model</div><div><b>Same</b>top 3 and injection flag</div></div>
    <p style="margin:14px 0 0;font-size:14px;color:var(--ink2)">Using the app instead? Pick <b>Claude (your subscription)</b> under Settings → LLM, and the app calls <code>claude -p --model haiku</code> for you.</p></div>
@@ -178,7 +178,7 @@ footer{padding:36px 0 60px;color:var(--mute);font-size:14px}footer .wrap{display
    <span class="c"># 2. try it with fictional candidates, no keys needed</span><br><span class="p">$</span> uvx --from git+https://github.com/Prince-sharma/shortlist-desk shortlist-desk --demo<br><br>
    <span class="c"># 3. use it on your Ashby pipeline</span><br><span class="p">$</span> uvx --from git+https://github.com/Prince-sharma/shortlist-desk shortlist-desk<br><br>
    <span class="c"># practise on real data without writing to Ashby</span><br><span class="p">$</span> … shortlist-desk --dry-run</div>
-  <div class="card"><h4>The Ashby API key</h4><p style="margin:0 0 12px;color:var(--ink2);font-size:15px">An Ashby admin creates it under Admin → Integrations → API Keys. The app tests it and names any missing permission.</p>
+  <div class="card"><h4>Connecting Ashby</h4><p style="margin:0 0 12px;color:var(--ink2);font-size:15px"><b>Sign in with Ashby</b> in the desk: one browser login, no key, through Ashby's official MCP. Prefer an API key? It also brings each candidate's original PDF into the desk. An admin creates it under Admin → Integrations → API Keys:</p>
    <table><tr><td>Jobs: Read</td><td>Your jobs and their job descriptions</td></tr><tr><td>Candidates: Read</td><td>Applications, profiles, resume files</td></tr>
    <tr><td>Candidates: Write</td><td>Advance stages and add notes (optional)</td></tr><tr><td>Interviews: Read</td><td>List every interview stage (recommended)</td></tr></table>
    <p style="margin:12px 0 0;font-size:14px"><a href="https://github.com/Prince-sharma/shortlist-desk/blob/main/docs/ashby-setup.md">Full setup guide →</a></p></div>
@@ -188,7 +188,7 @@ footer{padding:36px 0 60px;color:var(--mute);font-size:14px}footer .wrap{display
 <section id="privacy" style="padding-top:40px"><div class="wrap">
  <div class="center"><div class="kicker">Where your data goes</div><h2>Your candidates' data stays yours</h2></div>
  <div class="flow">
-  <div class="node"><b>Ashby</b><p>Read with your key. Written to only when you press Y or N.</p></div>
+  <div class="node"><b>Ashby</b><p>Read as you (sign-in) or with your key. Written to only when you press Y or N.</p></div>
   <div class="node you"><b>Your laptop</b><p>Resumes, signals, decisions and keys, in <code>~/.shortlist-desk</code>. The server listens on 127.0.0.1 only.</p></div>
   <div class="node"><b>Your LLM</b><p>Resume text goes only to the model you choose: Claude on your plan, any API, or a local model for zero egress.</p></div>
   <div class="node"><b>Anywhere else</b><p>Nothing. No telemetry, no analytics, no hosted backend.</p></div>
@@ -198,6 +198,7 @@ footer{padding:36px 0 60px;color:var(--mute);font-size:14px}footer .wrap{display
 <section id="faq" style="padding-top:40px"><div class="wrap" style="max-width:820px">
  <div class="center"><div class="kicker">FAQ</div><h2>Questions</h2></div>
  <details><summary>How is this different from Ashby's built-in AI review?</summary><p>Ashby's AI-Assisted Application Review checks resumes against criteria inside Ashby, on supported plans and billed per credit. If it covers you, use it. Shortlist Desk is for teams that want their own model and keys, weighted ranking and tiers, a keyboard-first review desk, natural-language search across the pipeline, and an open-source tool they can read and change.</p></details>
+ <details><summary>Why does a resume look different from the PDF in Ashby?</summary><p>With Sign in with Ashby, the desk uses Ashby's official MCP, which shares each resume as Ashby's own text extraction, not the original file. The desk shows that text exactly as Ashby stores it, formatted as a document, with a link to the original in Ashby; no model re-types it. To see the original PDFs inside the desk, add an Ashby API key in Settings.</p></details>
  <details><summary>What does it cost?</summary><p>The software is free (MIT). You pay your LLM provider for the tokens: one call per resume, plus one call per search. A small model like GPT-4.1-mini or Claude Haiku keeps a pipeline of a few hundred applicants in the cents-to-a-few-dollars range. A local model through Ollama costs nothing.</p></details>
  <details><summary>Does it reject or email candidates automatically?</summary><p>No. It never archives anyone, never sends email and never changes jobs. Advance moves an application only when you press Y. Reject adds your comment as a note and leaves the stage alone.</p></details>
  <details><summary>Is AI-assisted screening legal where I hire?</summary><p>Rules vary. New York City's Local Law 144 requires a bias audit and candidate notice for automated employment decision tools, and the EU AI Act treats AI used in recruitment as high-risk. Read <a href="https://github.com/Prince-sharma/shortlist-desk/blob/main/RESPONSIBLE_USE.md">RESPONSIBLE_USE.md</a> and check with counsel before using it on real applicants.</p></details>

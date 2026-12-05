@@ -62,6 +62,9 @@ def make_handler(ws: Workspace, dry: bool):
         def fail(self, e):
             if isinstance(e, KeyError):
                 return self.send(404, {"error": f"not found: {e}"})
+            from .ashby_mcp import MCPError
+            if isinstance(e, MCPError):
+                return self.send(502, {"error": str(e)})
             if not isinstance(e, (AshbyError, LLMError)):
                 traceback.print_exc()
             self.send(500 if not isinstance(e, (AshbyError, LLMError)) else 502, {"error": str(e)})
@@ -74,12 +77,45 @@ def make_handler(ws: Workspace, dry: bool):
             if method == "GET" and path in ("/", "/index.html"):
                 return self.send(200, (static / "index.html").read_bytes(), "text/html; charset=utf-8")
 
+            # ---- Sign in with Ashby (OAuth to Ashby's MCP server, loopback redirect to this app)
+            if method == "GET" and path == "/oauth/start":
+                port = self.server.server_address[1]
+                try:
+                    url = ws.mcp.login_url(f"http://127.0.0.1:{port}/oauth/callback")
+                except Exception as e:
+                    return self.send(502, f"<p>Could not start Ashby sign-in: {e}</p>".encode(), "text/html; charset=utf-8")
+                self.send_response(302)
+                self.send_header("Location", url)
+                self.end_headers()
+                return
+            if method == "GET" and path == "/oauth/callback":
+                q = {k: v[0] for k, v in qs.items()}
+                if q.get("error"):
+                    msg = f"Ashby sign-in was not completed: {q.get('error_description') or q['error']}"
+                else:
+                    try:
+                        ws.mcp.finish_login(q.get("code", ""), q.get("state", ""))
+                        msg = ""
+                    except Exception as e:
+                        msg = str(e)
+                html = (f"<!doctype html><meta charset=utf-8><title>Shortlist Desk</title><body style='font:16px -apple-system,sans-serif;padding:60px;text-align:center;background:#f4f3ef'>"
+                        + (f"<h2>Couldn't sign in</h2><p>{msg}</p><p><a href='/#/settings'>Back to Settings</a></p>" if msg else
+                           "<h2>Signed in to Ashby ✓</h2><p>Taking you back…</p><script>setTimeout(()=>location.href='/#/settings',900)</script>"))
+                return self.send(200, html.encode(), "text/html; charset=utf-8")
+
             # ---- global
             if path == "/api/state":
                 s, sec = ws.settings(), ws.secrets()
                 return self.send(200, {"dry": dry, "workspace": str(ws.root), "projects": ws.projects(), "presets": PRESETS,
-                                       "llm": s["llm"], "concurrency": s["concurrency"],
-                                       "has": {"ashby": bool(sec.get("ashby")), "llm": ws.llm_ready()}})
+                                       "llm": s["llm"], "concurrency": s["concurrency"], "connection": ws.connection(),
+                                       "has": {"ashby": bool(ws.connection()), "ashby_key": bool(sec.get("ashby")),
+                                               "ashby_signin": ws.mcp.signed_in(), "llm": ws.llm_ready()}})
+            if path == "/api/ashby/signout" and method == "POST":
+                ws.mcp.logout()
+                return self.send(200, {"ok": True})
+            if path == "/api/ashby/remove-key" and method == "POST":
+                ws.save_secret("ashby", None)
+                return self.send(200, {"ok": True})
             if path == "/api/settings" and method == "POST":
                 b = self.body()
                 res = {}
@@ -103,8 +139,10 @@ def make_handler(ws: Workspace, dry: bool):
                         res["llm"] = {"ok": False, "detail": str(e)[:300]}
                 return self.send(200, res)
             if path == "/api/jobs":
-                jobs = ws.ashby().paged("job.list", {})
                 want = qs.get("status", ["Open"])[0]
+                if ws.connection() == "mcp":
+                    return self.send(200, ws.mcp.jobs(include_closed=want == "all"))
+                jobs = ws.ashby().paged("job.list", {})
                 return self.send(200, [{"id": j["id"], "title": j["title"], "status": j["status"]}
                                        for j in jobs if want == "all" or j["status"] == want])
             if path == "/api/projects" and method == "POST":
@@ -152,10 +190,13 @@ def make_handler(ws: Workspace, dry: bool):
             if action == "sync" and method == "POST":
                 if is_demo:
                     return self.send(400, {"error": "The demo project has no Ashby data to sync."})
-                if p.cfg.get("writeback") == "claude":
-                    return self.send(400, {"error": "This project was screened by Claude through the Ashby connector. Ask Claude to refresh it (/shortlist-desk:screen)."})
+                if p.cfg.get("writeback") == "claude" and not ws.connection():
+                    return self.send(400, {"error": "Sign in with Ashby in Settings to refresh this project from the desk, or ask Claude to re-run /shortlist-desk:screen."})
                 b = self.body()
                 return self.send(200, p.start_sync(limit=b.get("limit"), re_extract=bool(b.get("re_extract"))))
+            if action == "apply-queued" and method == "POST":
+                r = p.apply_queued()
+                return self.send(200, {**r, "pending": len(p.pending())})
             if action == "progress":
                 return self.send(200, p.progress())
             if action == "board":
@@ -163,7 +204,7 @@ def make_handler(ws: Workspace, dry: bool):
                 return self.send(200, {"candidates": p.board(), "decisions": p.decisions(), "rubric": cfg["rubric"],
                                        "jobs": cfg["jobs"], "name": cfg["name"], "advance_stage": cfg.get("advance_stage"),
                                        "criteria": cfg.get("criteria", ""), "demo": is_demo, "dry": dry or is_demo,
-                                       "writeback": cfg.get("writeback", "api"), "pending": len(p.pending())})
+                                       "writeback": cfg.get("writeback", "api"), "pending": len(p.pending()), "connection": ws.connection()})
             if action == "filter" and method == "POST":
                 return self.send(200, {"results": p.filter(self.body().get("spec") or {})})
             if action == "interpret" and method == "POST":

@@ -1,7 +1,7 @@
 {
   "name": "shortlist-desk",
-  "version": "0.2.0",
-  "description": "Screen and review Ashby applicants against criteria you describe in plain language. Claude reads your pipeline through the official Ashby MCP, Haiku subagents screen every resume with evidence, and a local review desk lets you advance or reject with one key; decisions sync back to Ashby when you confirm.",
+  "version": "0.3.0",
+  "description": "Screen and review Ashby applicants against criteria you describe in plain language. The desk signs in to Ashby's official MCP (no API key), screens every resume with your Claude subscription (Haiku), and lets you advance or reject with one key, straight into Ashby.",
   "author": {
     "name": "Prince Sharma",
     "url": "https://github.com/Prince-sharma"

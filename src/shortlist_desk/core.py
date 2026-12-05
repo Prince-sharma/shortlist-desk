@@ -20,6 +20,7 @@ import traceback
 
 from . import resumes
 from .ashby import Ashby, AshbyError
+from .ashby_mcp import AshbyMCP, MCPAdapter, MCPError
 from .llm import LLM, PRESETS
 
 # --------------------------------------------------------------------------------------------------------------
@@ -32,6 +33,15 @@ class Workspace:
         (root / "projects").mkdir(parents=True, exist_ok=True)
         (root / "files").mkdir(exist_ok=True)
         self.lock = threading.RLock()
+        self.mcp = AshbyMCP(self)
+
+    def connection(self) -> str:
+        """How the desk reaches Ashby: an API key (adds original resume files) or the user's Ashby sign-in (MCP)."""
+        if self.secrets().get("ashby"):
+            return "api"
+        if self.mcp.signed_in():
+            return "mcp"
+        return ""
 
     # settings / secrets
     def settings(self) -> dict:
@@ -53,10 +63,13 @@ class Workspace:
             s["llm"] = os.environ["LLM_API_KEY"]
         return s
 
-    def save_secret(self, name: str, value: str):
+    def save_secret(self, name: str, value):
         p = self.root / "secrets.json"
         s = json.loads(p.read_text()) if p.exists() else {}
-        s[name] = value
+        if value in (None, ""):
+            s.pop(name, None)
+        else:
+            s[name] = value
         _write_json(p, s)
         os.chmod(p, 0o600)
 
@@ -143,6 +156,16 @@ class Workspace:
                     stats["scored"] += 1
                 except Exception as e:
                     stats["invalid"].append(f"{c['name']}: {e}")
+        if self.connection() == "mcp":
+            try:
+                got = self.mcp.resumes(list(by))
+                for cid, r in got.items():
+                    (self.root / "files" / f"{cid}.txt").write_text(r["text"])
+                    by[cid]["profile_url"] = r["profile_url"] or by[cid]["profile_url"]
+                    by[cid]["resume_source"] = "ashby-mcp"
+                stats["resume_text"] = "fetched from Ashby by the desk"
+            except Exception as e:
+                stats["resume_text"] = f"could not refresh from Ashby: {e}"
         _write_json(proj.dir / "candidates.json", list(by.values()))
         return proj.dir.name, stats
 
@@ -341,6 +364,10 @@ class Project:
 
     # ---- job description from the job's postings
     def fetch_job_description(self) -> str:
+        if self.ws.connection() == "mcp":
+            jd = "\n\n".join(f"## {j['title']}\n{self.ws.mcp.job_description(j['id'])}" for j in self.cfg["jobs"]).strip()
+            self.update(job_description=jd)
+            return jd
         a = self.ws.ashby()
         parts = []
         for j in self.cfg["jobs"]:
@@ -387,6 +414,70 @@ class Project:
 
     def _sync(self, st: dict, limit: int | None, re_extract: bool):
         try:
+            cfg = self.cfg
+            if self.ws.connection() == "mcp":
+                cands = self._fetch_mcp(st, limit)
+            else:
+                cands = self._fetch_api(st, limit)
+            self._extract_all(st, cands, re_extract)
+        except Exception as e:
+            traceback.print_exc()
+            st.update(phase="error", message=str(e))
+
+    def _fetch_mcp(self, st: dict, limit: int | None) -> list[dict]:
+        """Pipeline through Ashby's MCP as the signed-in user: no API key. Resume text is Ashby's own text extraction,
+        stored exactly as returned; Ashby's MCP doesn't serve the original files."""
+        m, files, cfg = self.ws.mcp, self.ws.root / "files", self.cfg
+        st.update(phase="Fetching applications (Ashby sign-in)", message="")
+        by: dict[str, dict] = {}
+        stages: dict[str, dict] = {s["id"]: s for s in cfg.get("stages", [])}
+        for j in cfg["jobs"]:
+            plan_id, plan = m.stages(j["id"])
+            order = {s["id"]: s["order"] for s in plan}
+            for s in plan:
+                stages[s["id"]] = {"id": s["id"], "title": s["title"], "order": s["order"], "plan_id": plan_id}
+            for status in cfg.get("statuses") or ["Active"]:
+                for x in m.applications(j["id"], status):
+                    cid = x["candidate"]["id"]
+                    stg = x.get("currentStage") or {}
+                    by.setdefault(cid, {"id": cid, "name": x["candidate"].get("name", ""), "apps": [], "headline": "", "location": "",
+                                        "linkedin": "", "resume": "", "pages": 0,
+                                        "profile_url": f"https://app.ashbyhq.com/candidates/{cid}"})["apps"].append({
+                        "id": x["id"], "job": (x.get("job") or {}).get("title", j["title"]), "job_id": j["id"], "status": status,
+                        "stage": stg.get("title", ""), "stage_id": stg.get("id"), "stage_order": order.get(stg.get("id")),
+                        "plan_id": plan_id, "applied": ""})
+        with self.ws.lock:
+            c = self.cfg
+            c["stages"] = sorted(stages.values(), key=lambda s: (s.get("plan_id") or "", s.get("order") or 0))
+            if not c.get("job_description"):
+                c["job_description"] = "\n\n".join(f"## {j['title']}\n{m.job_description(j['id'])}" for j in cfg["jobs"]).strip()
+            _write_json(self.dir / "project.json", c)
+        cands = list(by.values())
+        if limit:
+            cands = cands[:limit]
+        st.update(phase="Fetching resumes (Ashby sign-in)", done=0, total=len(cands))
+        old = {c["id"]: c for c in _read_json(self.dir / "candidates.json", [])}
+        for i in range(0, len(cands), 10):
+            batch = cands[i:i + 10]
+            try:
+                got = m.resumes([c["id"] for c in batch])
+            except Exception as e:
+                st["errors"].append(f"resumes: {e}")
+                got = {}
+            for c in batch:
+                r = got.get(c["id"])
+                if r:
+                    c["profile_url"] = r["profile_url"] or c["profile_url"]
+                    (files / f"{c['id']}.txt").write_text(r["text"])
+                    c["resume_source"] = "ashby-mcp"
+                for k in ("headline", "location", "linkedin"):
+                    c[k] = c[k] or (old.get(c["id"]) or {}).get(k, "")
+            st["done"] += len(batch)
+        _write_json(self.dir / "candidates.json", cands)
+        return cands
+
+    def _fetch_api(self, st: dict, limit: int | None) -> list[dict]:
+        if True:
             a, files = self.ws.ashby(), self.ws.root / "files"
             cfg = self.cfg
             # 1. applications for the chosen jobs
@@ -456,7 +547,11 @@ class Project:
                     except Exception as e:
                         st["errors"].append(f"profile: {e}")
             _write_json(self.dir / "candidates.json", cands)
+            return cands
 
+    def _extract_all(self, st: dict, cands: list[dict], re_extract: bool):
+        cfg = self.cfg
+        if True:
             # 3. LLM extraction against the rubric
             if not cfg["rubric"]:
                 st.update(phase="done", message="Synced. Add a rubric to score candidates.")
@@ -473,9 +568,6 @@ class Project:
                         st["errors"].append(f"{futs[fut]['name']}: {e}")
                     st["done"] += 1
             st.update(phase="done", message=f"{len(cands)} candidates synced, {len(todo)} scored.")
-        except Exception as e:
-            traceback.print_exc()
-            st.update(phase="error", message=str(e))
 
     def extract_one(self, c: dict) -> dict:
         cfg = self.cfg
@@ -491,6 +583,24 @@ class Project:
         rec = self.normalise(out, text, c.get("location", ""))
         _write_json(self.dir / "extract" / f"{c['id']}.json", rec)
         return rec
+
+    def ingest(self, folder: pathlib.Path) -> dict:
+        """Load screener output written by Claude subagents (<folder>/<candidate id>.json) against this project's rubric."""
+        cands = {c["id"]: c for c in _read_json(self.dir / "candidates.json", [])}
+        ok, bad = 0, []
+        for f in sorted(folder.glob("*.json")):
+            cid = f.stem
+            if cid not in cands:
+                bad.append(f"{cid}: not in this project")
+                continue
+            try:
+                t = self.ws.root / "files" / f"{cid}.txt"
+                text = t.read_text(errors="ignore") if t.exists() else ""
+                _write_json(self.dir / "extract" / f"{cid}.json", self.normalise(json.loads(f.read_text()), text, cands[cid].get("location", "")))
+                ok += 1
+            except Exception as e:
+                bad.append(f"{cid}: {e}")
+        return {"scored": ok, "problems": bad, "unscored": len([c for c in cands if not (self.dir / "extract" / f"{c}.json").exists()])}
 
     def normalise(self, out: dict, text: str, location: str = "") -> dict:
         """Validate one extraction against the rubric; keep a claimed injection only if it is really in the resume."""
@@ -523,7 +633,7 @@ class Project:
             out.append({
                 "id": c["id"], "name": c["name"], "headline": c.get("headline", ""), "apps": c["apps"],
                 "profile_url": c.get("profile_url", ""), "linkedin": c.get("linkedin", ""),
-                "resume": c.get("resume", ""), "pages": c.get("pages", 0), "scored": bool(x), "stale": bool(x) and x["rubric"] != h,
+                "resume": c.get("resume", ""), "pages": c.get("pages", 0), "resume_source": c.get("resume_source", ""), "scored": bool(x), "stale": bool(x) and x["rubric"] != h,
                 "role": (x or {}).get("current_role", "") or c.get("headline", ""), "yoe": (x or {}).get("years_experience"),
                 "education": (x or {}).get("education", ""), "location": (x or {}).get("location", "") or c.get("location", ""),
                 "highlights": (x or {}).get("highlights", ""), "concerns": (x or {}).get("concerns", ""),
@@ -640,6 +750,23 @@ class Project:
             _write_json(self.dir / "pending_actions.json", acts)
             return n
 
+    def apply_queued(self) -> dict:
+        """Apply queued actions through the Ashby sign-in (no Claude round-trip needed)."""
+        if self.ws.connection() != "mcp" and self.ws.connection() != "api":
+            raise AshbyError("Sign in with Ashby first.")
+        a = MCPAdapter(self.ws.mcp) if self.ws.connection() == "mcp" else self.ws.ashby()
+        done, errs = [], []
+        for x in self.pending():
+            if x["type"] == "move":
+                r = a.call("application.changeStage", {"applicationId": x["application_id"], "interviewStageId": x["to_stage_id"]})
+            else:
+                r = a.call("candidate.createNote", {"candidateId": x["candidate_id"], "note": x["note"], "sendNotifications": False})
+            (done if r.get("success") else errs).append(x["id"] if r.get("success") else f"{x['candidate_name']}: {r.get('errors')}")
+        self.mark_applied(done)
+        with open(self.dir / "actions.log", "a") as f:
+            f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')}\t-\t-\tqueue\tapplied {len(done)} queued actions, {len(errs)} failed\n")
+        return {"applied": len(done), "errors": errs}
+
     def _enqueue(self, action: dict):
         acts = _read_json(self.dir / "pending_actions.json", [])
         if action["type"] == "move":
@@ -670,8 +797,18 @@ class Project:
             cand = cands.get(cid)
             if not cand:
                 raise KeyError(cid)
-            queue = cfg.get("writeback") == "claude" and not dry
-            a = None if dry else (_Queue(self, cand, who) if queue else self.ws.ashby())
+            conn = self.ws.connection()
+            queue = not dry and not conn and cfg.get("writeback") == "claude"
+            if dry:
+                a = None
+            elif conn == "api":
+                a = self.ws.ashby()
+            elif conn == "mcp":
+                a = MCPAdapter(self.ws.mcp)
+            elif queue:
+                a = _Queue(self, cand, who)
+            else:
+                raise AshbyError("Connect Ashby in Settings (Sign in with Ashby) to apply decisions.")
             note = (note or "").strip()
             target = cfg.get("advance_stage")
             if prev.get("decision") == "advance" and decision != "advance" and ax.get("moved"):

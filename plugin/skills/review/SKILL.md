@@ -13,5 +13,5 @@ description: Open the Shortlist Desk review app on this machine (ranked resumes 
    Run it in the background. It prints `open: http://127.0.0.1:<port>/…` and picks a free port if 8770 is busy.
 2. **Open it.** Open that URL for the user (`open` on macOS, `xdg-open` on Linux, `start` on Windows), or give it to them.
 3. **Explain the keys in one line:** Y advance · N reject with a comment · M maybe · U undo · J/K next/previous · F find.
-4. **Check for queued decisions.** If the project was screened by Claude, a badge shows queued Ashby updates. Remind them to say "sync my decisions" when they're done, which runs the `sync` skill.
-5. **No projects yet?** Offer the `screen` skill, which builds one from an Ashby job through the Ashby connector. The other route is the app's own Settings: an Ashby API key, with "Claude (your subscription)" as the model.
+4. **Check the Ashby connection.** Run `SD status`. If Ashby isn't connected, open `<URL origin>/#/settings` and ask them to click **Sign in with Ashby** (one-time, no API key) so their **Y** and **N** decisions reach Ashby immediately.
+5. **No projects yet?** Offer the `screen` skill, which builds one from an Ashby job in conversation.

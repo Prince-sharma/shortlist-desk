@@ -6,7 +6,7 @@
     {
       "name": "shortlist-desk",
       "source": "./plugin",
-      "description": "Screen your Ashby pipeline with Claude (Haiku subagents, no API keys) through the official Ashby MCP, then review candidates one by one in a local desk and sync decisions back to Ashby.",
+      "description": "Screen your Ashby pipeline with Claude (Haiku, your subscription) and review candidates one by one in a local desk that signs in to Ashby itself: no API keys, decisions go straight to Ashby.",
       "category": "productivity",
       "tags": ["ashby", "recruiting", "hiring", "resume-screening"]
     }

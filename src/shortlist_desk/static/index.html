@@ -78,7 +78,11 @@ body.app #main{height:calc(100vh - 50px)}body.app .view{height:100%}
 #paper{grid-column:2;overflow:auto;background:var(--paper-bg);position:relative;outline:none}
 #pages{max-width:860px;margin:0 auto;padding:18px 18px 60px}
 #pages img{display:block;width:100%;background:#fff;margin:0 0 14px;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.18),0 8px 24px rgba(0,0,0,.08)}
-.textpage{background:#fff;padding:48px 56px;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.18),0 8px 24px rgba(0,0,0,.08);white-space:pre-wrap;font:13px/1.6 Georgia,serif;color:#222;min-height:600px}
+.textpage{background:#fff;padding:44px 56px;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.18),0 8px 24px rgba(0,0,0,.08);font:13px/1.55 -apple-system,"Helvetica Neue",Arial,sans-serif;color:#222;min-height:600px}
+.textpage pre.plain{white-space:pre-wrap;font:12.5px/1.55 ui-monospace,Menlo,monospace;margin:0}
+.textpage h2.r1{font-size:21px;margin:0 0 4px;letter-spacing:-.01em}.textpage h3.r2{font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:#1f3a8a;border-bottom:1px solid #d9dcef;padding-bottom:3px;margin:16px 0 6px}
+.textpage h4.r3,.textpage h5.r4{font-size:13.5px;margin:12px 0 2px;text-transform:none;letter-spacing:0;color:#1c1c1a}.textpage p{margin:2px 0}.textpage ul{margin:3px 0 6px;padding-left:18px}.textpage li{margin:2px 0}
+.srcnote{font-size:12px;color:var(--ink2);background:var(--accent-soft);border-radius:8px;padding:8px 11px;margin:-20px -28px 18px}
 .empty{padding:80px 30px;text-align:center;color:var(--mute)}
 .pdflink{position:sticky;top:10px;float:right;margin:10px 14px 0 0;z-index:2;font-size:12px;background:var(--card);border:1px solid var(--line2);border-radius:7px;padding:4px 9px;box-shadow:var(--shadow)}
 #rail{grid-column:3;border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0}
@@ -198,8 +202,11 @@ async function route(){
 }
 window.addEventListener("hashchange",route);
 $("#who").onchange=e=>LS.set("sd_who",e.target.value.trim());
-function showQueued(n){const b=$("#qbadge");if(!P||P.writeback!=="claude"){b.classList.add("hide");return}
- b.textContent=n?`${n} Ashby update${n>1?"s":""} queued · ask Claude to sync`:"Ashby in sync";b.style.background=n?"var(--accent-soft)":"var(--yes-soft)";b.style.color=n?"var(--accent)":"var(--yes)";b.classList.remove("hide")}
+function showQueued(n){const b=$("#qbadge");if(!P||(P.writeback!=="claude"&&!n)){b.classList.add("hide");return}
+ const live=!!P.connection;b.style.cursor=n&&live?"pointer":"default";
+ b.onclick=n&&live?async()=>{if(!confirm(`Apply ${n} queued update${n>1?"s":""} to Ashby now? (stage moves and notes you made earlier)`))return;
+  const r=await api(`/api/p/${slug}/apply-queued`,{});toast(`Applied ${r.applied} update${r.applied===1?"":"s"} to Ashby${r.errors.length?` · ${r.errors.length} failed`:""}`,4000);showQueued(r.pending)}:null;
+ b.textContent=n?(live?`${n} queued Ashby update${n>1?"s":""} · click to apply`:`${n} Ashby update${n>1?"s":""} queued · ask Claude to sync`):"Ashby in sync";b.style.background=n?"var(--accent-soft)":"var(--yes-soft)";b.style.color=n?"var(--accent)":"var(--yes)";b.classList.remove("hide")}
 
 /* ---------------- home ---------------- */
 function viewHome(){
@@ -207,7 +214,7 @@ function viewHome(){
  $("#main").innerHTML=`<div class="page">
   <h1>Shortlist Desk</h1><p class="lead">Describe who you want in plain language. Shortlist Desk turns that into a rubric, reads every resume in your Ashby pipeline against it, ranks the applicants, and lets you review them one by one: the resume on the left, the evidence on the right. Advancing a candidate moves them in Ashby; rejecting one adds your comment to their Ashby notes.</p>
   <div class="steps">
-   <a class="step ${s1?"done":""}" href="#/settings"><b>1 · Connect Ashby ${s1?"✓":""}</b><span class="mute">An API key from Ashby Admin → API Keys.</span></a>
+   <a class="step ${s1?"done":""}" href="#/settings"><b>1 · Connect Ashby ${s1?"✓":""}</b><span class="mute">Sign in with your Ashby account: no API key.</span></a>
    <a class="step ${s2?"done":""}" href="#/settings"><b>2 · Pick an LLM ${s2?"✓":""}</b><span class="mute">Your Claude subscription (no key), or any OpenAI-compatible endpoint: OpenAI, Anthropic, OpenRouter, Sarvam, Ollama.</span></a>
    <a class="step ${s3?"done":""}" href="${s1&&s2?"#/new":"#/settings"}"><b>3 · Create a project</b><span class="mute">Choose jobs, describe your criteria, sync, then review.</span></a>
   </div>
@@ -224,8 +231,12 @@ function viewSettings(){
  const l=ST.llm;
  $("#main").innerHTML=`<div class="page"><h1>Settings</h1><p class="lead">Keys are stored only in <code>${esc(ST.workspace)}/secrets.json</code> (owner-readable only). You can also set the environment variables <code>ASHBY_API_KEY</code> and <code>LLM_API_KEY</code>.</p>
  <div class="card"><h2>Ashby</h2>
-  <div class="field"><label>API key ${ST.has.ashby?'<span class="ok">✓ saved</span>':""}</label><div><input id="ak" type="password" placeholder="${ST.has.ashby?"•••••••• (leave blank to keep)":"Paste your Ashby API key"}" style="width:100%">
-  <div class="hint">Ashby → Admin → Integrations → API Keys. Permissions: <b>Jobs: Read</b>, <b>Candidates: Read + Write</b> (Write lets it move stages and add notes), and optionally <b>Interviews: Read</b> to list every stage. <a href="https://github.com/Prince-sharma/shortlist-desk/blob/main/docs/ashby-setup.md" target="_blank">Guide ↗</a></div></div></div></div>
+  ${ST.has.ashby_signin?`<div class="row"><span class="ok" style="font-weight:600">✓ Signed in to Ashby</span><span class="mute">through Ashby's official MCP · sees what your Ashby account can see</span><span class="grow"></span><button id="so">Sign out</button></div>`
+   :`<div class="row"><a href="/oauth/start"><button class="primary">Sign in with Ashby</button></a><span class="mute">Recommended. No API key: you log in with your Ashby account in the browser.</span></div>`}
+  <div class="hint" style="margin-top:8px">If sign-in says the MCP isn't enabled, an Ashby admin turns it on under Admin → Organization Setup → Opt In Features (MCP server beta).</div>
+  <details style="margin-top:12px" ${ST.has.ashby_key?"open":""}><summary>Or use an API key: also shows each candidate's original resume file</summary>
+  <div class="field"><label>API key ${ST.has.ashby_key?'<span class="ok">✓ saved</span> <a href="#" id="rk">remove</a>':""}</label><div><input id="ak" type="password" placeholder="${ST.has.ashby_key?"•••••••• (leave blank to keep)":"Paste your Ashby API key"}" style="width:100%">
+  <div class="hint">Ashby → Admin → Integrations → API Keys. Permissions: <b>Jobs: Read</b>, <b>Candidates: Read + Write</b>, and optionally <b>Interviews: Read</b>. When both are set, the key is used. <a href="https://github.com/Prince-sharma/shortlist-desk/blob/main/docs/ashby-setup.md" target="_blank">Guide ↗</a></div></div></div></details></div>
  <div class="card"><h2>LLM</h2>
   <div class="field"><label>Provider</label><div class="row">${ST.presets.map(p=>`<button class="pre ${l.preset===p.id?"primary":""}" data-id="${p.id}">${esc(p.label)}</button>`).join("")}</div></div>
   <div class="field"><label>Base URL</label><input id="lb" value="${esc(l.base_url)}"></div>
@@ -238,6 +249,8 @@ function viewSettings(){
    <div class="field"><label>Parallel requests</label><input id="lc" type="number" min="1" max="16" value="${ST.concurrency}"></div></details></div>
  <div class="row"><button class="primary" id="save">Save & test connections</button><span id="res"></span></div><div id="checks" class="checks"></div></div>`;
  $("#lh").value=l.key_header||"Authorization";
+ $("#so")?.addEventListener("click",async()=>{await api("/api/ashby/signout",{});route()});
+ $("#rk")?.addEventListener("click",async e=>{e.preventDefault();await api("/api/ashby/remove-key",{});route()});
  const cc=()=>{const on=$("#lb").value.trim()==="claude-cli";$("#lkrow").style.display=on?"none":"";$("#cchint").style.display=on?"":"none"};cc();$("#lb").oninput=cc;
  document.querySelectorAll(".pre").forEach(b=>b.onclick=()=>{const p=ST.presets.find(x=>x.id===b.dataset.id);$("#lb").value=p.base_url;$("#lm").value=p.model;$("#lh").value=p.key_header;$("#le").value=JSON.stringify(p.extra_body||{});
   document.querySelectorAll(".pre").forEach(x=>x.classList.toggle("primary",x===b));l.preset=p.id;cc()});
@@ -334,7 +347,7 @@ function resetQueue(){Q={label:"All candidates · review order",ids:P.candidates
 /* ---------------- review ---------------- */
 let showQ=LS.get("sd_showq",true);
 function viewReview(){document.body.classList.add("app");
- const adv=P.advance_stage?`Advance → ${esc(P.advance_stage.title)}`:"Advance (local)";
+ const adv=P.advance_stage?`Advance → ${esc(P.advance_stage.title)}`:(P.connection?"Advance (pick stage in Setup)":"Advance (local)");
  $("#main").innerHTML=`<div id="review" class="view ${showQ?"":"noq"}"><aside id="queue" class="${showQ?"":"hide"}"></aside><main id="paper" tabindex="0"></main>
   <aside id="rail"><div id="brief"></div><div id="act"><div id="dstate"></div>
    <div id="composer" class="hide"><div class="ctitle">Reject: comment for Ashby</div><div class="mute" style="font-size:12px;margin-bottom:6px">Added to the candidate's Ashby notes exactly as written. Their stage doesn't change and nobody is archived. Leave it blank to keep the decision local.</div>
@@ -360,7 +373,9 @@ async function renderCand(){
  const c=byId(id),d=P.decisions[id],on=new Set(c.signals),hits=new Set(Q.hits?.[id]||[]);
  $("#paper").innerHTML=(c.resume&&c.resume.endsWith(".pdf")?`<a class="pdflink" href="/files/${id}/raw" target="_blank">Open PDF ↗</a>`:"")+`<div id="pages">${c.pages?Array.from({length:c.pages},(_,n)=>`<img src="/files/${id}/page-${n}.jpg" alt="Resume page ${n+1}">`).join(""):'<div class="textpage" id="tp">Loading…</div>'}</div>`;
  $("#paper").scrollTop=0;
- if(!c.pages){fetch(`/files/${id}/text`).then(r=>r.text()).then(t=>{const el=$("#tp");if(el)el.textContent=t||"No resume on file for this candidate."})}
+ if(!c.pages){fetch(`/files/${id}/text`).then(r=>r.text()).then(t=>{const el=$("#tp");if(!el)return;
+   if(!t){el.textContent="No resume on file for this candidate.";return}
+   el.innerHTML=(c.resume_source==="ashby-mcp"?`<div class="srcnote">Resume text as Ashby extracted it from <b>${esc(c.name)}</b>'s file. Ashby's MCP doesn't share original files, so layout can differ. <a href="${esc(c.profile_url)}" target="_blank">See the original in Ashby ↗</a></div>`:"")+mdToHtml(t)})}
  const rub=[...P.rubric].sort((a,b)=>b.weight-a.weight);
  const crit=rub.map(s=>{const y=on.has(s.key),ev=c.evidence[s.key];return `<li class="${y?"":"miss"} ${hits.has(s.key)&&y?"qhit":""} ${s.required?"req":""}"><div class="l"><span class="ck ${y?"on":"off"}">${y?"✓":"–"}</span><span>${esc(s.label)}</span><span class="w">${"●".repeat(s.weight)}</span></div>${y&&ev?`<div class="ev">“${esc(ev)}”</div>`:""}</li>`}).join("");
  const apps=c.apps.map(a=>`${esc(a.job)} · ${esc(a.stage)}${a.status!=="Active"?" ("+esc(a.status)+")":""}`).join("<br>");
@@ -378,6 +393,14 @@ async function renderCand(){
  $("#pos").textContent=`${cur+1} / ${Q.ids.length}`;
  [1,2].forEach(k=>{const n=byId(Q.ids[cur+k]||"");if(n)for(let i=0;i<n.pages;i++){const im=new Image();im.src=`/files/${n.id}/page-${i}.jpg`}});
  renderTop()}
+// Ashby's text extraction is either plain layout text or light markdown: render both as a readable document
+function mdToHtml(s){const inl=x=>esc(x).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/(^|[^*])\*([^*\n]+?)\*(?!\*)/g,"$1<i>$2</i>");
+ const md=/^\s*(#{1,4}\s|[-*●•▪]\s)|\*\*/m.test(s);if(!md)return `<pre class="plain">${esc(s)}</pre>`;
+ let h="",list=false;for(const raw of s.split("\n")){const l=raw.replace(/\s+$/,"");const m=l.match(/^\s*(#{1,4})\s+(.*)$/),b=l.match(/^\s*[-*●•▪]\s+(.*)$/);
+  if(!b&&list){h+="</ul>";list=false}
+  if(m){const n=m[1].length;h+=`<h${n+1} class="r${n}">${inl(m[2])}</h${n+1}>`}else if(b){if(!list){h+="<ul>";list=true}h+=`<li>${inl(b[1])}</li>`}
+  else if(l.trim())h+=`<p>${inl(l.trim())}</p>`}
+ return h+(list?"</ul>":"")}
 function renderAll(){renderQueue();renderCand()}
 async function send(kind,note){const id=Q.ids[cur];if(!id||busy)return false;const prev=P.decisions[id]||null;busy=true;$("#act").classList.add("busy");
  if(kind==="advance"&&P.advance_stage&&!P.dry)toast(`Moving to ${P.advance_stage.title} in Ashby…`);

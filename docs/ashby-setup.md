@@ -1,6 +1,18 @@
-# Ashby API key setup
+# Connecting Ashby
 
-An Ashby **admin** creates the key: **Admin → Integrations → API Keys → New API key**. Name it something like `Shortlist Desk – <your name>`.
+## Recommended: Sign in with Ashby (no API key)
+
+In the desk, go to **Settings → Sign in with Ashby** and approve access on Ashby's page.
+- **How it connects.** The desk talks to Ashby's official MCP server (`https://mcp.ashbyhq.com/mcp/v1`) as you, using OAuth with PKCE.
+- **What it sees.** Exactly what your Ashby account can see.
+- **Where tokens live.** Locally, in `~/.shortlist-desk/secrets.json`. **Sign out** deletes them; Ashby keeps the grant until you revoke it there.
+- **If sign-in says the MCP isn't enabled:** an Ashby admin turns on the MCP server beta under **Admin → Organization Setup → Opt In Features**.
+
+**One difference:** Ashby's MCP doesn't serve original files. The desk shows Ashby's extracted resume text exactly as Ashby stores it, with a link to the original file in Ashby. To see original PDFs inside the desk, use an API key as well.
+
+## Optional: an API key (adds original resume files)
+
+An Ashby **admin** creates the key: **Admin → Integrations → API Keys → New API key**. Name it something like `Shortlist Desk – <your name>`. When both are set, the key is used.
 
 ## Permissions
 
