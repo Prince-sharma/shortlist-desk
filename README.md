@@ -1,13 +1,62 @@
 <h1 align="center">Shortlist Desk</h1>
 
 <p align="center"><b>Review 800 applicants like you'd review eight.</b><br>
-Rank and review your Ashby applicants against criteria you describe in plain language. Local-first, bring your own LLM, and you make every decision.</p>
+Rank and review your Ashby applicants against criteria you describe in plain language. Run it from Claude with no API keys, and you make every decision.</p>
 
-<p align="center"><a href="https://prince-sharma.github.io/shortlist-desk/">Website</a> · <a href="#quick-start">Quick start</a> · <a href="docs/ashby-setup.md">Ashby setup</a> · <a href="RESPONSIBLE_USE.md">Responsible use</a></p>
+<p align="center"><a href="https://prince-sharma.github.io/shortlist-desk/">Website</a> · <a href="#get-started">Get started</a> · <a href="#which-route-should-i-use">Which route?</a> · <a href="docs/ashby-setup.md">Ashby setup</a> · <a href="RESPONSIBLE_USE.md">Responsible use</a></p>
+
+## Get started
+
+### With Claude: recommended, no terminal, no API keys
+
+Paste this into **Claude Code** (the CLI, or the Code tab in the Claude desktop app):
+
+```text
+Help me screen applicants for one of my Ashby jobs with Shortlist Desk (github.com/Prince-sharma/shortlist-desk). Do all the technical steps yourself; I don't want to use a terminal or create API keys. Fetch https://raw.githubusercontent.com/Prince-sharma/shortlist-desk/main/plugin/skills/screen/SKILL.md and follow it step by step: start the desk, tell me exactly when to click "Sign in with Ashby", ask me which job and who I'm looking for in plain language, draft the rubric with me, screen every resume with Claude, and open the review desk for me.
+```
+
+Or install it as a plugin, then run `/shortlist-desk:screen`:
+
+```text
+/plugin marketplace add Prince-sharma/shortlist-desk
+/plugin install shortlist-desk@shortlist-desk
+```
+
+You sign in with your Ashby account once, Claude screens every resume on your Claude plan, and your decisions go straight into Ashby.
+
+### Or: run it yourself with API keys
+
+For large or recurring pipelines, run it with one command (needs [uv](https://docs.astral.sh/uv/getting-started/installation/)):
+
+```bash
+uvx --from git+https://github.com/Prince-sharma/shortlist-desk shortlist-desk
+```
+
+Then, in Settings:
+- add an **Ashby API key**, which brings the original resume PDFs;
+- choose an **LLM API**: OpenAI, Anthropic, OpenRouter, Sarvam, or a local Ollama.
+
+To try it with fictional candidates and no keys at all, add `--demo`.
+
+### Which route should I use?
+
+| | **Claude route** (recommended) | **API route** |
+|---|---|---|
+| Best for | Up to **~300 resumes per 5-hour session on Claude Pro** (more on Max and Team). One-off shortlists. | **1,000+ resumes**, recurring or daily screening, unattended runs |
+| You need | Claude Code and a Claude plan, plus your Ashby login | An Ashby API key (an admin creates it) and any LLM API key, or a local model |
+| Terminal | None: Claude runs everything | One command |
+| Ashby access | Sign in with Ashby: no key, sees what your account sees | API key: org-wide, as the key allows |
+| Resume in the desk | Ashby's text of the resume, with a link to the original | The original PDF |
+| Screening cost | Included in your Claude plan | ~$1–2 per 1,000 resumes with a small model |
+| Decisions (Y / N) | Straight into Ashby | Straight into Ashby |
+
+You can mix the two. Sign in with Ashby and use an LLM API key, or the other way round, all under **Settings**.
 
 <p align="center"><img src="docs/assets/demo.gif" alt="Shortlist Desk walkthrough: describe criteria, get a rubric, review ranked resumes with evidence, advance or reject into Ashby, search in plain language" width="100%"></p>
 
 <p align="center"><sub>The demo uses fictional applicants; their scoring and evidence are real model output.</sub></p>
+
+## What it does
 
 You write what you'd tell a sharp recruiter ("ex-consultants with banking clients, ideally tier-1 undergrad, 3–6 years"). Shortlist Desk then:
 
@@ -15,36 +64,17 @@ You write what you'd tell a sharp recruiter ("ex-consultants with banking client
 2. **Reads every resume** in the Ashby jobs you pick and records, for each signal, whether it's present and the evidence.
 3. **Ranks the pipeline** by your weights and splits it into tiers A, B and C.
 4. **Gives you a review desk:** the resume on the left and the evidence on the right. One key advances or rejects, then you're on the next person.
-   - **Advance (Y)** moves the candidate's application to the stage you chose, e.g. *Recruiter Screen*, in Ashby.
+   - **Advance (Y)** moves the candidate's application to the stage you chose, e.g. *Hiring Manager Screen*, in Ashby.
    - **Reject (N)** lets you write a comment, which is added verbatim to the candidate's **Ashby notes**. Nobody is auto-archived and no email is sent.
-5. **Finds people in plain language:** "anyone from Stripe or Razorpay who led a team". One LLM call turns that into editable filters over the signals already extracted, so no resume is re-read.
+5. **Finds people in plain language:** "anyone from Stripe or Razorpay who led a team". One model call turns that into editable filters over the signals already extracted, so no resume is re-read.
 
-There's a guided `--demo` with fictional candidates, so you can try it without any keys.
+## The Claude route in detail
 
-## Use it with Claude: no terminal, no API keys
-
-If you use **Claude Code** (the CLI, or the Code tab in the Claude desktop app), paste this prompt and Claude does the rest:
-
-```text
-Help me screen applicants for one of my Ashby jobs with Shortlist Desk (github.com/Prince-sharma/shortlist-desk). Do all the technical steps yourself; I don't want to use a terminal or create API keys. Fetch https://raw.githubusercontent.com/Prince-sharma/shortlist-desk/main/plugin/skills/screen/SKILL.md and follow it step by step: start the desk, tell me exactly when to click "Sign in with Ashby", ask me which job and who I'm looking for in plain language, draft the rubric with me, screen every resume with Claude, and open the review desk for me.
-```
-
-What happens:
-
-1. **The desk starts.** Claude starts Shortlist Desk on your machine and opens it.
-2. **You sign in with Ashby.** Click **Sign in with Ashby** and then **Approve**, once. The desk connects to Ashby's official MCP server as you, so there's no API key, and it sees exactly what your Ashby account can see. An Ashby admin may first need to enable the MCP beta under *Admin → Organization Setup → Opt In Features*.
+1. **The desk starts.** Claude starts Shortlist Desk on your machine and opens it in your browser.
+2. **You sign in with Ashby.** Click **Sign in with Ashby** and then **Approve**, once. The desk connects to Ashby's official MCP server as you, so there's no API key. An Ashby admin may first need to enable the MCP beta under *Admin → Organization Setup → Opt In Features*.
 3. **Claude asks what you want.** Claude asks for the job and who you're looking for, then drafts the rubric with you.
-4. **Your Claude plan screens every resume.** It uses Haiku through `claude -p`. There's no LLM API key.
-5. **You review.** **Y** moves the candidate to your next stage in Ashby straight away. **N** adds your comment to their Ashby notes. Nobody is archived, and there's no sync step.
-
-### Install it as a plugin
-
-To keep it around, install the plugin in Claude Code:
-
-```text
-/plugin marketplace add Prince-sharma/shortlist-desk
-/plugin install shortlist-desk@shortlist-desk
-```
+4. **Your Claude plan screens every resume.** It uses Claude Haiku through `claude -p`. There's no LLM API key.
+5. **You review.** **Y** moves the candidate to your next stage in Ashby straight away. **N** adds your comment to their notes.
 
 | Plugin part | What it does |
 |---|---|
@@ -53,50 +83,49 @@ To keep it around, install the plugin in Claude Code:
 | `/shortlist-desk:sync` | Apply any decisions made while the desk wasn't signed in to Ashby |
 | `resume-screener` agent | Runs on Haiku. Used only when the `claude` CLI isn't on PATH: it screens the resume files the desk saved |
 
-### Resume view: Ashby sign-in vs. API key
+### How many resumes fit in a Claude session?
 
-| | Sign in with Ashby (default) | Ashby API key (optional) |
-|---|---|---|
-| Setup | One browser login | An admin creates a key |
-| What the desk sees | Your own Ashby access | Whatever the key allows (org-wide) |
-| Resume shown | Ashby's extracted resume text, exactly as Ashby stores it, formatted as a document, with a link to the original file in Ashby | The **original PDF** the candidate uploaded |
-| Y / N | Written to Ashby instantly | Written to Ashby instantly |
+Screening one resume with Claude Haiku takes about **5,000 tokens**, roughly $0.0012–0.0015 at API prices. On a Claude Team seat, screening 45 resumes used about **1%** of the 5-hour window.
 
-Ashby's MCP doesn't serve original files, so with sign-in the desk shows Ashby's own text extraction of the resume, without any model re-typing it. To see the original PDF inside the desk, add an API key under **Settings → Or use an API key**.
+Anthropic doesn't publish exact plan sizes, and usage depends on the model. Treat these as rough guides:
+
+| Plan | Comfortable per 5-hour session |
+|---|---|
+| **Pro** ($20/month) | up to **~300 resumes** |
+| **Max / Team** | **1,000+ resumes** |
+
+The guide for Pro leaves headroom for a few things:
+- **The chat itself:** Claude walking you through setup draws from the same allowance.
+- **Your other Claude use** in the same 5-hour window.
+- **The weekly cap,** which applies on top of the session window.
+
+If a limit stops a run, re-run it later: only the candidates who are still unscored get screened. For thousands of resumes, or daily screening, use the API route.
 
 ### Small Claude models are enough
 
-On the 15 demo resumes, Haiku 5.5 through `claude -p`:
+On the 15 demo resumes, Haiku through `claude -p`:
 - took 2.7 s per resume (5 in parallel);
-- agreed with sarvam-105b on 91% of signals;
+- agreed with sarvam-105b, a 105B model, on 91% of signals;
 - ranked the same top three;
 - caught the same planted prompt injection.
 
-## Quick start
+### Resume view: Ashby sign-in vs. API key
 
-You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which is a one-line install. Then:
+Ashby's MCP shares each resume as Ashby's own text extraction, not the original file. With sign-in, the desk shows that text exactly as Ashby stores it, formatted as a document, with a link to the original in Ashby; no model re-types it. To see original PDFs inside the desk, add an API key under **Settings → Or use an API key**.
+
+## The API route in detail
 
 ```bash
 uvx --from git+https://github.com/Prince-sharma/shortlist-desk shortlist-desk
 ```
 
-That opens `http://127.0.0.1:8770`. The home screen walks you through three steps:
+That opens `http://127.0.0.1:8770`, or the next free port. The home screen walks you through three steps:
 
-1. **Connect Ashby:** click **Sign in with Ashby** (no key), or paste an API key if you want original PDFs in the desk (see [docs/ashby-setup.md](docs/ashby-setup.md)).
-2. **Pick an LLM:** your Claude subscription (through Claude Code, no key), OpenAI, Anthropic, OpenRouter, Sarvam, a local Ollama, or any other OpenAI-compatible endpoint.
+1. **Connect Ashby:** paste an API key for original PDFs and org-wide access ([docs/ashby-setup.md](docs/ashby-setup.md)), or click **Sign in with Ashby**.
+2. **Pick an LLM:** OpenAI, Anthropic, OpenRouter, Sarvam, a local Ollama, any other OpenAI-compatible endpoint, or your Claude subscription.
 3. **Create a project:** choose jobs, write your criteria, generate the rubric, then sync and score.
 
-Try it without keys:
-
-```bash
-uvx --from git+https://github.com/Prince-sharma/shortlist-desk shortlist-desk --demo
-```
-
-Practise on real data without changing anything in Ashby:
-
-```bash
-uvx --from git+https://github.com/Prince-sharma/shortlist-desk shortlist-desk --dry-run
-```
+Add `--demo` for fictional candidates with no keys. Use `--dry-run` to practise on real data without changing anything in Ashby.
 
 ## Keyboard
 

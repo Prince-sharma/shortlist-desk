@@ -1,6 +1,6 @@
 {
   "name": "shortlist-desk",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Screen and review Ashby applicants against criteria you describe in plain language. The desk signs in to Ashby's official MCP (no API key), screens every resume with your Claude subscription (Haiku), and lets you advance or reject with one key, straight into Ashby.",
   "author": {
     "name": "Prince Sharma",

@@ -46,8 +46,10 @@ This returns `slug` and the `job_description` pulled from Ashby.
 ## 3. Sync
 
 1. **Ask what to include:** every active applicant (the default) or a specific status.
-2. **Start the sync.** If the desk can screen (`llm_ready` true), `POST BASE/api/p/<slug>/sync` with `{}`. It fetches applicants, stages, resume text and scores everyone.
-3. **Report progress.** Poll `GET BASE/api/p/<slug>/progress` every ~10 seconds until `phase` is `done` or `error`, and report counts and problems. A first sync takes a few minutes for a few hundred applicants.
+2. **Start the sync.** If the desk can screen (`llm_ready` true), run `SD sync <slug>` **in the background** and wait for it to finish. Don't poll in a loop: every poll is a turn that spends the user's Claude usage. It fetches applicants, stages and resume text, scores everyone, and prints a JSON summary at the end. A first sync takes a few minutes for a few hundred applicants.
+3. **Report the result.** Report counts and problems.
+   - **If a Claude usage limit stops it,** say so plainly. Re-running `SD sync <slug>` later only scores the candidates who are still unscored.
+   - **On large pipelines (over ~300 applicants on a Pro plan),** mention that the API route (an LLM API key in the desk's Settings) avoids subscription limits.
 
 ## 4. If the desk can't screen: Haiku subagents
 

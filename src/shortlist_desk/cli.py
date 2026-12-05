@@ -5,6 +5,7 @@
   shortlist-desk --dry-run       never write to Ashby (decisions stay local)
 
   shortlist-desk import DIR      load a project that Claude screened through the Ashby MCP (see plugin/)
+  shortlist-desk sync SLUG [--limit N] [--rescore]   fetch + score in the foreground (resumable)
   shortlist-desk ingest SLUG DIR load screener output (<candidate id>.json files) written by Claude subagents
   shortlist-desk pending SLUG    list Ashby updates queued for Claude to apply
   shortlist-desk applied SLUG ID...  mark queued updates as applied
@@ -31,6 +32,23 @@ def tool(argv):
     if cmd == "import":
         slug, stats = ws.import_dir(pathlib.Path(args[0]).expanduser())
         print(json.dumps({"project": slug, **stats}, indent=1))
+    elif cmd == "sync":
+        # blocking sync + scoring with a progress line every few seconds (one tool call for Claude instead of polling)
+        import threading, time
+        proj = ws.project(args[0])
+        limit = int(args[args.index("--limit") + 1]) if "--limit" in args else None
+        st = {"phase": "starting", "done": 0, "total": 0, "errors": [], "message": ""}
+        t = threading.Thread(target=proj._sync, args=(st, limit, "--rescore" in args), daemon=True)
+        t.start()
+        last = None
+        while t.is_alive():
+            line = f"{st['phase']}: {st['done']}/{st['total']}"
+            if line != last:
+                print(line, flush=True)
+                last = line
+            time.sleep(5)
+        print(json.dumps({"phase": st["phase"], "message": st["message"], "errors": st["errors"][:20],
+                          "candidates": len(proj.board()), "unscored": sum(1 for c in proj.board() if not c["scored"])}, indent=1))
     elif cmd == "ingest":
         print(json.dumps(ws.project(args[0]).ingest(pathlib.Path(args[1]).expanduser()), indent=1))
     elif cmd == "pending":
@@ -48,7 +66,7 @@ def tool(argv):
 
 def main():
     import sys
-    if len(sys.argv) > 1 and sys.argv[1] in ("import", "ingest", "pending", "applied", "projects", "workspace", "status"):
+    if len(sys.argv) > 1 and sys.argv[1] in ("import", "sync", "ingest", "pending", "applied", "projects", "workspace", "status"):
         return tool(sys.argv[1:])
     ap = argparse.ArgumentParser(prog="shortlist-desk", description="Rank and review Ashby applicants against your own criteria.")
     ap.add_argument("--port", type=int, default=int(os.environ.get("SHORTLIST_DESK_PORT", 8770)))

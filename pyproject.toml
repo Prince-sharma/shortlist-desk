@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "shortlist-desk"
-version = "0.3.0"
+version = "0.3.1"
 description = "Rank and review Ashby applicants against criteria you describe in plain language. Local-first, bring your own LLM."
 readme = "README.md"
 license = "MIT"
