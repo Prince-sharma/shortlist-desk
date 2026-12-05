@@ -1,189 +1,189 @@
 {
- "role": "Enterprise AI Strategist",
- "criteria": "Consulting experience with financial-services clients, or a strategy / CEO-office role at a large bank, NBFC or insurer.\nHands-on BFSI experience (banks, fintech, investment banking).\nExperience at a tech-forward or AI startup.\nTop consulting (McKinsey, BCG, Bain) is a strong plus.\nTier-1 undergrad (IIT, BITS, NIT top-5, SRCC) or a top MBA.\nStandout academics or real AI projects.\nCustomer-facing: has worked with customer leaders and CXOs to get projects executed.",
- "job_description": "Enterprise AI Strategist. You will take LLM-powered agents from a business problem to production at banks, insurers,\nNBFCs and large enterprises: discovery with client leadership, use-case design and ROI, prototyping with our engineers,\nrollout and adoption. 2-6 years in consulting, strategy, product or solutions roles. Comfortable with CXOs, structured\nproblem solving, basic Python/SQL, and a genuine interest in generative AI. Hindi or another Indian language is a plus.",
+ "role": "Senior Product Manager",
+ "criteria": "Has shipped AI / LLM features to real users as a PM, not just demos.\nHands-on AI projects: evals, prompt design, prototypes they built themselves.\nConsulting background (McKinsey, BCG, Bain, Big-4) is a strong plus.\nStrong stakeholder management: has aligned execs, customers and engineering to ship.\nB2B SaaS or fintech product experience.\nTier-1 undergrad (IIT, BITS, top NIT) or a top MBA (IIM, ISB).\n4\u20138 years of total experience.",
+ "job_description": "Senior Product Manager. You will own an AI-powered workflow product for mid-market and enterprise customers: discovery\nwith customers and their leadership, roadmap and prioritisation, PRDs, working with engineering and design to ship LLM features,\nand measuring adoption. 4-8 years in product, consulting or strategy roles, with at least 2 as a PM. Comfortable with\nexecutives, structured problem solving, SQL, and the practical details of building with LLMs (evals, guardrails, latency).",
  "rubric": [
   {
-   "key": "consulting_experience_financial_services",
-   "label": "FS consulting",
-   "description": "Experience delivering consulting work specifically for banks, insurers, NBFCs, or other financial-services clients. Examples: strategy consulting engagements at financial institutions or advisory projects for fintechs serving BFSI markets.",
+   "key": "shipped_ai_llm_features_to_users",
+   "label": "Shipped AI features",
+   "description": "Evidence of shipping AI or LLM-powered features to real end users as a Product Manager, not just internal demos or prototypes. Examples: launched a generative-AI workflow, deployed an LLM-based assistant to paying customers, or shipped an AI feature with production traffic.",
    "weight": 3,
    "required": false
   },
   {
-   "key": "strategy_ceo_office_large_financial",
-   "label": "Bank / insurer strategy",
-   "description": "A strategy, corporate development, or CEO-office role at a large bank, NBFC, or insurance company. Examples: strategy lead at a major bank, or CEO-office analyst at a top-tier insurer.",
+   "key": "hands_on_ai_projects",
+   "label": "Hands-on AI projects",
+   "description": "Direct ownership of practical AI work such as designing prompts, running model evals, building prototypes, or implementing guardrails. Examples: authored prompt templates, designed evaluation suites, or built an LLM prototype end-to-end.",
    "weight": 3,
    "required": false
   },
   {
-   "key": "hands_on_bfsi_experience",
-   "label": "BFSI experience",
-   "description": "Direct, hands-on experience working in banks, fintechs, or investment banking. Examples: product manager at a retail bank, investment banking analyst at an investment bank, or solutions engineer at a BFSI-focused fintech.",
-   "weight": 3,
-   "required": false
-  },
-  {
-   "key": "tech_forward_ai_startup",
-   "label": "AI / tech startup",
-   "description": "Experience at a tech-forward company or an AI-focused startup. Examples: founding engineer at an AI startup, product manager at a GenAI company, or solutions architect at a technology-forward enterprise software firm.",
-   "weight": 3,
-   "required": false
-  },
-  {
-   "key": "top_consulting_firm",
-   "label": "MBB consulting",
-   "description": "Employment at a top-tier strategy consulting firm such as McKinsey, BCG, or Bain. Examples: engagement manager at McKinsey, or consultant at BCG.",
+   "key": "consulting_background",
+   "label": "Consulting background",
+   "description": "Prior consulting experience at top-tier firms such as McKinsey, BCG, Bain, or Big-4. Examples: Consultant at McKinsey, Analyst at BCG, Associate at Bain, or Manager at a Big-4 firm.",
    "weight": 2,
    "required": false
   },
   {
-   "key": "tier_1_undergrad_or_top_mba",
+   "key": "stakeholder_management",
+   "label": "Stakeholder management",
+   "description": "Demonstrated ability to align executives, customers, and engineering to ship products. Examples: led cross-functional launches with C-suite sponsorship, coordinated customer-facing roadmap sessions, or drove engineering delivery with executive alignment.",
+   "weight": 2,
+   "required": false
+  },
+  {
+   "key": "b2b_saas_fintech_experience",
+   "label": "B2B SaaS / fintech PM",
+   "description": "Product management experience in B2B SaaS or fintech environments. Examples: PM at a B2B SaaS company, fintech product lead, or enterprise software PM serving mid-market or enterprise clients.",
+   "weight": 2,
+   "required": false
+  },
+  {
+   "key": "tier_one_undergrad_or_top_mba",
    "label": "Tier-1 UG / top MBA",
-   "description": "Holds a tier-1 undergraduate degree (e.g., IIT, BITS, top-5 NIT, SRCC) or a top MBA. Examples: B.Tech from IIT Bombay, BITS Pilani, or MBA from IIM Ahmedabad.",
+   "description": "Holds a degree from a tier-1 undergraduate institution such as IIT, BITS, or a top NIT, or holds a top MBA from IIM or ISB. Examples: B.Tech IIT Bombay, MBA IIM Ahmedabad, BITS Pilani.",
    "weight": 2,
    "required": false
   },
   {
-   "key": "standout_academics_or_ai_projects",
-   "label": "Academics or AI projects",
-   "description": "Demonstrable standout academic record (e.g., high GPA, academic awards) or real-world AI project experience. Examples: published research on LLMs, Kaggle competition rank, or deployed machine-learning models in production.",
+   "key": "total_experience_4_to_8_years",
+   "label": "4\u20138 years experience",
+   "description": "Total professional experience falls within the 4\u20138 year range. Examples: 5 years total experience, 7 years of cumulative work history, or 6 years including consulting and product roles.",
    "weight": 2,
    "required": false
   },
   {
-   "key": "customer_facing_cxo_projects",
-   "label": "CXO-facing",
-   "description": "Experience working directly with customer leaders and CXOs to execute projects. Examples: leading client workshops with a bank's CTO, or delivering solution rollouts with an insurer's CEO.",
-   "weight": 3,
+   "key": "product_strategy_roadmap_ownership",
+   "label": "Roadmap ownership",
+   "description": "Experience owning product strategy, roadmap, and prioritization. Examples: led quarterly roadmap planning, defined product strategy for an enterprise line, or owned prioritization frameworks for a product suite.",
+   "weight": 1,
+   "required": false
+  },
+  {
+   "key": "measuring_adoption",
+   "label": "Measuring adoption",
+   "description": "Tracked and improved product adoption metrics after shipping. Examples: increased feature adoption by 20%, improved DAU/MAU for an AI tool, or owned adoption KPIs for an enterprise product.",
+   "weight": 1,
    "required": false
   },
   {
    "key": "structured_problem_solving",
    "label": "Structured problem solving",
-   "description": "Demonstrated ability to apply structured problem-solving frameworks to business challenges. Examples: case-interview style analysis, MECE frameworks, or documented problem-solving playbooks in prior roles.",
-   "weight": 2,
-   "required": false
-  },
-  {
-   "key": "basic_python_sql",
-   "label": "Python / SQL",
-   "description": "Proficiency in basic Python and SQL for data manipulation or analysis. Examples: writing SQL queries for reporting, or using Python libraries such as Pandas for data cleaning.",
-   "weight": 2,
-   "required": false
-  },
-  {
-   "key": "generative_ai_interest",
-   "label": "GenAI interest",
-   "description": "Evidence of a genuine interest in generative AI, such as self-study, side projects, or thought leadership. Examples: building LLM-powered prototypes, publishing blogs on prompt engineering, or completing GenAI certifications.",
-   "weight": 2,
-   "required": false
-  },
-  {
-   "key": "hindi_or_indian_language",
-   "label": "Indian language",
-   "description": "Proficiency in Hindi or another Indian language. Examples: fluent Hindi speaker, or listed proficiency in Bengali, Tamil, etc., on the resume.",
+   "description": "Demonstrated structured problem-solving ability, often associated with consulting or strategy backgrounds. Examples: led MECE-style analyses, structured market-entry frameworks, or root-cause analyses for product issues.",
    "weight": 1,
    "required": false
   },
   {
-   "key": "2_to_6_years_experience",
-   "label": "2\u20136 years experience",
-   "description": "Between 2 and 6 years of total experience in consulting, strategy, product, or solutions roles. Examples: 4 years as a strategy associate, or 3 years in a product manager role at a tech firm.",
+   "key": "sql_proficiency",
+   "label": "SQL",
+   "description": "Proficiency in SQL for data analysis and product decisions. Examples: wrote SQL queries to analyze user behavior, extracted insights from production databases, or used SQL for A/B test analysis.",
    "weight": 1,
+   "required": false
+  },
+  {
+   "key": "practical_llm_building_details",
+   "label": "LLM evals & guardrails",
+   "description": "Familiarity with practical LLM implementation details such as guardrails, latency optimization, or model selection. Examples: reduced LLM latency by tuning prompts, implemented guardrails for toxic outputs, or selected models for cost-performance tradeoffs.",
+   "weight": 1,
+   "required": false
+  },
+  {
+   "key": "pm_experience_at_least_2_years",
+   "label": "2+ years as a PM",
+   "description": "At least 2 years of experience specifically in a Product Manager role. Examples: 3 years as a Product Manager, 2+ years in PM title, or 24 months leading product delivery.",
+   "weight": 2,
    "required": false
   }
  ],
  "candidates": [
   {
-   "id": "demo-rohan",
-   "name": "Rohan Malhotra",
-   "headline": "Strategy & GTM \u00b7 ex-BCG \u00b7 AI and BFSI",
-   "location": "Gurugram, India",
+   "id": "demo-aditya",
+   "name": "Aditya Menon",
+   "headline": "Product Manager \u00b7 Voice & Generative AI \u00b7 ex-EY",
+   "location": "Bengaluru, India",
    "applied": "2026-11-03"
   },
   {
    "id": "demo-ananya",
    "name": "Ananya Iyer",
-   "headline": "Strategy, CEO's Office \u00b7 Private bank",
+   "headline": "Product Manager \u00b7 B2B payments (ex-McKinsey)",
    "location": "Mumbai, India",
    "applied": "2026-11-04"
   },
   {
    "id": "demo-karthik",
    "name": "Karthik Raman",
-   "headline": "AI Engineer \u00b7 LLM agents",
+   "headline": "ML Engineer \u00b7 LLM agents",
    "location": "Bengaluru, India",
    "applied": "2026-11-05"
   },
   {
    "id": "demo-neha",
    "name": "Neha Kapoor",
-   "headline": "Consultant \u00b7 Financial Services Risk",
+   "headline": "Associate Product Manager \u00b7 Consumer app",
    "location": "Delhi NCR, India",
    "applied": "2026-11-06"
   },
   {
    "id": "demo-arjun",
    "name": "Arjun Nair",
-   "headline": "Systems Engineer",
+   "headline": "IT Project Manager",
    "location": "Pune, India",
    "applied": "2026-11-07"
   },
   {
    "id": "demo-priya",
    "name": "Priya Deshmukh",
-   "headline": "Solutions Lead \u00b7 Conversational AI",
+   "headline": "Senior PM \u00b7 GenAI copilot for B2B SaaS",
    "location": "Bengaluru, India",
    "applied": "2026-11-08"
   },
   {
    "id": "demo-siddharth",
    "name": "Siddharth Rao",
-   "headline": "Product \u00b7 Fintech (ex-McKinsey)",
+   "headline": "Consultant \u00b7 BCG",
    "location": "Mumbai, India",
    "applied": "2026-11-09"
   },
   {
    "id": "demo-meera",
    "name": "Meera Pillai",
-   "headline": "Recent graduate",
+   "headline": "Product Designer",
    "location": "Kochi, India",
    "applied": "2026-11-10"
   },
   {
    "id": "demo-vikram",
    "name": "Vikram Sethi",
-   "headline": "Investment Banking Analyst",
-   "location": "Mumbai, India",
+   "headline": "Founder's Office \u00b7 AI startup",
+   "location": "Gurugram, India",
    "applied": "2026-11-11"
   },
   {
    "id": "demo-fatima",
    "name": "Fatima Sheikh",
-   "headline": "Product Manager \u00b7 Insurtech GenAI",
+   "headline": "Technical Program Manager \u00b7 AI infrastructure",
    "location": "Hyderabad, India",
    "applied": "2026-11-12"
   },
   {
    "id": "demo-rahul",
    "name": "Rahul Verma",
-   "headline": "Branch Sales Manager",
+   "headline": "Product Manager \u00b7 EdTech",
    "location": "Lucknow, India",
    "applied": "2026-11-13"
   },
   {
    "id": "demo-aditi",
    "name": "Aditi Joshi",
-   "headline": "Consultant \u00b7 Government digital programmes",
+   "headline": "MBA graduate \u00b7 Product intern",
    "location": "Delhi NCR, India",
    "applied": "2026-11-14"
   },
   {
    "id": "demo-nikhil",
    "name": "Nikhil Bansal",
-   "headline": "Data Scientist \u00b7 Credit Risk",
+   "headline": "Product Analyst \u00b7 E-commerce",
    "location": "Bengaluru, India",
    "applied": "2026-11-15"
   },
@@ -197,7 +197,7 @@
   {
    "id": "demo-kabir",
    "name": "Kabir Anand",
-   "headline": "Strategy Analyst",
+   "headline": "Associate Product Manager",
    "location": "Delhi NCR, India",
    "applied": "2026-11-17"
   }

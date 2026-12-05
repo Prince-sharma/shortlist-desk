@@ -1,39 +1,51 @@
 {
- "rubric": "f3e149972d",
- "current_role": "Systems Engineer @ Infosys",
- "years_experience": 3.0,
- "education": "B.E., Information Technology, Pune Institute of Computer Technology",
+ "rubric": "be45793f5e",
+ "current_role": "Project Manager @ Large IT services firm",
+ "years_experience": 8.0,
+ "education": "B.E. Information Technology, Pune Institute of Computer Technology",
  "location": "Pune, India",
  "signals": {
-  "consulting_experience_financial_services": {
+  "shipped_ai_llm_features_to_users": {
    "value": false,
    "evidence": ""
   },
-  "strategy_ceo_office_large_financial": {
+  "hands_on_ai_projects": {
    "value": false,
    "evidence": ""
   },
-  "hands_on_bfsi_experience": {
-   "value": true,
-   "evidence": "Maintain batch jobs and SQL reports for a European bank's core banking platform"
-  },
-  "tech_forward_ai_startup": {
+  "consulting_background": {
    "value": false,
    "evidence": ""
   },
-  "top_consulting_firm": {
+  "stakeholder_management": {
    "value": false,
    "evidence": ""
   },
-  "tier_1_undergrad_or_top_mba": {
+  "b2b_saas_fintech_experience": {
+   "value": false,
+   "evidence": "Manage delivery of core-banking upgrades for European banks"
+  },
+  "tier_one_undergrad_or_top_mba": {
+   "value": false,
+   "evidence": "B.E., Information Technology, Pune Institute of Computer Technology"
+  },
+  "total_experience_4_to_8_years": {
+   "value": false,
+   "evidence": "2017 \u2013 Present (8 years)"
+  },
+  "product_strategy_roadmap_ownership": {
    "value": false,
    "evidence": ""
   },
-  "standout_academics_or_ai_projects": {
+  "prd_authoring": {
    "value": false,
    "evidence": ""
   },
-  "customer_facing_cxo_projects": {
+  "working_with_engineering_design": {
+   "value": false,
+   "evidence": ""
+  },
+  "measuring_adoption": {
    "value": false,
    "evidence": ""
   },
@@ -41,24 +53,20 @@
    "value": false,
    "evidence": ""
   },
-  "basic_python_sql": {
-   "value": false,
-   "evidence": "Skills listed include SQL, but no evidence of Python usage in the experience or skills sections"
-  },
-  "generative_ai_interest": {
-   "value": false,
-   "evidence": ""
-  },
-  "hindi_or_indian_language": {
-   "value": false,
-   "evidence": ""
-  },
-  "2_to_6_years_experience": {
+  "sql_proficiency": {
    "value": true,
-   "evidence": "Systems Engineer at Infosys from 2022 \u2013 Present (3 years as of 2025)"
+   "evidence": "SQL (basic)"
+  },
+  "practical_llm_building_details": {
+   "value": false,
+   "evidence": ""
+  },
+  "pm_experience_at_least_2_years": {
+   "value": true,
+   "evidence": "Project Manager \u00b7 Large IT services firm 2017 \u2013 Present"
   }
  },
- "highlights": "Supports a European bank's core banking platform with batch jobs and SQL reports, and has automated manual reconciliation reports using shell scripts.",
- "concerns": "",
+ "highlights": "8 years of experience as an IT Project Manager delivering core-banking upgrades for European banks with a team of 25, holding a PMP certification and basic SQL skills.",
+ "concerns": "8 years of experience exceeds the 4-8 year target range; no evidence of AI/LLM work, product strategy, PRD authoring, or stakeholder management with executives/customers.",
  "injection": ""
 }

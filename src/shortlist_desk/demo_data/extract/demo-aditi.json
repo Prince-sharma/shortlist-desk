@@ -1,39 +1,51 @@
 {
- "rubric": "f3e149972d",
- "current_role": "Senior Consultant, Government & Public Sector @ EY",
- "years_experience": 4.0,
+ "rubric": "be45793f5e",
+ "current_role": "Product Management Intern @ E-commerce marketplace",
+ "years_experience": 0.25,
  "education": "MBA (PGDM), XLRI Jamshedpur; B.Sc. Economics, Fergusson College, Pune",
  "location": "Delhi NCR, India",
  "signals": {
-  "consulting_experience_financial_services": {
+  "shipped_ai_llm_features_to_users": {
    "value": false,
    "evidence": ""
   },
-  "strategy_ceo_office_large_financial": {
+  "hands_on_ai_projects": {
    "value": false,
    "evidence": ""
   },
-  "hands_on_bfsi_experience": {
+  "consulting_background": {
    "value": false,
    "evidence": ""
   },
-  "tech_forward_ai_startup": {
+  "stakeholder_management": {
    "value": false,
    "evidence": ""
   },
-  "top_consulting_firm": {
+  "b2b_saas_fintech_experience": {
    "value": false,
    "evidence": ""
   },
-  "tier_1_undergrad_or_top_mba": {
-   "value": false,
-   "evidence": "B.Sc. Economics, Fergusson College, Pune; MBA (PGDM), XLRI Jamshedpur"
+  "tier_one_undergrad_or_top_mba": {
+   "value": true,
+   "evidence": "MBA (PGDM), XLRI Jamshedpur"
   },
-  "standout_academics_or_ai_projects": {
+  "total_experience_4_to_8_years": {
+   "value": false,
+   "evidence": "Recent MBA graduate with a product-management internship; 3 years of undergrad education only"
+  },
+  "product_strategy_roadmap_ownership": {
    "value": false,
    "evidence": ""
   },
-  "customer_facing_cxo_projects": {
+  "prd_authoring": {
+   "value": false,
+   "evidence": ""
+  },
+  "working_with_engineering_design": {
+   "value": false,
+   "evidence": ""
+  },
+  "measuring_adoption": {
    "value": false,
    "evidence": ""
   },
@@ -41,24 +53,20 @@
    "value": false,
    "evidence": ""
   },
-  "basic_python_sql": {
+  "sql_proficiency": {
+   "value": false,
+   "evidence": "SQL (basic)"
+  },
+  "practical_llm_building_details": {
    "value": false,
    "evidence": ""
   },
-  "generative_ai_interest": {
+  "pm_experience_at_least_2_years": {
    "value": false,
-   "evidence": ""
-  },
-  "hindi_or_indian_language": {
-   "value": true,
-   "evidence": "Hindi, Marathi, English"
-  },
-  "2_to_6_years_experience": {
-   "value": true,
-   "evidence": "Senior Consultant, Government & Public Sector \u00b7 EY 2021 \u2013 Present (4 years)"
+   "evidence": "Product Management Intern for Apr \u2013 Jun 2025 only"
   }
  },
- "highlights": "Runs a programme office for a state citizen-services digital mission coordinating 14 departments and reporting to the Chief Secretary, and built the business case for an AI grievance-routing pilot in Hindi and English.",
- "concerns": "",
+ "highlights": "Recent MBA graduate from XLRI with a brief product-management internship at an e-commerce marketplace, where she proposed a search-ranking tweak that yielded +2% add-to-cart in an A/B test.",
+ "concerns": "Very limited professional experience (only a 3-month internship); no evidence of shipping AI/LLM features, PM role beyond internship, or B2B SaaS/fintech background.",
  "injection": ""
 }

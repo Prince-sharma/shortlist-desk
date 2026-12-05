@@ -1,64 +1,72 @@
 {
- "rubric": "f3e149972d",
- "current_role": "Product Manager, Claims \u00b7 Coverly",
- "years_experience": 5.0,
+ "rubric": "be45793f5e",
+ "current_role": "Technical Program Manager, AI Infrastructure @ Global cloud provider",
+ "years_experience": 8.0,
  "education": "B.Tech, Computer Science, National Institute of Technology, Warangal",
  "location": "Hyderabad, India",
  "signals": {
-  "consulting_experience_financial_services": {
+  "shipped_ai_llm_features_to_users": {
    "value": false,
    "evidence": ""
   },
-  "strategy_ceo_office_large_financial": {
+  "hands_on_ai_projects": {
    "value": false,
    "evidence": ""
   },
-  "hands_on_bfsi_experience": {
-   "value": true,
-   "evidence": "Product Manager, Claims at Coverly (insurtech); Business Analyst at TCS working on requirements for a policy-admin system for a UK insurer."
-  },
-  "tech_forward_ai_startup": {
-   "value": true,
-   "evidence": "Product Manager shipping GenAI features for insurance claims at Coverly (insurtech GenAI); launched a GenAI claims copilot."
-  },
-  "top_consulting_firm": {
+  "consulting_background": {
    "value": false,
    "evidence": ""
   },
-  "tier_1_undergrad_or_top_mba": {
+  "stakeholder_management": {
    "value": true,
-   "evidence": "B.Tech, Computer Science, National Institute of Technology, Warangal"
+   "evidence": ""
   },
-  "standout_academics_or_ai_projects": {
-   "value": true,
-   "evidence": "Launched a GenAI claims copilot (summaries + fraud cues) used by 400 adjusters; cut cycle time 22%."
-  },
-  "customer_facing_cxo_projects": {
+  "b2b_saas_fintech_experience": {
    "value": false,
-   "evidence": "Ran discovery with insurer partners' heads of claims; defined success metrics and rollout plans."
+   "evidence": ""
+  },
+  "tier_one_undergrad_or_top_mba": {
+   "value": false,
+   "evidence": ""
+  },
+  "total_experience_4_to_8_years": {
+   "value": true,
+   "evidence": ""
+  },
+  "product_strategy_roadmap_ownership": {
+   "value": false,
+   "evidence": ""
+  },
+  "prd_authoring": {
+   "value": false,
+   "evidence": ""
+  },
+  "working_with_engineering_design": {
+   "value": true,
+   "evidence": ""
+  },
+  "measuring_adoption": {
+   "value": false,
+   "evidence": ""
   },
   "structured_problem_solving": {
    "value": false,
    "evidence": ""
   },
-  "basic_python_sql": {
+  "sql_proficiency": {
    "value": true,
-   "evidence": "Skills: SQL, Python (basic)"
+   "evidence": ""
   },
-  "generative_ai_interest": {
-   "value": true,
-   "evidence": "Product manager shipping GenAI features for insurance claims; launched a GenAI claims copilot; skills include LLM prompt design."
+  "practical_llm_building_details": {
+   "value": false,
+   "evidence": ""
   },
-  "hindi_or_indian_language": {
-   "value": true,
-   "evidence": "Skills & Languages: Urdu, Hindi, Telugu, English"
-  },
-  "2_to_6_years_experience": {
-   "value": true,
-   "evidence": "2022 \u2013 Present (3 years) as Product Manager; 2019 \u2013 2022 (3 years) as Business Analyst; total ~5 years."
+  "pm_experience_at_least_2_years": {
+   "value": false,
+   "evidence": ""
   }
  },
- "highlights": "Product Manager at an insurtech GenAI company shipping a GenAI claims copilot used by 400 adjusters, reducing cycle time 22%. Holds a B.Tech from NIT Warangal and has BFSI product/analyst experience at an insurtech and a UK insurer project.",
- "concerns": "",
+ "highlights": "Coordinates cross-team programmes for model-serving capacity across four regions and owns launch readiness and incident reviews for the inference platform; prior business analyst experience at Tata Consultancy Services.",
+ "concerns": "No explicit product management title or PRD/strategy evidence; AI infrastructure role is technical program management rather than product management; no shipped AI/LLM features to end users evidenced.",
  "injection": ""
 }

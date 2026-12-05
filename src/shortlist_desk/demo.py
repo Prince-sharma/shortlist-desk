@@ -9,7 +9,7 @@ from importlib import resources as ir
 from . import resumes
 from .core import Workspace, _write_json
 
-SLUG = "demo-enterprise-ai-strategist"
+SLUG = "demo-senior-product-manager"
 
 
 def seed(ws: Workspace) -> str:
@@ -32,7 +32,7 @@ def seed(ws: Workspace) -> str:
     plan = "demo-plan"
     stages = [{"id": "st-review", "title": "Application Review", "order": 1, "plan_id": plan},
               {"id": "st-screen", "title": "Hiring Manager Screen", "order": 2, "plan_id": plan},
-              {"id": "st-onsite", "title": "Case Interview", "order": 3, "plan_id": plan}]
+              {"id": "st-onsite", "title": "Product Interview", "order": 3, "plan_id": plan}]
     cfg = p.cfg
     cfg.update(slug=SLUG, criteria=meta["criteria"], job_description=meta["job_description"], rubric=meta["rubric"],
                stages=stages, advance_stage=stages[1], demo=True)

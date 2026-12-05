@@ -1,64 +1,72 @@
 {
- "rubric": "f3e149972d",
- "current_role": "Consultant \u00b7 Financial Services Risk Advisory \u00b7 Deloitte India",
- "years_experience": 4.0,
- "education": "B.Com (Hons), Lady Shri Ram College for Women, Delhi; CFA Level II, CFA Institute",
+ "rubric": "be45793f5e",
+ "current_role": "Associate Product Manager \u00b7 Consumer app @ Consumer food-delivery app",
+ "years_experience": 2.0,
+ "education": "B.Tech, Information Technology, Guru Gobind Singh Indraprastha University",
  "location": "Delhi NCR, India",
  "signals": {
-  "consulting_experience_financial_services": {
+  "shipped_ai_llm_features_to_users": {
+   "value": false,
+   "evidence": ""
+  },
+  "hands_on_ai_projects": {
+   "value": false,
+   "evidence": ""
+  },
+  "consulting_background": {
+   "value": false,
+   "evidence": ""
+  },
+  "stakeholder_management": {
+   "value": false,
+   "evidence": ""
+  },
+  "b2b_saas_fintech_experience": {
+   "value": false,
+   "evidence": ""
+  },
+  "tier_one_undergrad_or_top_mba": {
+   "value": false,
+   "evidence": ""
+  },
+  "total_experience_4_to_8_years": {
+   "value": false,
+   "evidence": ""
+  },
+  "product_strategy_roadmap_ownership": {
+   "value": false,
+   "evidence": ""
+  },
+  "prd_authoring": {
    "value": true,
-   "evidence": "Consultant, Financial Services Risk Advisory \u00b7 Deloitte India; serving insurers and NBFCs; led workstreams for life insurers and designed model-risk framework for an NBFC's AI credit-scoring model"
+   "evidence": "Wrote PRDs for the referral programme"
   },
-  "strategy_ceo_office_large_financial": {
-   "value": false,
-   "evidence": ""
-  },
-  "hands_on_bfsi_experience": {
-   "value": false,
-   "evidence": ""
-  },
-  "tech_forward_ai_startup": {
-   "value": false,
-   "evidence": ""
-  },
-  "top_consulting_firm": {
-   "value": false,
-   "evidence": ""
-  },
-  "tier_1_undergrad_or_top_mba": {
-   "value": false,
-   "evidence": ""
-  },
-  "standout_academics_or_ai_projects": {
-   "value": false,
-   "evidence": ""
-  },
-  "customer_facing_cxo_projects": {
+  "working_with_engineering_design": {
    "value": true,
-   "evidence": "presented weekly to CFOs and CROs"
+   "evidence": "worked with design and engineering on rollout"
+  },
+  "measuring_adoption": {
+   "value": false,
+   "evidence": ""
   },
   "structured_problem_solving": {
-   "value": true,
-   "evidence": "Led workstreams; designed a model-risk framework; mapped RBI guidelines to controls"
-  },
-  "basic_python_sql": {
-   "value": true,
-   "evidence": "Python (basic)"
-  },
-  "generative_ai_interest": {
    "value": false,
    "evidence": ""
   },
-  "hindi_or_indian_language": {
+  "sql_proficiency": {
    "value": true,
-   "evidence": "Hindi, English"
+   "evidence": "SQL"
   },
-  "2_to_6_years_experience": {
+  "practical_llm_building_details": {
+   "value": false,
+   "evidence": ""
+  },
+  "pm_experience_at_least_2_years": {
    "value": true,
-   "evidence": "2021 \u2013 Present (4 years as of 2025)"
+   "evidence": "Associate Product Manager, Growth 2023 \u2013 Present; Product Analyst 2022 \u2013 2023"
   }
  },
- "highlights": "Risk and regulatory consultant with 4 years at Deloitte India advising life insurers and NBFCs on IFRS 17, actuarial controls, and model-risk frameworks; presents to CFOs/CROs and manages a 12-person offshore team.",
+ "highlights": "Associate PM with 2 years of experience in a consumer food-delivery app, running 30+ A/B tests on cart/checkout flows, writing PRDs for referral programs, and collaborating with design and engineering on rollouts.",
  "concerns": "",
  "injection": ""
 }

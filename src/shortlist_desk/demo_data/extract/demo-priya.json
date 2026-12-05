@@ -1,64 +1,72 @@
 {
- "rubric": "f3e149972d",
- "current_role": "Solutions Lead \u00b7 Conversational AI @ Voxa AI",
+ "rubric": "be45793f5e",
+ "current_role": "Senior Product Manager, AI Copilot @ Supportly",
  "years_experience": 6.0,
- "education": "B.E., Electrical & Electronics, BITS Pilani, Goa Campus",
+ "education": "B.E., Electrical & Electronics, BITS Pilani",
  "location": "Bengaluru, India",
  "signals": {
-  "consulting_experience_financial_services": {
+  "shipped_ai_llm_features_to_users": {
    "value": true,
-   "evidence": "Associate, Technology Consulting \u00b7 Accenture 2019 \u2013 2022; CRM implementation for a general insurer"
+   "evidence": "Took the agent copilot from prototype to GA: reply drafting, summaries and knowledge suggestions, now used by 1,100 customer teams."
   },
-  "strategy_ceo_office_large_financial": {
+  "hands_on_ai_projects": {
+   "value": true,
+   "evidence": "Defined the eval framework (golden sets, human review, online thumbs) and the guardrails for PII; Prototype prompt flows and retrieval changes myself in Python before handing them to engineering."
+  },
+  "consulting_background": {
+   "value": true,
+   "evidence": "Consultant \u00b7 Accenture Strategy 2019 \u2013 2022"
+  },
+  "stakeholder_management": {
+   "value": true,
+   "evidence": "Ran design-partner councils with heads of support at 12 enterprise customers; negotiated scope with sales and legal for regulated buyers."
+  },
+  "b2b_saas_fintech_experience": {
+   "value": true,
+   "evidence": "Senior Product Manager, AI Copilot \u00b7 Supportly (B2B SaaS, customer support)"
+  },
+  "tier_one_undergrad_or_top_mba": {
+   "value": true,
+   "evidence": "B.E., Electrical & Electronics, BITS Pilani"
+  },
+  "total_experience_4_to_8_years": {
+   "value": true,
+   "evidence": "2019 \u2013 Present (Consultant 2019-2022, Senior PM 2022-Present)"
+  },
+  "product_strategy_roadmap_ownership": {
    "value": false,
    "evidence": ""
   },
-  "hands_on_bfsi_experience": {
-   "value": true,
-   "evidence": "Pre-sales and deployment lead for voice and chat AI at banks and insurers; collections voice bot handling 1.2M calls/month for a bank"
-  },
-  "tech_forward_ai_startup": {
-   "value": true,
-   "evidence": "Solutions Lead \u00b7 Voxa AI (conversational AI startup)"
-  },
-  "top_consulting_firm": {
+  "prd_authoring": {
    "value": false,
    "evidence": ""
   },
-  "tier_1_undergrad_or_top_mba": {
+  "working_with_engineering_design": {
    "value": true,
-   "evidence": "B.E., Electrical & Electronics, BITS Pilani, Goa Campus"
+   "evidence": "Prototype prompt flows and retrieval changes myself in Python before handing them to engineering."
   },
-  "standout_academics_or_ai_projects": {
+  "measuring_adoption": {
    "value": false,
    "evidence": ""
-  },
-  "customer_facing_cxo_projects": {
-   "value": true,
-   "evidence": "ran discovery workshops with CXOs and heads of contact centres; leading client workshops with a bank's CTO implied by CXO workshops"
   },
   "structured_problem_solving": {
    "value": false,
    "evidence": ""
   },
-  "basic_python_sql": {
+  "sql_proficiency": {
    "value": true,
-   "evidence": "Wrote Python scripts and prompt flows for proofs of concept; Skills & Languages list Python, SQL"
+   "evidence": "SQL, Python, LLM evals, prompt design, Amplitude, Figma"
   },
-  "generative_ai_interest": {
+  "practical_llm_building_details": {
    "value": true,
-   "evidence": "Conversational AI startup; LLM prompt design; wrote prompt flows for proofs of concept"
+   "evidence": "Defined the guardrails for PII; Prototype prompt flows and retrieval changes myself in Python before handing them to engineering."
   },
-  "hindi_or_indian_language": {
+  "pm_experience_at_least_2_years": {
    "value": true,
-   "evidence": "Hindi, Marathi, English"
-  },
-  "2_to_6_years_experience": {
-   "value": false,
-   "evidence": "6 years of full-time experience (2019\u2013Present)"
+   "evidence": "Senior Product Manager, AI Copilot \u00b7 Supportly 2022 \u2013 Present"
   }
  },
- "highlights": "Solutions Lead at a conversational AI startup with direct pre-sales and deployment experience at banks and insurers, including running discovery workshops with CXOs and launching a Hindi/English collections voice bot handling 1.2M calls/month. Holds a B.E. from BITS Pilani and prior consulting experience at Accenture on CRM implementation for a general insurer.",
+ "highlights": "Shipped a GenAI copilot from prototype to GA serving 1,100 customer teams, defined LLM eval frameworks and PII guardrails, and has prior Accenture Strategy consulting experience at a tier-1 Indian engineering school (BITS Pilani).",
  "concerns": "",
  "injection": ""
 }

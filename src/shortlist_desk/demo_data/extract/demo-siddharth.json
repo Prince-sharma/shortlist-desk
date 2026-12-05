@@ -1,64 +1,72 @@
 {
- "rubric": "f3e149972d",
- "current_role": "Product Manager \u00b7 Payvista",
- "years_experience": 3.0,
- "education": "B.Tech, Mechanical Engineering, Indian Institute of Technology Bombay",
+ "rubric": "be45793f5e",
+ "current_role": "Consultant \u00b7 Boston Consulting Group",
+ "years_experience": 4.0,
+ "education": "MBA, Indian School of Business; B.Tech, Mechanical Engineering, National Institute of Technology, Trichy",
  "location": "Mumbai, India",
  "signals": {
-  "consulting_experience_financial_services": {
-   "value": true,
-   "evidence": "Business Analyst at McKinsey & Company; retail-banking transformation for a Middle-East bank and cost-transformation diagnostic for an Indian insurer"
+  "shipped_ai_llm_features_to_users": {
+   "value": false,
+   "evidence": "Built a GPT-based internal tool to summarise expert-call transcripts, now used across the Mumbai office. (internal tool, not shipped to end users as a Product Manager)"
   },
-  "strategy_ceo_office_large_financial": {
+  "hands_on_ai_projects": {
+   "value": true,
+   "evidence": "Built a GPT-based internal tool to summarise expert-call transcripts; sized 20 use cases and built the business case for two pilots."
+  },
+  "consulting_background": {
+   "value": true,
+   "evidence": "Consultant \u00b7 Boston Consulting Group 2021 \u2013 Present"
+  },
+  "stakeholder_management": {
    "value": false,
    "evidence": ""
   },
-  "hands_on_bfsi_experience": {
-   "value": true,
-   "evidence": "Product Manager at Payvista (fintech, lending); personal-loan onboarding funnel; approval-to-disbursal conversion"
-  },
-  "tech_forward_ai_startup": {
+  "b2b_saas_fintech_experience": {
    "value": false,
    "evidence": ""
   },
-  "top_consulting_firm": {
+  "tier_one_undergrad_or_top_mba": {
    "value": true,
-   "evidence": "Business Analyst at McKinsey & Company"
+   "evidence": "MBA, Indian School of Business; B.Tech, National Institute of Technology, Trichy"
   },
-  "tier_1_undergrad_or_top_mba": {
+  "total_experience_4_to_8_years": {
    "value": true,
-   "evidence": "B.Tech, Mechanical Engineering, Indian Institute of Technology Bombay"
+   "evidence": "Consultant \u00b7 Boston Consulting Group 2021 \u2013 Present (approximately 4 years as of current date)"
   },
-  "standout_academics_or_ai_projects": {
-   "value": true,
-   "evidence": "Institute silver medal; introduced an LLM-based document classifier cutting manual KYC review by 35%"
+  "product_strategy_roadmap_ownership": {
+   "value": false,
+   "evidence": ""
   },
-  "customer_facing_cxo_projects": {
-   "value": true,
-   "evidence": "Presented to the CEO and COO on retail-banking transformation for a Middle-East bank"
+  "prd_authoring": {
+   "value": false,
+   "evidence": ""
+  },
+  "working_with_engineering_design": {
+   "value": false,
+   "evidence": ""
+  },
+  "measuring_adoption": {
+   "value": false,
+   "evidence": ""
   },
   "structured_problem_solving": {
+   "value": true,
+   "evidence": "Strategy consultant with GenAI side projects; sized 20 use cases and built the business case for two pilots; commercial due diligence."
+  },
+  "sql_proficiency": {
    "value": false,
    "evidence": ""
   },
-  "basic_python_sql": {
-   "value": true,
-   "evidence": "SQL, Python (pandas)"
+  "practical_llm_building_details": {
+   "value": false,
+   "evidence": "Built a GPT-based internal tool to summarise expert-call transcripts (high-level description, no implementation details provided)"
   },
-  "generative_ai_interest": {
-   "value": true,
-   "evidence": "Introduced an LLM-based document classifier with the data team"
-  },
-  "hindi_or_indian_language": {
-   "value": true,
-   "evidence": "Hindi, Kannada, English"
-  },
-  "2_to_6_years_experience": {
-   "value": true,
-   "evidence": "2021 \u2013 2023 at McKinsey and 2023 \u2013 Present at Payvista; total ~3 years"
+  "pm_experience_at_least_2_years": {
+   "value": false,
+   "evidence": "Looking for a first product role; no Product Manager title or PM experience listed"
   }
  },
- "highlights": "Ex-McKinsey business analyst with a tier-1 IIT Bombay degree who now leads product at a fintech lender, improved conversion rates, and deployed an LLM-based KYC classifier; also presented to CEO/COO on retail-banking transformation.",
- "concerns": "",
+ "highlights": "Strategy consultant at BCG since 2021 with an MBA from ISB and B.Tech from NIT Trichy; built a GPT-based internal tool for transcript summarisation and conducted a GenAI opportunity scan for a large insurer. Seeking a first product role.",
+ "concerns": "No explicit Product Manager experience; AI work is limited to internal tools and consulting scans rather than shipped end-user products.",
  "injection": ""
 }

@@ -1,39 +1,51 @@
 {
- "rubric": "f3e149972d",
- "current_role": "Investment Banking Analyst @ Global investment bank",
+ "rubric": "be45793f5e",
+ "current_role": "Founder's Office \u00b7 AI startup",
  "years_experience": 3.0,
- "education": "B.Com (Hons), Shri Ram College of Commerce, Delhi",
- "location": "Mumbai, India",
+ "education": "MBA, Indian Institute of Management, Kozhikode; B.Com (Hons), Shri Ram College of Commerce, Delhi",
+ "location": "Gurugram, India",
  "signals": {
-  "consulting_experience_financial_services": {
+  "shipped_ai_llm_features_to_users": {
    "value": false,
    "evidence": ""
   },
-  "strategy_ceo_office_large_financial": {
+  "hands_on_ai_projects": {
    "value": false,
    "evidence": ""
   },
-  "hands_on_bfsi_experience": {
+  "consulting_background": {
    "value": true,
-   "evidence": ""
+   "evidence": "Analyst, Deals \u00b7 Big-4 consulting 2022 \u2013 2024"
   },
-  "tech_forward_ai_startup": {
+  "stakeholder_management": {
    "value": false,
    "evidence": ""
   },
-  "top_consulting_firm": {
+  "b2b_saas_fintech_experience": {
    "value": false,
    "evidence": ""
   },
-  "tier_1_undergrad_or_top_mba": {
+  "tier_one_undergrad_or_top_mba": {
    "value": true,
+   "evidence": "B.Com (Hons), Shri Ram College of Commerce, Delhi; MBA, Indian Institute of Management, Kozhikode"
+  },
+  "total_experience_4_to_8_years": {
+   "value": false,
+   "evidence": "3 years of full-time experience (2022\u2013Present)"
+  },
+  "product_strategy_roadmap_ownership": {
+   "value": false,
    "evidence": ""
   },
-  "standout_academics_or_ai_projects": {
-   "value": true,
+  "prd_authoring": {
+   "value": false,
+   "evidence": "wrote the first product specs"
+  },
+  "working_with_engineering_design": {
+   "value": false,
    "evidence": ""
   },
-  "customer_facing_cxo_projects": {
+  "measuring_adoption": {
    "value": false,
    "evidence": ""
   },
@@ -41,24 +53,20 @@
    "value": false,
    "evidence": ""
   },
-  "basic_python_sql": {
+  "sql_proficiency": {
+   "value": true,
+   "evidence": "Built a churn-risk dashboard in SQL and Metabase"
+  },
+  "practical_llm_building_details": {
    "value": false,
    "evidence": ""
   },
-  "generative_ai_interest": {
+  "pm_experience_at_least_2_years": {
    "value": false,
-   "evidence": ""
-  },
-  "hindi_or_indian_language": {
-   "value": true,
-   "evidence": ""
-  },
-  "2_to_6_years_experience": {
-   "value": true,
    "evidence": ""
   }
  },
- "highlights": "Investment banking analyst with hands-on BFSI experience executing M&A and capital-raise deals for banks and NBFCs, and a gold-medalist tier-1 undergraduate background from Shri Ram College of Commerce.",
- "concerns": "",
+ "highlights": "Big-4 consulting background followed by founder-office role at a seed-stage AI startup; built a churn-risk dashboard in SQL and Metabase, and wrote initial product specs for the first 40 paying customers.",
+ "concerns": "Only 3 years of full-time experience, falling outside the 4\u20138 year range; no explicit Product Manager title or 2+ years in a PM role; no evidence of shipping AI/LLM features to users or hands-on AI work.",
  "injection": ""
 }

@@ -58,7 +58,7 @@ You can mix the two. Sign in with Ashby and use an LLM API key, or the other way
 
 ## What it does
 
-You write what you'd tell a sharp recruiter ("ex-consultants with banking clients, ideally tier-1 undergrad, 3–6 years"). Shortlist Desk then:
+You write what you'd tell a sharp recruiter ("PMs who have shipped AI features, ideally ex-consulting, tier-1 college, 4–8 years"). Shortlist Desk then:
 
 1. **Drafts a rubric** of concrete, checkable signals from your criteria and the job description. You can edit it.
 2. **Reads every resume** in the Ashby jobs you pick and records, for each signal, whether it's present and the evidence.
@@ -66,7 +66,7 @@ You write what you'd tell a sharp recruiter ("ex-consultants with banking client
 4. **Gives you a review desk:** the resume on the left and the evidence on the right. One key advances or rejects, then you're on the next person.
    - **Advance (Y)** moves the candidate's application to the stage you chose, e.g. *Hiring Manager Screen*, in Ashby.
    - **Reject (N)** lets you write a comment, which is added verbatim to the candidate's **Ashby notes**. Nobody is auto-archived and no email is sent.
-5. **Finds people in plain language:** "anyone from Stripe or Razorpay who led a team". One model call turns that into editable filters over the signals already extracted, so no resume is re-read.
+5. **Finds people in plain language:** "ex-consultants who have shipped AI products, ideally from a tier-1 college". One model call turns that into editable filters over the signals already extracted, so no resume is re-read.
 
 ## The Claude route in detail
 

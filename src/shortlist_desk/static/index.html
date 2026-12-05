@@ -172,6 +172,7 @@ tr.rrow{cursor:pointer}tr.rrow:hover td{background:var(--bg)}td.nm{font-weight:6
 </div></div></div>
 
 <script>
+const grp=c=>!c.scored?"?":c.injection?"inj":(c.req_missing&&c.req_missing.length)?"req":c.tier;
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 async function api(p,b){const r=await fetch(p,b===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});const t=await r.text();let j;try{j=JSON.parse(t)}catch(e){j={error:t}}if(!r.ok)throw new Error(j.error||r.status);return j}
@@ -362,7 +363,7 @@ function viewReview(){document.body.classList.add("app");
  renderQueue();renderCand()}
 function renderQueue(){if(!showQ)return;let h=`<div class="qh"><b>${Q.ids.length}</b><span class="mute">in queue</span><span class="grow"></span><button class="x" id="qhide" title="Hide (Q)">⟨</button></div>${Q.hits?`<div class="ql"><b>${esc(Q.label)}</b><button class="x" id="qreset" title="Back to all candidates">✕</button></div>`:""}`,last="";
  Q.ids.forEach((id,i)=>{const c=byId(id),d=P.decisions[id];
-  if(!Q.hits&&c.tier!==last){last=c.tier;h+=`<div class="sec">${last==="?"?"Not scored":"Tier "+last} · ${P.candidates.filter(x=>x.tier===last).length}</div>`}
+  if(!Q.hits&&grp(c)!==last){last=grp(c);h+=`<div class="sec">${last==="?"?"Not scored":last==="inj"?"Flagged for review":last==="req"?"Missing a required signal":"Tier "+last} · ${P.candidates.filter(x=>grp(x)===last).length}</div>`}
   h+=`<div class="qi ${i===cur?"cur":""} ${d?"dec":""}" data-i="${i}"><span class="r">#${c.rank}</span><span class="tb t${c.tier}">${c.tier}</span><span class="n">${esc(c.name)}</span><span class="mark ${d?"m-"+d.decision:""}">${d?DM[d.decision]:""}</span></div>`});
  $("#queue").innerHTML=h;$("#qhide").onclick=toggleQ;$("#qreset")&&($("#qreset").onclick=resetQueue);
  $("#queue").querySelectorAll(".qi").forEach(e=>e.onclick=()=>{cur=+e.dataset.i;saveQ();renderQueue();renderCand()});

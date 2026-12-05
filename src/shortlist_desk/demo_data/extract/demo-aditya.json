@@ -1,0 +1,72 @@
+{
+ "rubric": "be45793f5e",
+ "current_role": "Product Manager \u2013 Voice & Generative AI \u00b7 Assura",
+ "years_experience": 6.0,
+ "education": "MBA, Indian Institute of Management, Indore; B.Tech, Chemical Engineering, Indian Institute of Technology, Roorkee",
+ "location": "Bengaluru, India",
+ "signals": {
+  "shipped_ai_llm_features_to_users": {
+   "value": true,
+   "evidence": "Launched an LLM voice agent for motor and health renewals; handled 19,000+ leads and saved ~2,400 advisor hours at a 6% monthly conversion rate."
+  },
+  "hands_on_ai_projects": {
+   "value": true,
+   "evidence": "Owns an LLM voice-agent product line end to end: build-vs-buy, agent design, evals, guardrails and launch in a regulated market; tuned turn-taking and prompt caching to bring response latency under 600 ms; ran weekly evals on live call transcripts; fixed a turn-taking rule with a script-wide guardra"
+  },
+  "consulting_background": {
+   "value": true,
+   "evidence": "Senior Consultant, Product & Technology \u00b7 Ernst & Young (EY) 2022 \u2013 2024"
+  },
+  "stakeholder_management": {
+   "value": true,
+   "evidence": "align a 50-person team across engineering, CRM, design, compliance and the business heads; Ran client workshops with VPs of sales and finance to scope a lead-to-cash integration; product owner for a 14-person delivery team."
+  },
+  "b2b_saas_fintech_experience": {
+   "value": true,
+   "evidence": "Product Manager \u2013 Voice & Generative AI \u00b7 Assura (insurance marketplace, GCC) 2025 \u2013 Present; Product Manager \u00b7 Lendwise (digital lending NBFC) 2024 \u2013 2025"
+  },
+  "tier_one_undergrad_or_top_mba": {
+   "value": true,
+   "evidence": "B.Tech, Chemical Engineering, Indian Institute of Technology, Roorkee; MBA, Indian Institute of Management, Indore"
+  },
+  "total_experience_4_to_8_years": {
+   "value": true,
+   "evidence": "~6 years across generative AI, insurtech, lending and a bootstrapped 0\u21921 venture"
+  },
+  "product_strategy_roadmap_ownership": {
+   "value": true,
+   "evidence": "Own the AI roadmap and KPIs across renewals, new leads and checkout drop-offs; Prioritised the roadmap with credit, risk and operations leads"
+  },
+  "prd_authoring": {
+   "value": true,
+   "evidence": "wrote 12 PRDs and ran sprint reviews with the CTO"
+  },
+  "working_with_engineering_design": {
+   "value": true,
+   "evidence": "align a 50-person team across engineering, CRM, design, compliance and the business heads; partnered with engineering on AI feature delivery; worked with UX on design handoffs"
+  },
+  "measuring_adoption": {
+   "value": true,
+   "evidence": "saved ~2,400 advisor hours at a 6% monthly conversion rate; cutting early hang-ups 8%"
+  },
+  "structured_problem_solving": {
+   "value": true,
+   "evidence": "Ran build-vs-buy across three vendor pilots, then built the platform in-house; moved from an STT\u2013LLM\u2013TTS pipeline to a speech-to-speech model and tuned turn-taking and prompt caching"
+  },
+  "sql_proficiency": {
+   "value": true,
+   "evidence": "SQL, Python (basic), BigQuery"
+  },
+  "practical_llm_building_details": {
+   "value": true,
+   "evidence": "tuned turn-taking and prompt caching to bring response latency under 600 ms; ran weekly evals on live call transcripts; fixed a turn-taking rule with a script-wide guardrail; LLM evals, prompt design, guardrails, RAG, speech-to-speech models"
+  },
+  "pm_experience_at_least_2_years": {
+   "value": true,
+   "evidence": "Product Manager \u2013 Voice & Generative AI \u00b7 Assura 2025 \u2013 Present; Product Manager \u00b7 Lendwise 2024 \u2013 2025; Co-founder & Product Lead \u00b7 Prepwise 2018 \u2013 2021"
+  }
+ },
+ "highlights": "Shipped an LLM voice agent to 19,000+ leads in a regulated insurance market, tuning latency under 600 ms and cutting early hang-ups 8% via guardrails; holds an MBA from IIM Indore and a B.Tech from IIT Roorkee, with prior consulting experience at EY.",
+ "concerns": "",
+ "injection": ""
+}

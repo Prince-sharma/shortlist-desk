@@ -1,64 +1,72 @@
 {
- "rubric": "f3e149972d",
- "current_role": "Branch Sales Manager @ Large public-sector bank",
- "years_experience": 6.0,
- "education": "B.A. Economics, University of Lucknow",
+ "rubric": "be45793f5e",
+ "current_role": "Product Manager \u00b7 K-12 learning app",
+ "years_experience": 4.0,
+ "education": "B.Tech, Civil Engineering, National Institute of Technology, Allahabad",
  "location": "Lucknow, India",
  "signals": {
-  "consulting_experience_financial_services": {
+  "shipped_ai_llm_features_to_users": {
    "value": false,
    "evidence": ""
   },
-  "strategy_ceo_office_large_financial": {
+  "hands_on_ai_projects": {
    "value": false,
    "evidence": ""
   },
-  "hands_on_bfsi_experience": {
+  "consulting_background": {
+   "value": false,
+   "evidence": ""
+  },
+  "stakeholder_management": {
    "value": true,
-   "evidence": "Branch Sales Manager at Large public-sector bank; selling home and gold loans"
+   "evidence": "Work with content, design and engineering teams on quarterly roadmaps."
   },
-  "tech_forward_ai_startup": {
+  "b2b_saas_fintech_experience": {
    "value": false,
    "evidence": ""
   },
-  "top_consulting_firm": {
+  "tier_one_undergrad_or_top_mba": {
+   "value": false,
+   "evidence": "B.Tech, Civil Engineering, National Institute of Technology, Allahabad"
+  },
+  "total_experience_4_to_8_years": {
+   "value": true,
+   "evidence": "2021 \u2013 Present (4 years as of 2025)"
+  },
+  "product_strategy_roadmap_ownership": {
+   "value": true,
+   "evidence": "Own the practice-and-assessment module; Work with content, design and engineering teams on quarterly roadmaps."
+  },
+  "prd_authoring": {
    "value": false,
    "evidence": ""
   },
-  "tier_1_undergrad_or_top_mba": {
-   "value": false,
-   "evidence": "B.A. Economics, University of Lucknow"
+  "working_with_engineering_design": {
+   "value": true,
+   "evidence": "Work with content, design and engineering teams on quarterly roadmaps."
   },
-  "standout_academics_or_ai_projects": {
-   "value": false,
-   "evidence": ""
-  },
-  "customer_facing_cxo_projects": {
-   "value": false,
-   "evidence": ""
+  "measuring_adoption": {
+   "value": true,
+   "evidence": "raised weekly retention 6 pts"
   },
   "structured_problem_solving": {
    "value": false,
    "evidence": ""
   },
-  "basic_python_sql": {
-   "value": false,
-   "evidence": ""
-  },
-  "generative_ai_interest": {
-   "value": false,
-   "evidence": ""
-  },
-  "hindi_or_indian_language": {
+  "sql_proficiency": {
    "value": true,
-   "evidence": "Skills & Languages: Hindi, English"
+   "evidence": "SQL"
   },
-  "2_to_6_years_experience": {
+  "practical_llm_building_details": {
    "value": false,
-   "evidence": "6 years of experience (2018 \u2013 Present)"
+   "evidence": ""
+  },
+  "pm_experience_at_least_2_years": {
+   "value": true,
+   "evidence": "Product Manager \u00b7 K-12 learning app 2021 \u2013 Present"
   }
  },
- "highlights": "6 years of hands-on retail banking sales experience leading a team of 6 relationship officers and achieving 120% of annual target in FY24 at a large public-sector bank; proficient in Hindi and English.",
- "concerns": "",
+ "highlights": "Owns the practice-and-assessment module used by 1.5M students and raised weekly retention by 6 points; collaborates with content, design, and engineering on quarterly roadmaps.",
+ "concerns": "NIT Allahabad is not a tier-1 undergrad institution per the rubric; no evidence of AI/LLM feature shipping, PRD authoring, or B2B SaaS/fintech experience.",
  "injection": ""
 }

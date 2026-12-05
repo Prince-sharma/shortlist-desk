@@ -1,64 +1,72 @@
 {
- "rubric": "f3e149972d",
+ "rubric": "be45793f5e",
  "current_role": "Customer Success Lead \u00b7 B2B SaaS",
- "years_experience": 5.0,
- "education": "B.Tech, ECE, JNTU Hyderabad",
+ "years_experience": 9.0,
+ "education": "B.Tech, JNTU Hyderabad",
  "location": "Hyderabad, India",
  "signals": {
-  "consulting_experience_financial_services": {
+  "shipped_ai_llm_features_to_users": {
    "value": false,
    "evidence": ""
   },
-  "strategy_ceo_office_large_financial": {
+  "hands_on_ai_projects": {
    "value": false,
    "evidence": ""
   },
-  "hands_on_bfsi_experience": {
+  "consulting_background": {
    "value": false,
    "evidence": ""
   },
-  "tech_forward_ai_startup": {
-   "value": false,
-   "evidence": ""
+  "stakeholder_management": {
+   "value": true,
+   "evidence": "run QBRs with CHROs and CIOs"
   },
-  "top_consulting_firm": {
-   "value": false,
-   "evidence": ""
+  "b2b_saas_fintech_experience": {
+   "value": true,
+   "evidence": "Customer Success Lead \u00b7 B2B SaaS (HR tech)"
   },
-  "tier_1_undergrad_or_top_mba": {
+  "tier_one_undergrad_or_top_mba": {
    "value": false,
    "evidence": "B.Tech, ECE, JNTU Hyderabad"
   },
-  "standout_academics_or_ai_projects": {
+  "total_experience_4_to_8_years": {
+   "value": false,
+   "evidence": "9 years total experience (2016 \u2013 Present)"
+  },
+  "product_strategy_roadmap_ownership": {
    "value": false,
    "evidence": ""
   },
-  "customer_facing_cxo_projects": {
-   "value": true,
-   "evidence": "run QBRs with CHROs and CIOs"
+  "prd_authoring": {
+   "value": false,
+   "evidence": ""
+  },
+  "working_with_engineering_design": {
+   "value": false,
+   "evidence": ""
+  },
+  "measuring_adoption": {
+   "value": false,
+   "evidence": ""
   },
   "structured_problem_solving": {
    "value": false,
    "evidence": ""
   },
-  "basic_python_sql": {
+  "sql_proficiency": {
    "value": false,
    "evidence": ""
   },
-  "generative_ai_interest": {
+  "practical_llm_building_details": {
    "value": false,
    "evidence": ""
   },
-  "hindi_or_indian_language": {
-   "value": true,
-   "evidence": "Hindi"
-  },
-  "2_to_6_years_experience": {
-   "value": true,
-   "evidence": "Customer Success Lead 2020 \u2013 Present (3 years) and Associate at Wipro 2017 \u2013 2020 (3 years), totaling 5 years in relevant roles"
+  "pm_experience_at_least_2_years": {
+   "value": false,
+   "evidence": ""
   }
  },
- "highlights": "Owns 25 enterprise accounts with $6M ARR and 112% NRR, and runs QBRs directly with CHROs and CIOs; built onboarding playbooks that reduced time-to-value from 60 to 35 days.",
- "concerns": "",
+ "highlights": "Leads 25 enterprise B2B SaaS accounts with $6M ARR and 112% NRR, and translates customer feedback into quarterly product-feedback reports used in roadmap planning.",
+ "concerns": "9 years of experience exceeds the 4\u20138 year target; no explicit Product Manager title or PM-specific experience; no evidence of AI/LLM feature shipping, hands-on AI work, PRD authoring, or structured problem-solving.",
  "injection": ""
 }

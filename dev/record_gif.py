@@ -18,7 +18,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "docs" / "assets"
-SLUG = "demo-enterprise-ai-strategist"
+SLUG = "demo-senior-product-manager"
 W, H = 1280, 800
 OUT_W = 1200
 FONT = "/System/Library/Fonts/SFNS.ttf"
@@ -135,7 +135,7 @@ def main():
             # 4 · reject with a note
             page.keyboard.press("n")
             page.wait_for_selector("#composer:not(.hide)")
-            note = "Reviewed. Great product depth, but no client-facing BFSI work yet. Revisit for the PM track."
+            note = "Reviewed. Strong PM, but AI work so far is one assistant feature. Better fit for the Payments PM opening; flagging there."
             for k in (28, 60, len(note)):
                 page.fill("#note", note[:k])
                 snap(page, "4", "N rejects with a comment that is added to their Ashby notes, verbatim", 450 if k < len(note) else 2600)
@@ -147,7 +147,7 @@ def main():
             # 5 · natural-language find
             page.goto(base + f"/#/p/{SLUG}/find")
             page.wait_for_selector("#q")
-            q = "ex-consultants who have worked with banks, ideally with real AI projects"
+            q = "ex-consultants who have shipped AI products, ideally from a tier-1 college"
             for k in (18, 44, len(q)):
                 page.fill("#q", q[:k])
                 snap(page, "5", "Ask for anyone in plain language", 380 if k < len(q) else 900)

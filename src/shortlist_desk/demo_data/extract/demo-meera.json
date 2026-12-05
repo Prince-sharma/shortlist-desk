@@ -1,39 +1,51 @@
 {
- "rubric": "f3e149972d",
- "current_role": "Operations Intern @ Local logistics firm",
- "years_experience": 0.5,
- "education": "B.Com, St. Teresa's College, Kochi",
+ "rubric": "be45793f5e",
+ "current_role": "Product Designer @ Design agency",
+ "years_experience": 4.0,
+ "education": "B.Des, National Institute of Design (NID)",
  "location": "Kochi, India",
  "signals": {
-  "consulting_experience_financial_services": {
+  "shipped_ai_llm_features_to_users": {
    "value": false,
    "evidence": ""
   },
-  "strategy_ceo_office_large_financial": {
+  "hands_on_ai_projects": {
    "value": false,
    "evidence": ""
   },
-  "hands_on_bfsi_experience": {
+  "consulting_background": {
    "value": false,
    "evidence": ""
   },
-  "tech_forward_ai_startup": {
+  "stakeholder_management": {
    "value": false,
    "evidence": ""
   },
-  "top_consulting_firm": {
+  "b2b_saas_fintech_experience": {
+   "value": true,
+   "evidence": "Designed onboarding and checkout flows for three fintech clients"
+  },
+  "tier_one_undergrad_or_top_mba": {
    "value": false,
    "evidence": ""
   },
-  "tier_1_undergrad_or_top_mba": {
+  "total_experience_4_to_8_years": {
+   "value": true,
+   "evidence": "2021 \u2013 Present (4 years as of 2025)"
+  },
+  "product_strategy_roadmap_ownership": {
    "value": false,
    "evidence": ""
   },
-  "standout_academics_or_ai_projects": {
+  "prd_authoring": {
    "value": false,
    "evidence": ""
   },
-  "customer_facing_cxo_projects": {
+  "working_with_engineering_design": {
+   "value": false,
+   "evidence": ""
+  },
+  "measuring_adoption": {
    "value": false,
    "evidence": ""
   },
@@ -41,24 +53,20 @@
    "value": false,
    "evidence": ""
   },
-  "basic_python_sql": {
+  "sql_proficiency": {
    "value": false,
    "evidence": ""
   },
-  "generative_ai_interest": {
+  "practical_llm_building_details": {
    "value": false,
    "evidence": ""
   },
-  "hindi_or_indian_language": {
+  "pm_experience_at_least_2_years": {
    "value": false,
-   "evidence": "Resume lists Malayalam and English; no mention of Hindi or another Indian language beyond Malayalam, and the signal specifically expects Hindi or another Indian language proficiency which is not explicitly confirmed beyond Malayalam being listed as a language skill."
-  },
-  "2_to_6_years_experience": {
-   "value": false,
-   "evidence": "Only 0.5 years as an Operations Intern, and the candidate is a recent graduate seeking a first role."
+   "evidence": "Role is Product Designer, not Product Manager"
   }
  },
- "highlights": "Recent commerce graduate with a brief operations internship involving vendor invoice tracking and weekly MIS building in Excel; seeking an entry-level strategy or operations role.",
- "concerns": "No relevant consulting, strategy, BFSI, tech, or AI experience; only 6 months of internship experience; lacks structured problem-solving, Python/SQL, and customer-facing signals.",
+ "highlights": "Product Designer with 4 years of experience designing fintech onboarding and checkout flows for three clients, conducting usability tests with 60+ users, and building a Figma-based design system.",
+ "concerns": "No evidence of Product Manager experience, AI/LLM work, or stakeholder management with executives/engineering.",
  "injection": ""
 }
