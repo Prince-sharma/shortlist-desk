@@ -29,7 +29,9 @@ header.hero{padding:78px 0 30px;text-align:center}
 .eyebrow b{color:var(--yes);font-weight:600}
 h1{font-size:clamp(36px,5.6vw,62px);line-height:1.05;letter-spacing:-.035em;margin:22px auto 18px;max-width:880px}
 h1 em{font-style:normal;color:var(--accent)}
-.sub{font-size:clamp(17px,2vw,20px);color:var(--ink2);max-width:720px;margin:0 auto 30px}
+.sub{font-size:clamp(17px,2vw,20px);color:var(--ink2);max-width:720px;margin:0 auto 28px}
+.demo-note{margin:12px auto 0;max-width:640px;font-size:13.5px;color:var(--mute)}
+.hero-cta{margin-top:36px}
 .cmd{display:flex;align-items:center;gap:12px;max-width:760px;margin:0 auto;background:var(--dark);color:#ecebe6;border-radius:12px;padding:6px 6px 6px 18px;font:14.5px ui-monospace,SFMono-Regular,Menlo,monospace;text-align:left}
 .cmd code{flex:1;overflow-x:auto;white-space:nowrap;padding:8px 0}.cmd code::before{content:"$ ";color:#85847d}
 .copy{border:0;border-radius:8px;background:#34342f;color:#ecebe6;padding:8px 12px;font:600 13px -apple-system,sans-serif;cursor:pointer}.copy:hover{background:#45453f}
@@ -49,7 +51,7 @@ h1 em{font-style:normal;color:var(--accent)}
 .cta{display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap}
 .trust{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:22px;font-size:14px;color:var(--mute)}.trust span::before{content:"✓ ";color:var(--yes);font-weight:700}
 
-.frame{margin:44px auto 0;max-width:1080px;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 30px 80px -20px rgba(30,30,60,.25),0 8px 24px rgba(0,0,0,.06)}
+.frame{margin:0 auto;max-width:1080px;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 30px 80px -20px rgba(30,30,60,.25),0 8px 24px rgba(0,0,0,.06)}
 .frame .bar{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#ecebe6;border-bottom:1px solid var(--line)}
 .frame .bar i{width:11px;height:11px;border-radius:50%;background:#d6d4cc}.frame .bar span{margin-left:12px;font-size:12px;color:var(--mute);font-family:ui-monospace,Menlo,monospace}
 .frame img{display:block;width:100%;height:auto}
@@ -117,13 +119,16 @@ footer{padding:36px 0 60px;color:var(--mute);font-size:14px}footer .wrap{display
  <span class="eyebrow"><b>Works with Claude</b> · open source · for teams hiring on Ashby</span>
  <h1>Review 800 applicants like you'd review <em>eight</em>.</h1>
  <p class="sub">Describe who you want in plain language. Shortlist Desk reads every resume in your Ashby pipeline against it, ranks the applicants with the evidence quoted, and lets you advance or reject each one with a single key, straight into Ashby.</p>
+ <div class="frame"><div class="bar"><i></i><i></i><i></i><span>127.0.0.1:8770</span></div><img src="assets/demo.gif" alt="Animated walkthrough: describe criteria, rubric, ranked review desk with evidence, advance and reject into Ashby, natural-language search" width="1200" height="814"></div>
+ <p class="demo-note">The demo uses fictional applicants; their scoring and evidence are real model output.</p>
+ <div class="hero-cta">
  <div class="route"><div class="rhead"><span class="rtag">Recommended</span><b>Paste this into Claude Code</b><span class="mute">No terminal. No API keys. Claude sets everything up.</span></div>
   <p id="c0">Help me screen applicants for one of my Ashby jobs with Shortlist Desk (github.com/Prince-sharma/shortlist-desk). Do all the technical steps yourself; I don't want to use a terminal or create API keys. Fetch https://raw.githubusercontent.com/Prince-sharma/shortlist-desk/main/plugin/skills/screen/SKILL.md and follow it step by step: start the desk, tell me exactly when to click "Sign in with Ashby", ask me which job and who I'm looking for in plain language, draft the rubric with me, screen every resume with Claude, and open the review desk for me.</p>
   <div class="rfoot"><button class="copy big" data-c="c0">Copy prompt for Claude</button><span class="mute">or <code>/plugin marketplace add Prince-sharma/shortlist-desk</code> · <a href="#which">which route?</a></span></div></div>
  <div class="or"><span>or run it yourself with API keys, for 1,000+ resumes</span></div>
  <div class="cmd"><code id="c1">uvx --from git+https://github.com/Prince-sharma/shortlist-desk shortlist-desk</code><button class="copy" data-c="c1">Copy</button></div>
  <div class="trust"><span>Sign in with Ashby, no API key</span><span>Screening on your Claude plan</span><span>Runs on your laptop</span><span>A person makes every decision</span></div>
- <div class="frame"><div class="bar"><i></i><i></i><i></i><span>127.0.0.1:8770</span></div><img src="assets/demo.gif" alt="Animated walkthrough: describe criteria, rubric, ranked review desk with evidence, advance and reject into Ashby, natural-language search" width="1200" height="814"></div>
+ </div>
 </div></header>
 
 <section id="how"><div class="wrap">
